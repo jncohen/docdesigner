@@ -238,7 +238,7 @@ dd_stamp_title <- function(title, n = 45L) {
   head <- substr(x, 1L, n)
   sp <- regexpr(" [^ ]*$", head)
   if (sp > n / 2) head <- substr(head, 1L, sp - 1L)
-  paste0(head, "…")
+  paste0(head, "\u2026")
 }
 
 dd_pre_processor <- function(s, version, changes_since) {
