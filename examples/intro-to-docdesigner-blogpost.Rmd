@@ -80,7 +80,7 @@ subtitle: "A short example"
 author: "Your Name"
 
 output:
-  docdesigner::pdf:
+  docdesigner::pdf_document:
     style: policy
 ---
 ```
@@ -89,7 +89,7 @@ The most important pieces are `title`, `author`, and the `output` block.
 
 # Choosing a style
 
-A style is a preset visual system for `docdesigner::pdf`. It changes typography, accent color, section treatment, syntax highlighting, and related layout settings.
+A style is a preset visual system for `docdesigner::pdf_document`. It changes typography, accent color, section treatment, syntax highlighting, and related layout settings.
 
 | Style | Best use |
 |---|---|
@@ -104,7 +104,7 @@ For most Lab documents, start with:
 
 ```yaml
 output:
-  docdesigner::pdf:
+  docdesigner::pdf_document:
     style: policy
 ```
 

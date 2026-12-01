@@ -1,6 +1,6 @@
 -- docdesigner: thesis title page (title.layout: thesis).
 --
--- The style supplies defaults (pdf() passes them as dd-thesis-defaults); the
+-- The style supplies defaults (pdf_document() passes them as dd-thesis-defaults); the
 -- document's own fields win:
 --
 --   degree: "Master of Arts in Sociology"

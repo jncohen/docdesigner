@@ -14,7 +14,7 @@
 dd_markup_keys <- c("line_numbers", "paragraph_numbers", "flags", "flag_color",
                     "cite_keys", "map", "claim_check", "changebars", "floats")
 
-# pdf(markup = list(...)) overrides the style's markup.* tokens for one
+# pdf_document(markup = list(...)) overrides the style's markup.* tokens for one
 # render, so a single printout can drop line numbers without a second style.
 dd_apply_markup <- function(s, markup) {
   if (!length(markup)) return(s)
@@ -162,7 +162,7 @@ dd_markup_args <- function(s) {
 }
 
 # --- Per-render stamps: version, date, change reference ----------------------
-# These depend on the document being rendered, which pdf() does not know when
+# These depend on the document being rendered, which pdf_document() does not know when
 # the format is built. rmarkdown's pre-processor does: it runs per render with
 # the input file in hand.
 
@@ -202,7 +202,7 @@ dd_changes_ref <- function(src, since) {
     tag <- dd_git(dir, c("describe", "--tags", "--abbrev=0"))
     if (!length(tag)) {
       message("docdesigner: no git tag to compare against, so no changebars. ",
-              "Tag a version, or set pdf(changes_since = ).")
+              "Tag a version, or set pdf_document(changes_since = ).")
       return(NULL)
     }
     since <- tag[[1]]

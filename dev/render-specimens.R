@@ -60,7 +60,7 @@ res <- callr::r(function(repo, outdir, wanted) {
       review <- markup_style(st)
       src <- if (review) "specimen-review.Rmd" else "specimen-short.Rmd"
       pdf <- rmarkdown::render(file.path(work, src),
-        output_format = docdesigner::pdf(style = st, title_layout = lay, toc = identical(lay, "thesis"),
+        output_format = docdesigner::pdf_document(style = st, title_layout = lay, toc = identical(lay, "thesis"),
                                          changes_since = if (review) file.path(work, "specimen-short.Rmd")),
         params = list(style = st), output_file = out, output_dir = outdir,
         quiet = TRUE, envir = new.env(parent = globalenv()))

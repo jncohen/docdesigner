@@ -28,10 +28,10 @@ if (!requireNamespace("docdesigner", quietly = TRUE)) {
 }
 # Fail fast with a clear message if the installed package predates the
 # current source, rather than failing 11 times with a cryptic
-# "'pdf' is not an exported object" per style.
-if (!"pdf" %in% getNamespaceExports("docdesigner")) {
+# "'pdf_document' is not an exported object" per style.
+if (!"pdf_document" %in% getNamespaceExports("docdesigner")) {
   stop("The installed docdesigner package is out of date (no exported ",
-       "pdf() found) and doesn't match NAMESPACE. Reinstall from the ",
+       "pdf_document() found) and doesn't match NAMESPACE. Reinstall from the ",
        "current source first: Rscript -e \"devtools::install()\" from ",
        "the repository, then re-run this script.", call. = FALSE)
 }
@@ -87,7 +87,7 @@ for (dir in candidates) {
   ok <- tryCatch({
     rmarkdown::render(
       input,
-      output_format = docdesigner::pdf(style = dir),
+      output_format = docdesigner::pdf_document(style = dir),
       output_file = "specimen.pdf",
       output_dir = dir,
       quiet = TRUE,

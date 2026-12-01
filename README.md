@@ -25,7 +25,7 @@ PDF output needs Pandoc 3.1.8 or newer (RStudio includes it) and xelatex
 
 ## Outputs
 
-- `docdesigner::pdf`: a designed PDF, set in one of the styles.
+- `docdesigner::pdf_document`: a designed PDF, set in one of the styles.
 - `docdesigner::html`: plain body HTML for pasting into WordPress or another
   CMS.
 
@@ -36,7 +36,7 @@ PDF output needs Pandoc 3.1.8 or newer (RStudio includes it) and xelatex
 title: "Document Title"
 author: "Your Name"
 output:
-  docdesigner::pdf:
+  docdesigner::pdf_document:
     style: policy
 ---
 ```
@@ -58,7 +58,7 @@ warning: "DRAFT IN PROGRESS: DO NOT CIRCULATE"
 acknowledgements: |
   I thank the department's workshop for comments.
 output:
-  docdesigner::pdf:
+  docdesigner::pdf_document:
     style: methods
     title_layout: page
     doublespace: true
@@ -148,14 +148,14 @@ acknowledgements: |
 abstract: |
   ...
 output:
-  docdesigner::pdf:
+  docdesigner::pdf_document:
     style: qc-thesis
 ---
 ```
 
 Each level-one heading (`#`) is a chapter. `signatures: false` removes the
 signature block. Any style can use the thesis layout with
-`title_layout: thesis` under `docdesigner::pdf:`.
+`title_layout: thesis` under `docdesigner::pdf_document:`.
 
 ## Reviewing a draft
 
@@ -167,7 +167,7 @@ the page, and finding each mark again in the source.
 ---
 title: "Paper Title"
 output:
-  docdesigner::pdf:
+  docdesigner::pdf_document:
     style: review
     changes_since: v1.0     # optional: a git tag, commit, or earlier copy
 ---
@@ -192,7 +192,7 @@ output:
 
 Each feature is a `markup.*` token, off in every other style, and
 `markup = list(...)` turns one off for a single render:
-`docdesigner::pdf(style = "review", markup = list(line_numbers = 0))`.
+`docdesigner::pdf_document(style = "review", markup = list(line_numbers = 0))`.
 
 ### Margin tags
 
@@ -280,7 +280,7 @@ Point a document at a style directory to try it without installing:
 
 ```yaml
 output:
-  docdesigner::pdf:
+  docdesigner::pdf_document:
     style: "path/to/my-style"
 ```
 
@@ -366,7 +366,7 @@ Reports whether the template, fonts, citation style, styles, Pandoc and a LaTeX 
 
 ```text
 R/
-  engine.R                  token resolution, fonts, dd_preamble(), pdf()
+  engine.R                  token resolution, fonts, dd_preamble(), pdf_document()
   schema.R                  reads and validates the token schema
   sets.R                    install, list, update and scaffold styles and sets
   specimens.R               designer_specimens()
@@ -375,7 +375,7 @@ R/
 inst/engine/schema.yml      the token vocabulary and its defaults
 inst/engine/*.lua           pandoc filters: authors, tables, table headers,
                             callouts, drop caps
-inst/templates/docdesigner.tex   the LaTeX template pdf() renders through
+inst/templates/docdesigner.tex   the LaTeX template pdf_document() renders through
 inst/sets/                  the bundled style sets
 inst/fonts/                 bundled fonts (3.4 MB)
 inst/specimen/specimen.md   the document designer_specimens() renders

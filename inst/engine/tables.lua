@@ -22,7 +22,7 @@
 --     A booktabs style's long tables are left to pandoc, as they always were.
 --
 -- The column count, table style and header rule arrive as metadata
--- (dd-columns, dd-table-style, dd-table-rule-below), set by pdf().
+-- (dd-columns, dd-table-style, dd-table-rule-below), set by pdf_document().
 
 local columns = 1
 local style = "booktabs"

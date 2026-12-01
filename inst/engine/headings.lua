@@ -1,7 +1,7 @@
 --[=[
 headings.lua -- the headings as a map of the argument.
 
-Driven by metadata pdf() sets:
+Driven by metadata pdf_document() sets:
 
   dd-map-depth        1-3: open the body with a table of every heading to
                       this depth, with its section number, the words under

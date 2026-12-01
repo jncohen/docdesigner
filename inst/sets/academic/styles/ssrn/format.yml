@@ -64,7 +64,7 @@ headings.h4.color: text             # else falls through to the accent default
 # ---- title — targets the compact LEFT opener (ssrn-firstpage model) ---------
 # Flush-left title, run-in abstract, body on the same page. The models ALSO
 # ship a centred standalone title page (ssrn-title); `title.layout: page`
-# renders one, or pdf(title_layout = "page") per document.
+# renders one, or pdf_document(title_layout = "page") per document.
 title.layout: header
 title.align: center                    # round 2
 title.scale: 1.6                       # round 2

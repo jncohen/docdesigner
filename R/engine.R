@@ -1368,6 +1368,20 @@ dd_title_layout <- function(s, override = NULL) {
 
 #' Designed PDF output format
 #'
+#' `pdf_document()` renders an R Markdown document to PDF in a docdesigner
+#' style. Name it in the document's YAML:
+#'
+#' ```yaml
+#' output:
+#'   docdesigner::pdf_document:
+#'     style: nature
+#' ```
+#'
+#' `pdf()` is the format's name before 0.12.0 and still works, with a
+#' deprecation warning once per session. It will be removed in a later
+#' release: while it is exported, `library(docdesigner)` masks
+#' [grDevices::pdf()], the graphics device that saves plots.
+#'
 #' @param ... Passed to [rmarkdown::pdf_document()].
 #' @param style A style from [designer_styles()] or a style directory path.
 #' @param doublespace If `TRUE`, double-space the body text, as for a
@@ -1390,8 +1404,8 @@ dd_title_layout <- function(s, override = NULL) {
 #'   source. `NULL` (default): the latest git tag.
 #' @return An R Markdown output format.
 #' @export
-pdf <- function(..., style = "minimal", doublespace = FALSE, title_layout = NULL,
-                markup = NULL, version = NULL, changes_since = NULL) {
+pdf_document <- function(..., style = "minimal", doublespace = FALSE, title_layout = NULL,
+                         markup = NULL, version = NULL, changes_since = NULL) {
   if (!requireNamespace("rmarkdown", quietly = TRUE)) stop("rmarkdown is required.", call. = FALSE)
   if (!requireNamespace("yaml", quietly = TRUE)) stop("The 'yaml' package is required.", call. = FALSE)
   # The structural template is pandoc 3.8's. Pandoc 3.1.7 and older write
@@ -1401,7 +1415,7 @@ pdf <- function(..., style = "minimal", doublespace = FALSE, title_layout = NULL
   # the format still builds (render fails later with rmarkdown's own message),
   # so the format object can be made and inspected anywhere.
   if (rmarkdown::pandoc_available() && !rmarkdown::pandoc_available("3.1.8")) {
-    stop("docdesigner::pdf() needs pandoc 3.1.8 or newer; found ",
+    stop("docdesigner::pdf_document() needs pandoc 3.1.8 or newer; found ",
          as.character(rmarkdown::pandoc_version()),
          ". Update RStudio, or install pandoc from https://pandoc.org/installing.html.",
          call. = FALSE)
@@ -1541,4 +1555,16 @@ pdf <- function(..., style = "minimal", doublespace = FALSE, title_layout = NULL
     pre_processor = dd_pre_processor(s, version, changes_since),
     post_processor = post,
     base_format = base)
+}
+
+#' @rdname pdf_document
+#' @export
+pdf <- function(...) {
+  if (!isTRUE(dd_cache$pdf_alias_warned)) {
+    dd_cache$pdf_alias_warned <- TRUE
+    warning("docdesigner::pdf() is now docdesigner::pdf_document(). ",
+            "In the YAML, write `docdesigner::pdf_document:`. ",
+            "pdf() will be removed in a later release.", call. = FALSE)
+  }
+  pdf_document(...)
 }

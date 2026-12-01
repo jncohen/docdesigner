@@ -71,7 +71,7 @@ designer_new_style("my-brief", from = "policy", path = ".", complete = FALSE)
 designer_validate_style("my-brief")
 
 # Render any document with the draft by pointing at its folder.
-rmarkdown::render("paper.Rmd", output_format = docdesigner::pdf(style = "my-brief"))
+rmarkdown::render("paper.Rmd", output_format = docdesigner::pdf_document(style = "my-brief"))
 ```
 
 ```sh
@@ -83,7 +83,7 @@ Inside a document's YAML header the style is named the same way:
 
 ```yaml
 output:
-  docdesigner::pdf:
+  docdesigner::pdf_document:
     style: "path/to/my-brief"
     title_layout: page        # optional: override the style's title.layout
 ```
@@ -198,7 +198,7 @@ token: `header` sets the title block at the head of the first page, and `page`
 gives the title and abstract a page of their own. `page.columns` (one or two)
 is the other. Because structure varies by occasion as much as by style, the
 title layout can also be chosen per document with
-`pdf(title_layout = "page")`.
+`pdf_document(title_layout = "page")`.
 
 **Look** is everything else: faces, sizes, colours, rules, spacing, and how
 each element (title, abstract, headings, quotes, callouts, tables, captions,
@@ -330,7 +330,7 @@ can ship others under `fonts.<Family>.<face>`.
 
 A style is for a kind of document read by a kind of reader. A journal
 manuscript under review wants plain structure, a header title, wide spacing
-(`pdf(doublespace = TRUE)`) and no ornament. A policy brief wants a kicker, a
+(`pdf_document(doublespace = TRUE)`) and no ornament. A policy brief wants a kicker, a
 strong title, a callout for the finding, and a page a busy reader can scan. A
 long essay wants a book face, indented paragraphs, and quiet headings. Decide
 who reads the document and how, then choose.
@@ -387,7 +387,7 @@ A markup style answers to different rules from a publication style.
   rename one.
 
 A writer can turn one feature off for one printout without a second style:
-`pdf(style = "review", markup = list(line_numbers = 0))`.
+`pdf_document(style = "review", markup = list(line_numbers = 0))`.
 
 When you check the page, check the marks as well as the text: two tags on
 one line, a tag under a flagged heading, a changebar beside a table, and line
@@ -396,7 +396,7 @@ numbers on a page that opens with a figure.
 # Sharing a style
 
 The simplest way to share a style is the folder: anyone can render with
-`pdf(style = "path/to/folder")`. To ship several styles together, put them in
+`pdf_document(style = "path/to/folder")`. To ship several styles together, put them in
 a set: a folder holding `set.yml` and `styles/<id>/format.yml` for each style.
 Fonts a style needs go in `styles/<id>/assets/fonts/` or the set's own
 `assets/fonts/`.

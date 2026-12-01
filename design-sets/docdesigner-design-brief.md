@@ -155,7 +155,7 @@ a style a markup style. Each is off by default.
 - `markup.cite_keys`: Print each citation's bibliography key in small muted type after it.
 - `markup.map`: Open the body with a map of the argument: each heading to this depth, with its words and starting page. 0: off.
 - `markup.claim_check`: Flag [[LABEL?]] beside a heading of fewer than four words: a label where a claim belongs. Advisory.
-- `markup.changebars`: Rule beside each paragraph changed since a reference version: pdf(changes_since = ), else the latest git tag.
+- `markup.changebars`: Rule beside each paragraph changed since a reference version: pdf_document(changes_since = ), else the latest git tag.
 - `markup.floats`: false: tables and figures stay exactly where they are written; nothing floats.
 
 A markup style follows different rules from a publication style:
@@ -195,7 +195,7 @@ docdesigner::designer_new_style("your-style-id", from = "minimal",
                                 path = ".", complete = FALSE)
 docdesigner::designer_validate_style("your-style-id")
 rmarkdown::render("paper.Rmd",
-  output_format = docdesigner::pdf(style = "your-style-id"))
+  output_format = docdesigner::pdf_document(style = "your-style-id"))
 ```
 
 Fix every validation error first. Then look at the rendered pages: a

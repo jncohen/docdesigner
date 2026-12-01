@@ -11,7 +11,7 @@ This manual gathers the main package documentation in one place.
 
 ## Outputs
 
-- `docdesigner::pdf` creates a designed PDF document.
+- `docdesigner::pdf_document` creates a designed PDF document.
 - `docdesigner::html` creates plain body HTML for WordPress or another CMS.
 
 ## Start
@@ -44,7 +44,7 @@ version.
 
 ```yaml
 output:
-  docdesigner::pdf:
+  docdesigner::pdf_document:
     style: review
     changes_since: v1.0          # a git tag, commit, or earlier copy; default: latest tag
     markup:

@@ -52,7 +52,7 @@ lose a new user, and the one I can least easily test myself.
 ## What to try
 
 1. **Render something.** Any small R Markdown document, with
-   `output: docdesigner::pdf: {style: minimal}`. One line names the style; that
+   `output: docdesigner::pdf_document: {style: minimal}`. One line names the style; that
    is the whole interface.
 2. **Render a real document of your own** — the messier the better — then switch
    the `style:` line three or four times. *This is the one that matters.* I

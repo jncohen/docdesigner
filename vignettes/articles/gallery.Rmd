@@ -50,11 +50,11 @@ cards <- vapply(seq_len(nrow(styles)), function(i) {
   # A markup style (review) is shown as page 1 and a body page.
   markup <- docdesigner:::dd_markup_on(docdesigner:::dd_flatten_dotted(s))
   yaml <- if (markup) {
-    sprintf("output:\n  docdesigner::pdf:\n    style: %s\n    changes_since: v1.0   # optional: a tag, commit or file", id)
+    sprintf("output:\n  docdesigner::pdf_document:\n    style: %s\n    changes_since: v1.0   # optional: a tag, commit or file", id)
   } else if (thesis) {
-    sprintf("toc: true\noutput:\n  docdesigner::pdf:\n    style: %s", id)
+    sprintf("toc: true\noutput:\n  docdesigner::pdf_document:\n    style: %s", id)
   } else {
-    sprintf("output:\n  docdesigner::pdf:\n    style: %s\n    title_layout: header   # or page", id)
+    sprintf("output:\n  docdesigner::pdf_document:\n    style: %s\n    title_layout: header   # or page", id)
   }
   paste0(
     '<div class="dd-card" data-set="', styles$set[i], '" data-cols="', cols, '">',

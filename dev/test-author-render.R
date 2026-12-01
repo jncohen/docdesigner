@@ -19,7 +19,7 @@ res <- callr::r(function() {
     dir.create(d, recursive = TRUE, showWarnings = FALSE)
     rmd <- file.path(d, "t.Rmd")
     writeLines(c("---", 'title: "T"', forms[[f]], "---", "", "Hello."), rmd)
-    fmt <- docdesigner::pdf(style = s, keep_tex = TRUE)
+    fmt <- docdesigner::pdf_document(style = s, keep_tex = TRUE)
     ok <- tryCatch({
       pdf <- rmarkdown::render(rmd, output_format = fmt, quiet = TRUE)
       tex <- readLines(sub("\\.pdf$", ".tex", pdf), warn = FALSE)

@@ -30,7 +30,7 @@ bibliography: specimen-short.bib
 params:
   style: minimal
 output:
-  docdesigner::pdf:
+  docdesigner::pdf_document:
     style: minimal
 ---
 

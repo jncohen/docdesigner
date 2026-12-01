@@ -12,7 +12,7 @@ abstract: |
   structure is the point.
 bibliography: specimen.bib
 output:
-  docdesigner::pdf:
+  docdesigner::pdf_document:
     style: "."
 ---
 

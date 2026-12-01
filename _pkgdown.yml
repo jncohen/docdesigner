@@ -26,7 +26,7 @@ articles:
 reference:
   - title: Outputs
     contents:
-      - pdf
+      - pdf_document
       - html
   - title: Setup and Diagnostics
     contents:

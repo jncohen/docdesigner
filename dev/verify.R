@@ -15,7 +15,7 @@ for (st in c("minimal", "economist", "humanities", "methods", "nature")) {
   cat("\nRendering specimen in style:", st, "... ")
   ok <- tryCatch({
     rmarkdown::render("dev/specimen.md",
-      output_format = docdesigner::pdf(style = st),
+      output_format = docdesigner::pdf_document(style = st),
       output_file = file.path(out, paste0(st, ".pdf")), quiet = TRUE)
     TRUE
   }, error = function(e) { cat("FAILED\n", conditionMessage(e), "\n"); FALSE })

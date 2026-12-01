@@ -175,7 +175,7 @@ tokens:
 
   # -- title -----------------------------------------------------------------
   title.layout: {type: enum, values: [header, page, thesis], default: header, status: impl,
-                 doc: "Structure, not look. header: the title block sits at the top of the first body page. page: the title block and abstract take a page of their own and the body starts on the next. thesis: a thesis title page (degree statement, optional signature block), an optional copyright page, then front matter (contents, acknowledgements, abstract) before the body. Alignment, case, rules, kicker, subtitle and abstract treatment are separate tokens and apply to every layout. pdf(title_layout = ) overrides it per document."}
+                 doc: "Structure, not look. header: the title block sits at the top of the first body page. page: the title block and abstract take a page of their own and the body starts on the next. thesis: a thesis title page (degree statement, optional signature block), an optional copyright page, then front matter (contents, acknowledgements, abstract) before the body. Alignment, case, rules, kicker, subtitle and abstract treatment are separate tokens and apply to every layout. pdf_document(title_layout = ) overrides it per document."}
   title.page.offset: {type: num, min: 0.0, max: 0.4, default: 0.25, status: impl,
                       doc: "layout: page only. Space above the title block, as a fraction of the text height. The default sets the title about a third of the way down a letter page."}
   title.page.abstract: {type: enum, values: [title, next], default: title, status: impl,
@@ -322,7 +322,7 @@ tokens:
   header_footer.footer.right:  {type: enum, values: [none, title, runningtitle, author, surname, section, page, folio, stamp], default: page, status: impl}
   header_footer.footer.rule:   {type: bool, default: true, status: impl}
   header_footer.alternate:     {type: bool, default: false, status: impl,
-                                doc: "Under page.twoside: mirror the left and right slots on even pages, so `right` is always the outer edge and `left` the inner. Slot values: folio is page/pages; stamp is the running title, version and date (see pdf(version = ))."}
+                                doc: "Under page.twoside: mirror the left and right slots on even pages, so `right` is always the outer edge and `left` the inner. Slot values: folio is page/pages; stamp is the running title, version and date (see pdf_document(version = ))."}
   header_footer.section_chars: {type: int, min: 20, max: 120, nullable: true, status: impl,
                                 doc: "Set: `section` in a running head shows the first level-1 heading on the page, numbered and cut at this many characters. Unset: LaTeX's own \\rightmark."}
   header_footer.page_number.format: {type: enum, values: [arabic, roman], default: arabic, status: impl, doc: "Front-matter page numbers in the thesis layout. roman: i, ii, ...; the body starts again at 1."}
@@ -331,7 +331,7 @@ tokens:
 
   # -- markup (working drafts) ----------------------------------------------
   # Features for a draft printed to be read and marked up by hand. Each is off
-  # by default, so no publication style is touched. pdf(markup = list(...))
+  # by default, so no publication style is touched. pdf_document(markup = list(...))
   # overrides any of them for one render.
   markup.line_numbers:      {type: int, min: 0, max: 10, default: 0, status: impl,
                              doc: "Number every nth line in the outer margin, restarting on each page. 0: off."}
@@ -347,7 +347,7 @@ tokens:
   markup.claim_check:       {type: bool, default: false, status: impl,
                              doc: "Flag [[LABEL?]] beside a heading of fewer than four words: a label where a claim belongs. Advisory."}
   markup.changebars:        {type: bool, default: false, status: impl,
-                             doc: "Rule beside each paragraph changed since a reference version: pdf(changes_since = ), else the latest git tag."}
+                             doc: "Rule beside each paragraph changed since a reference version: pdf_document(changes_since = ), else the latest git tag."}
   markup.floats:            {type: bool, default: true, status: impl,
                              doc: "false: tables and figures stay exactly where they are written; nothing floats."}
   title.warning.auto:       {type: bool, default: false, status: impl,

@@ -68,7 +68,7 @@ for (i in seq_len(nrow(styles))) for (lay in layouts_of(styles$style[i])) {
   res <- tryCatch({
     pdf <- rmarkdown::render(
       file.path(work, "gallery-document.Rmd"),
-      output_format = docdesigner::pdf(style = st, title_layout = lay, toc = identical(lay, "thesis")),
+      output_format = docdesigner::pdf_document(style = st, title_layout = lay, toc = identical(lay, "thesis")),
       params = list(style = st, title_layout = lay),
       output_file = basename(out), output_dir = render_dir,
       quiet = TRUE, envir = new.env(parent = globalenv()))
@@ -107,7 +107,7 @@ writeLines(c(
   "| Style | Set | Title layout | Page |",
   "|:--|:--|:--|--:|",
   rows), cover)
-cover_pdf <- rmarkdown::render(cover, output_format = docdesigner::pdf(style = "minimal"),
+cover_pdf <- rmarkdown::render(cover, output_format = docdesigner::pdf_document(style = "minimal"),
                                output_dir = work, quiet = TRUE)
 if (pdftools::pdf_info(cover_pdf)$pages != 1L) {
   warning("The contents page ran past one page, so its page numbers are off.", call. = FALSE)

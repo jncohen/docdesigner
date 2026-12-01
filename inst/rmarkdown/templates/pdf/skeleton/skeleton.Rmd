@@ -5,7 +5,7 @@ date: "`r format(Sys.Date(), '%B %d, %Y')`"
 abstract: |
   A short summary of the document.
 output:
-  docdesigner::pdf:
+  docdesigner::pdf_document:
     style: policy
 ---
 

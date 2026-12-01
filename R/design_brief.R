@@ -257,7 +257,7 @@ designer_design_brief <- function(path = NULL) {
     "                                path = \".\", complete = FALSE)",
     "docdesigner::designer_validate_style(\"your-style-id\")",
     "rmarkdown::render(\"paper.Rmd\",",
-    "  output_format = docdesigner::pdf(style = \"your-style-id\"))",
+    "  output_format = docdesigner::pdf_document(style = \"your-style-id\"))",
     "```",
     "",
     "Fix every validation error first. Then look at the rendered pages: a",

@@ -71,7 +71,7 @@ designer_specimens <- function(styles = NULL,
     err <- NULL
     ok <- tryCatch({
       rmarkdown::render(input,
-                        output_format = pdf(style = style),
+                        output_format = pdf_document(style = style),
                         output_file = out,
                         output_dir = output_dir,
                         quiet = quiet)

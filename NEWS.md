@@ -1,5 +1,12 @@
 # docdesigner (development version)
 
+- **`pdf()` is now `pdf_document()`.** `library(docdesigner)` masked
+  `grDevices::pdf()`, so code that saved a plot with `pdf()` called
+  docdesigner's format instead. In the YAML, write
+  `docdesigner::pdf_document:`. `pdf()` still works, with a warning once
+  per session, and will be removed in a later release; until then
+  attaching the package still masks `grDevices::pdf()`.
+
 - **New margin tags with one-letter forms.** `[[V]]` (`[[VERIFY]]`) prints
   VERIFY after a citation not yet checked against its source; `[[C]]`
   (`[[CITE]]`) prints CITATION NEEDED; `[[F]]` (`[[FACT]]`) prints FACT
@@ -44,7 +51,7 @@
   of fewer than four words is flagged `[[LABEL?]]`), `changebars` (a rule
   beside each paragraph changed since a reference version) and `floats`.
   New filters `markup.lua` and `headings.lua` carry them.
-- **New `pdf()` arguments.** `markup = list(...)` overrides the style's
+- **New `pdf_document()` arguments.** `markup = list(...)` overrides the style's
   markup for one render; `version` sets the version the stamp prints (by
   default the document's git short hash, `+` when it has uncommitted
   changes); `changes_since` names the reference for changebars: a git tag,

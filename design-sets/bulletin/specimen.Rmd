@@ -13,7 +13,7 @@ abstract: |
 keywords: "household wealth, inequality, specimen"
 bibliography: specimen.bib
 output:
-  docdesigner::pdf:
+  docdesigner::pdf_document:
     style: "."
 ---
 

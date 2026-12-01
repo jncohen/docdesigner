@@ -192,7 +192,7 @@ dd_check_script <- function() {
     "cat(\"\\n== Render\\n\")",
     "out_dir <- file.path(style, \"check\")",
     "dir.create(out_dir, showWarnings = FALSE)",
-    "pdf <- rmarkdown::render(doc, output_format = docdesigner::pdf(style = style),",
+    "pdf <- rmarkdown::render(doc, output_format = docdesigner::pdf_document(style = style),",
     "                         output_dir = out_dir, quiet = TRUE)",
     "cat(\"PDF:\", pdf, \"\\n\")",
     "",

@@ -146,7 +146,7 @@ stopifnot(all(tok$status %in% c("impl", "port", "new", "risk", "deprecated")))
 stopifnot("headings.h3.scale" %in% tok$key)             # <h> expanded
 stopifnot(identical(tok$default[tok$key == "headings.h1.scale"], "1.35"))
 
-# The status marks must not drift from what dd_preamble() and pdf() actually
+# The status marks must not drift from what dd_preamble() and pdf_document() actually
 # consume. A token marked `new` that the engine reads -- or `impl` that it
 # ignores -- makes the whole status system a lie. Pin the implemented set.
 consumed <- c(
@@ -236,12 +236,20 @@ stopifnot(dir.exists(docdesigner:::dd_fonts_dir()))
 stopifnot(file.exists(docdesigner:::dd_csl()))
 
 # --- Output formats build ----------------------------------------------------
-minimal_format <- pdf(style = "minimal")
+minimal_format <- pdf_document(style = "minimal")
 stopifnot(inherits(minimal_format, "rmarkdown_output_format"))
 stopifnot(identical(minimal_format$pandoc$latex_engine, "xelatex"))
-# pdf() renders through the package's structural template, not pandoc's.
+# pdf() is the deprecated name: it warns once per session, then builds the
+# same format.
+assign("pdf_alias_warned", FALSE, envir = docdesigner:::dd_cache)
+alias_warning <- tryCatch(pdf(style = "minimal"), warning = function(w) conditionMessage(w))
+stopifnot(is.character(alias_warning), grepl("pdf_document", alias_warning, fixed = TRUE))
+alias_format <- withCallingHandlers(pdf(style = "minimal"),
+                                    warning = function(w) stop("pdf() warned twice"))
+stopifnot(inherits(alias_format, "rmarkdown_output_format"))
+# pdf_document() renders through the package's structural template, not pandoc's.
 stopifnot(any(grepl("docdesigner.tex", minimal_format$pandoc$args, fixed = TRUE)))
-page_format <- pdf(style = "minimal", title_layout = "page")
+page_format <- pdf_document(style = "minimal", title_layout = "page")
 stopifnot(any(page_format$pandoc$args == "dd-title-page=true"))
 
 # --- Draft markup (the review style) -----------------------------------------
@@ -282,13 +290,13 @@ stopifnot(grepl("\\fancyfoot[RO,LE]", pre_two, fixed = TRUE),
           grepl("changepage", pre_two, fixed = TRUE))
 # Margin-note room comes from the outer margin.
 stopifnot("marginparwidth=2.35in" %in% docdesigner:::dd_geometry_opts(rv))
-# pdf(markup = ) overrides one render; an unknown key is caught.
+# pdf_document(markup = ) overrides one render; an unknown key is caught.
 off <- docdesigner:::dd_apply_markup(rv, list(line_numbers = 0))
 stopifnot(!grepl("lineno", docdesigner:::dd_preamble(off), fixed = TRUE))
-bad_markup <- tryCatch(pdf(style = "review", markup = list(nonsense = 1)),
+bad_markup <- tryCatch(pdf_document(style = "review", markup = list(nonsense = 1)),
                        error = function(e) conditionMessage(e))
 stopifnot(grepl("Unknown: nonsense", bad_markup))
-review_format <- pdf(style = "review")
+review_format <- pdf_document(style = "review")
 stopifnot(any(grepl("markup.lua", review_format$pandoc$args, fixed = TRUE)),
           any(grepl("headings.lua", review_format$pandoc$args, fixed = TRUE)),
           any(review_format$pandoc$args == "dd-tables-float=false"),
@@ -544,9 +552,9 @@ for (st in designer_styles()$style) {
 pre <- docdesigner:::dd_preamble(designer_style("minimal"))
 stopifnot(grepl("colback=accent!8!white", pre, fixed = TRUE))
 
-# --- pdf(): document-level double spacing ------------------------------------
+# --- pdf_document(): document-level double spacing ------------------------------------
 # The option must reach the generated preamble, and only when asked for. No
-# pandoc or xelatex needed: pdf() builds the format object and writes the
+# pandoc or xelatex needed: pdf_document() builds the format object and writes the
 # header file without rendering anything.
 header_of <- function(fmt) {
   a <- fmt$pandoc$args
@@ -554,8 +562,8 @@ header_of <- function(fmt) {
   readLines(a[i[length(i)] + 1])
 }
 if (requireNamespace("rmarkdown", quietly = TRUE)) {
-  stopifnot(!any(grepl("doublespacing", header_of(pdf(style = "minimal")), fixed = TRUE)))
-  stopifnot(any(grepl("doublespacing", header_of(pdf(style = "minimal", doublespace = TRUE)), fixed = TRUE)))
+  stopifnot(!any(grepl("doublespacing", header_of(pdf_document(style = "minimal")), fixed = TRUE)))
+  stopifnot(any(grepl("doublespacing", header_of(pdf_document(style = "minimal", doublespace = TRUE)), fixed = TRUE)))
 }
 
 # --- Structured authors reach \author{} as names, not "true" -----------------

@@ -2,7 +2,7 @@
 
 `docdesigner` supports three publishing paths:
 
-- `docdesigner::pdf` for designed PDF documents.
+- `docdesigner::pdf_document` for designed PDF documents.
 - `docdesigner::html` for plain body HTML that can be pasted into a CMS.
 
 ## Designed PDF
@@ -14,7 +14,7 @@ Use this for reports, papers, briefs, technical notes, and other general documen
 title: "Document Title"
 author: "Your Name"
 output:
-  docdesigner::pdf:
+  docdesigner::pdf_document:
     style: policy
 ---
 ```

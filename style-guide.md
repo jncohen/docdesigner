@@ -8,7 +8,7 @@ Styles apply to:
 
 ```yaml
 output:
-  docdesigner::pdf:
+  docdesigner::pdf_document:
     style: policy
 ```
 

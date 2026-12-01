@@ -25,7 +25,7 @@ params:
   style: minimal
   title_layout: header
 output:
-  docdesigner::pdf:
+  docdesigner::pdf_document:
     style: minimal
 ---
 

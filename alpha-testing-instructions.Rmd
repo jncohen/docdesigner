@@ -13,7 +13,7 @@ abstract: |
   known issues. Setup and the first task take about
   fifteen minutes.
 output:
-  docdesigner::pdf:
+  docdesigner::pdf_document:
     style: methods
 ---
 
@@ -85,7 +85,7 @@ the top:
 title: "Anything at all"
 author: "Your Name"
 output:
-  docdesigner::pdf:
+  docdesigner::pdf_document:
     style: minimal
 ---
 ```
@@ -102,7 +102,7 @@ again, three or four times:
 
 ```yaml
 output:
-  docdesigner::pdf:
+  docdesigner::pdf_document:
     style: nature      # then sociology, humanities, ssrn, ...
 ```
 

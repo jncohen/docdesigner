@@ -10,7 +10,7 @@ vignette: >
 To see every style as a PDF, with YAML to copy, open the
 [Style gallery](https://jncohen.github.io/docdesigner/articles/gallery.html).
 
-Styles apply to `docdesigner::pdf`. They do not apply to `docdesigner::html`.
+Styles apply to `docdesigner::pdf_document`. They do not apply to `docdesigner::html`.
 
 You can inspect styles from R:
 
@@ -63,7 +63,7 @@ Use a style:
 
 ```yaml
 output:
-  docdesigner::pdf:
+  docdesigner::pdf_document:
     style: methods
 ```
 
@@ -109,7 +109,7 @@ Use a local style by its folder path:
 
 ```yaml
 output:
-  docdesigner::pdf:
+  docdesigner::pdf_document:
     style: "path/to/my-style"
 ```
 

@@ -2,7 +2,7 @@
 
 `docdesigner` has two outputs:
 
-- `docdesigner::pdf` creates a designed PDF document.
+- `docdesigner::pdf_document` creates a designed PDF document.
 - `docdesigner::html` creates plain body HTML for WordPress or another CMS.
 
 The main design principle is simple YAML. A field should appear in YAML only when it changes the document, identifies the document, or helps publishing.
@@ -30,7 +30,7 @@ Most projects should use bundled package assets. In that workflow, the update pa
 # reinstall or update docdesigner
 ```
 
-After the package is updated, documents using `docdesigner::pdf` or `docdesigner::html` use the updated bundled assets automatically.
+After the package is updated, documents using `docdesigner::pdf_document` or `docdesigner::html` use the updated bundled assets automatically.
 
 If a project keeps editable local copies, refresh those copies from the installed package:
 
@@ -60,7 +60,7 @@ PDF:
 title: "Document Title"
 author: "Your Name"
 output:
-  docdesigner::pdf:
+  docdesigner::pdf_document:
     style: policy
 ---
 ```
@@ -82,7 +82,7 @@ warning: "DRAFT IN PROGRESS: DO NOT CIRCULATE"
 acknowledgements: |
   I thank the department's workshop for comments.
 output:
-  docdesigner::pdf:
+  docdesigner::pdf_document:
     style: methods
     title_layout: page
     doublespace: true
@@ -140,7 +140,7 @@ output:
 
 ## Style Gallery
 
-Styles apply to `docdesigner::pdf`. They do not apply to `docdesigner::html`.
+Styles apply to `docdesigner::pdf_document`. They do not apply to `docdesigner::html`.
 
 Sixteen styles ship in two sets: `academic` (`minimal`, `modern`, `nature`, `methods`,
 `demography`, `ssrn`, `sociology`, `ajs`, `thesis`, `qc-thesis`) and `public`
@@ -175,14 +175,14 @@ acknowledgements: |
 abstract: |
   ...
 output:
-  docdesigner::pdf:
+  docdesigner::pdf_document:
     style: qc-thesis
 ---
 ```
 
 Each level-one heading (`#`) is a chapter. `signatures: false` removes the
 signature block. Any style can use the thesis layout with
-`title_layout: thesis` under `docdesigner::pdf:`.
+`title_layout: thesis` under `docdesigner::pdf_document:`.
 
 Per-style details — body font, accent colour, section numbering, column count —
 are **not** listed here on purpose. A hand-written table of them lived at this
@@ -208,7 +208,7 @@ Use a style:
 
 ```yaml
 output:
-  docdesigner::pdf:
+  docdesigner::pdf_document:
     style: methods
 ```
 
@@ -283,7 +283,7 @@ the whole vocabulary. Use a local style by its folder path:
 
 ```yaml
 output:
-  docdesigner::pdf:
+  docdesigner::pdf_document:
     style: "path/to/my-style"
 ```
 
@@ -315,7 +315,7 @@ version.
 
 ```yaml
 output:
-  docdesigner::pdf:
+  docdesigner::pdf_document:
     style: review
     changes_since: v1.0          # a git tag, commit, or earlier copy; default: latest tag
     markup:

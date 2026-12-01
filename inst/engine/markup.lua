@@ -1,12 +1,12 @@
 --[=[
 markup.lua -- draft markup for a manuscript printed to be marked up by hand.
 
-Driven by metadata pdf() sets from the markup.* tokens:
+Driven by metadata pdf_document() sets from the markup.* tokens:
 
   dd-markup-parnum      true: number body paragraphs (\ddparnum, inner margin)
   dd-markup-changebars  true: wrap paragraphs absent from the reference text
                         in \cbstart ... \cbend
-  dd-changes-ref        path to the reference text (pdf()'s pre-processor)
+  dd-changes-ref        path to the reference text (pdf_document()'s pre-processor)
   dd-markup-flags       true: [[TAG]] and [[TAG: words]] become margin tags;
                         [[V]], [[C]], [[F]], [[N]] and [[Q]] are short for
                         VERIFY, CITATION NEEDED, FACT CHECK, RECOMPUTE

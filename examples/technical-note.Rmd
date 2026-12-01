@@ -21,7 +21,7 @@ acknowledgements: |
   Optional. Funding, contributors, software dependencies, and data providers.
 
 output:
-  docdesigner::pdf:
+  docdesigner::pdf_document:
     style: methods
 ---
 

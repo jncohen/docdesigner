@@ -30,7 +30,7 @@ bibliography: specimen-short.bib
 params:
   style: review
 output:
-  docdesigner::pdf:
+  docdesigner::pdf_document:
     style: review
     # The review specimen is the short specimen, revised: flags added, two
     # headings rewritten as claims, a paragraph reworded. Compared against the
