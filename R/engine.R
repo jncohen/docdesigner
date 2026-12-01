@@ -190,7 +190,7 @@ dd_style_index <- function() {
         rows[[length(rows) + 1]] <- data.frame(
           style = y$id %||% basename(d),
           label = y$label %||% basename(d),
-          description = y$description %||% "",
+          description = trimws(y$description %||% ""),
           set = set_id, source = src, dir = d,
           stringsAsFactors = FALSE)
       }
@@ -228,13 +228,49 @@ dd_style_dir <- function(style, prefer_set = NULL) {
 }
 
 #' List available docdesigner styles
-#' @return A data frame of styles with the set they come from.
+#'
+#' Prints each style under its set, with its description wrapped to the
+#' console width. The value is an ordinary data frame (columns `style`,
+#' `label`, `description`, `set`); `as.data.frame()` drops the printing.
+#'
+#' @return A data frame of styles with the set they come from, classed
+#'   `dd_styles` for printing.
 #' @export
 designer_styles <- function() {
   idx <- dd_style_index()
   if (!nrow(idx)) return(data.frame())
-  idx[!duplicated(idx$style, fromLast = TRUE),
-      c("style", "label", "description", "set"), drop = FALSE]
+  out <- idx[!duplicated(idx$style, fromLast = TRUE),
+             c("style", "label", "description", "set"), drop = FALSE]
+  rownames(out) <- NULL
+  class(out) <- c("dd_styles", class(out))
+  out
+}
+
+#' @export
+print.dd_styles <- function(x, ...) {
+  x <- as.data.frame(x)
+  if (!nrow(x) || !all(c("style", "label", "description", "set") %in% names(x))) {
+    print(x, ...)
+    return(invisible(x))
+  }
+  width <- max(40L, getOption("width", 80L) - 2L)
+  pad <- max(nchar(x$style)) + 4L
+  for (set in unique(x$set)) {
+    cat(set, "\n", sep = "")
+    for (i in which(x$set == set)) {
+      cat("  ", formatC(x$style[i], width = -(pad - 2L)), x$label[i], "\n", sep = "")
+      desc <- strwrap(x$description[i], width = width - pad)
+      if (length(desc)) cat(paste0(strrep(" ", pad), desc, "\n"), sep = "")
+    }
+    cat("\n")
+  }
+  invisible(x)
+}
+
+#' @export
+as.data.frame.dd_styles <- function(x, ...) {
+  class(x) <- setdiff(class(x), "dd_styles")
+  x
 }
 
 #' Inspect one style's resolved tokens

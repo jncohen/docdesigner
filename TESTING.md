@@ -37,12 +37,12 @@ fetches any further LaTeX packages it needs the first time you knit. If you
 already have MiKTeX, MacTeX or TeX Live, skip this step.
 
 ```r
-# install.packages("remotes")
-remotes::install_github("jncohen/docdesigner")
+install.packages("remotes")   # skip if you already have it
+remotes::install_github("jncohen/docdesigner", upgrade = "never")
 
 library(docdesigner)
 designer_check()      # reports anything missing from the toolchain
-designer_styles()     # the sixteen styles, with their sets
+designer_styles()     # the seventeen styles, with their sets
 ```
 
 Fix anything `designer_check()` flags before going further. Please tell me how

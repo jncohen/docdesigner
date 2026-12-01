@@ -52,8 +52,8 @@ designer_use <- function(path = ".",
   message("  Open ", starter_dst, " and knit it.")
   message("")
   message("Minimal output choices:")
-  message("  docdesigner::pdf_document       # designed PDF")
-  message("  docdesigner::html      # plain web HTML")
+  message("  docdesigner::pdf_document   # designed PDF")
+  message("  docdesigner::html           # plain web HTML")
   message("")
   message("Styles are optional for PDFs. See docdesigner::designer_styles().")
 

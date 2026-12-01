@@ -6,6 +6,16 @@
   `docdesigner::pdf_document:`. `pdf()` still works, with a warning once
   per session, and will be removed in a later release; until then
   attaching the package still masks `grDevices::pdf()`.
+- **`designer_styles()` prints readably.** Each style is listed under its set
+  with its description wrapped beneath it; the description column was
+  right-aligned and the `set` column wrapped into a separate block. The value
+  is still a data frame. Descriptions no longer end in a literal newline.
+- **Install and template notes from alpha testing.** The README and the
+  testing instructions install with `upgrade = "never"`, say that no GitHub
+  account or token is needed, and explain the `HTTP error 401 Bad
+  credentials` failure an expired saved GitHub token causes. The starter
+  template (`designer_use()`, RStudio's *docdesigner PDF*) explains that
+  YAML indentation matters, including in a multi-line `abstract:`.
 
 - **New margin tags with one-letter forms.** `[[V]]` (`[[VERIFY]]`) prints
   VERIFY after a citation not yet checked against its source; `[[C]]`

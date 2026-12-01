@@ -142,8 +142,8 @@ output:
 
 Styles apply to `docdesigner::pdf_document`. They do not apply to `docdesigner::html`.
 
-Sixteen styles ship in two sets: `academic` (`minimal`, `modern`, `nature`, `methods`,
-`demography`, `ssrn`, `sociology`, `ajs`, `thesis`, `qc-thesis`) and `public`
+Seventeen styles ship in two sets: `academic` (`minimal`, `modern`, `nature`, `methods`,
+`demography`, `ssrn`, `sociology`, `ajs`, `thesis`, `qc-thesis`, `review`) and `public`
 (`policy`, `government`, `economist`, `atlantic`, `humanities`, `bulletin`).
 
 ### Writing a thesis

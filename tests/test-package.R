@@ -5,6 +5,11 @@ styles <- designer_styles()
 stopifnot(is.data.frame(styles))
 stopifnot(all(c("style", "label", "description", "set") %in% names(styles)))
 stopifnot(all(c("minimal", "modern", "demography", "policy", "nature") %in% styles$style))
+# Descriptions are folded YAML; the trailing newline must not reach the user.
+stopifnot(!any(grepl("\n", styles$description, fixed = TRUE)))
+printed <- utils::capture.output(print(styles))
+stopifnot(any(printed == "academic"), any(grepl("^  minimal +Minimal$", printed)))
+stopifnot(identical(class(as.data.frame(styles)), "data.frame"))
 
 # --- Engine: sets ------------------------------------------------------------
 sets <- designer_sets()

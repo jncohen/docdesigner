@@ -16,12 +16,24 @@ See every style as a sample PDF in the
 ## Install
 
 ```r
-# install.packages("remotes")
-remotes::install_github("jncohen/docdesigner")
+install.packages("remotes")   # skip if you already have it
+remotes::install_github("jncohen/docdesigner", upgrade = "never")
 ```
 
 PDF output needs Pandoc 3.1.8 or newer (RStudio includes it) and xelatex
 (TinyTeX is enough).
+
+No GitHub account or token is needed. If the install fails with
+`HTTP error 401` / `Bad credentials`, an old GitHub token saved on your
+computer is being sent and rejected. Remove it and install again:
+
+```r
+Sys.unsetenv("GITHUB_PAT")
+gitcreds::gitcreds_delete()
+```
+
+If `GITHUB_PAT` is set in `.Renviron` (`usethis::edit_r_environ()`), delete
+that line as well.
 
 ## Outputs
 

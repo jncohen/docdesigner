@@ -25,9 +25,9 @@ engine turns into a typeset page. The promise is *same content, any style*: you
 point one document at a different style and it re-typesets, without your touching
 a word of the prose.
 
-Sixteen styles ship, in two sets. `academic` holds `minimal`, `modern`, `nature`,
-`methods`, `demography`, `ssrn`, `sociology`, `ajs`, `thesis` and `qc-thesis`.
-`public` holds `policy`, `government`, `economist`, `atlantic`, `humanities` and
+Seventeen styles ship, in two sets. `academic` holds `minimal`, `modern`,
+`nature`, `methods`, `demography`, `ssrn`, `sociology`, `ajs`, `thesis`,
+`qc-thesis` and `review` (a draft printed to mark up by hand). `public` holds `policy`, `government`, `economist`, `atlantic`, `humanities` and
 `bulletin`.
 
 This document was itself typeset by docdesigner, in the `methods` style.
@@ -40,6 +40,11 @@ document to PDF before, you already have all three.
 
 ## Installing LaTeX in RStudio
 
+If you have knitted to PDF before, skip to the next section: you already have
+LaTeX. To check, run `tinytex::is_tinytex()` in the console; `TRUE` means
+TinyTeX is installed and you should **not** run `install_tinytex()` again. If you
+have MiKTeX, MacTeX or TeX Live instead, skip this step too.
+
 If you have never knitted to PDF, install LaTeX from RStudio first. In the
 RStudio console, run:
 
@@ -50,19 +55,35 @@ tinytex::tlmgr_install("tex-gyre") # a font the bulletin style uses
 ```
 
 Then restart RStudio. TinyTeX is a small LaTeX installation made for R; it
-fetches any further LaTeX packages it needs the first time you knit. If you
-already have MiKTeX, MacTeX or TeX Live, skip this step.
+fetches any further LaTeX packages it needs the first time you knit.
 
 ## Installing docdesigner
 
 ```r
-# install.packages("remotes")
-remotes::install_github("jncohen/docdesigner")
+install.packages("remotes")   # skip if you already have it
+remotes::install_github("jncohen/docdesigner", upgrade = "never")
 
 library(docdesigner)
 designer_check()      # reports anything missing from the toolchain
-designer_styles()     # the sixteen styles, with their sets
+designer_styles()     # the seventeen styles, with their sets
 ```
+
+`upgrade = "never"` stops the install from asking whether to update your other
+packages. If RStudio asks to restart R before installing, say yes.
+
+You do **not** need a GitHub account or token: the package is public. If the
+install fails with `HTTP error 401` and `Bad credentials`, an old GitHub token
+saved on your computer (often from a course that set up GitHub in R) is being
+sent and rejected. Remove it and try again:
+
+```r
+Sys.unsetenv("GITHUB_PAT")
+gitcreds::gitcreds_delete()   # choose "Delete these credentials"
+remotes::install_github("jncohen/docdesigner", upgrade = "never")
+```
+
+If `GITHUB_PAT` is set in your `.Renviron` file, delete that line too
+(`usethis::edit_r_environ()` opens it), or the error returns next session.
 
 If `designer_check()` reports a problem, fix that before going further. Nearly
 every confusing failure downstream is a missing `xelatex` or a missing font.
@@ -77,8 +98,16 @@ Three tasks, in order. The second is the important one.
 
 ## Render something
 
-Make a new R Markdown document, or take any small one you have, and put this at
-the top:
+The easiest start is the starter document: in RStudio, **File › New File › R
+Markdown… › From Template › docdesigner PDF**, or run
+`docdesigner::designer_use()` to write `pdf.Rmd` into the current folder. Save
+the new file before you knit it; RStudio will not knit an unsaved document.
+
+Or take any small R Markdown document of yours and replace its header with
+this. **Indentation matters**: `docdesigner::pdf_document:` is indented two
+spaces and `style:` four. Text copied out of a PDF often loses those spaces, and
+the knit then fails or ignores the style without saying why, so check them
+after you paste.
 
 ```yaml
 ---
@@ -168,7 +197,7 @@ What makes a report actionable, in rough order of value:
 1. **Attach the PDF**, or a screenshot of the part that went wrong. I cannot
    judge a layout problem from a description.
 2. **Which style**, and whether other styles do the same thing. "`sociology`
-   only" and "all sixteen" are different bugs.
+   only" and "all seventeen" are different bugs.
 3. **A small `.Rmd` that reproduces it.** If your document is confidential, cut
    it down until it is not — that usually localises the problem anyway.
 4. **The output of `designer_check()`**, and of `sessionInfo()`.

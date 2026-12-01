@@ -1,9 +1,16 @@
 ---
+# In this header, indentation matters: keep the spaces as they are.
+# A knit that fails with "Parser error" or "did not find expected key"
+# almost always means a line here is indented differently from its
+# neighbours.
 title: "Document Title"
 author: "Your Name"
 date: "`r format(Sys.Date(), '%B %d, %Y')`"
+# The abstract may run over several lines. Indent every line by the same
+# two spaces, including the first, and leave no line less indented.
 abstract: |
-  A short summary of the document.
+  A short summary of the document. It can continue on a second line,
+  indented exactly like the first.
 output:
   docdesigner::pdf_document:
     style: policy
@@ -11,4 +18,4 @@ output:
 
 # Introduction
 
-Start writing here.
+Start writing here. Save the file before you knit it.

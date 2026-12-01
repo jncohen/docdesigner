@@ -7,8 +7,11 @@
 designer_styles()
 }
 \value{
-A data frame of styles with the set they come from.
+A data frame of styles with the set they come from, classed
+\code{dd_styles} for printing.
 }
 \description{
-List available docdesigner styles
+Prints each style under its set, with its description wrapped to the
+console width. The value is an ordinary data frame (columns \code{style},
+\code{label}, \code{description}, \code{set}); \code{as.data.frame()} drops the printing.
 }
