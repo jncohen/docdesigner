@@ -1,8 +1,13 @@
 Package: docdesigner
 Title: Publication-Inspired Templates for Research PDFs and Slides
 Version: 0.11.0
-Authors@R: person("Joseph N.", "Cohen", role = c("aut", "cre"),
-    email = "joseph.cohen@qc.cuny.edu")
+Authors@R: c(
+    person("Joseph N.", "Cohen", role = c("aut", "cre"),
+           email = "joseph.cohen@qc.cuny.edu"),
+    person("Jacquelyn", "Apostolo", role = "ctb",
+           comment = "alpha testing"),
+    person("Fariha", "Hossain", role = "ctb",
+           comment = "alpha testing"))
 Description: Pandoc/R Markdown templates for research papers, book chapters,
     reports and briefs. Provides publication-inspired, token-driven
     style sets so researchers can produce polished, audience-aware PDF output

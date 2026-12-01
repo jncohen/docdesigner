@@ -416,4 +416,10 @@ version, [TESTING.md](TESTING.md)).
 
 Thanks to:
 
-*(No testers listed yet.)*
+- **Jacquelyn Apostolo** tested 0.11.0 on Windows with TinyTeX, including a
+  35-page thesis converted from Word.
+- **Fariha Hossain** tested 0.11.0 and diagnosed the "401 Bad credentials"
+  install failure caused by a saved GitHub token.
+
+Their reports led to the `pdf_document()` rename, the readable
+`designer_styles()` listing and the install and template notes.
