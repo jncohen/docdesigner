@@ -1,0 +1,120 @@
+---
+title: "3. Choosing a style"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{3. Choosing a style}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+A **style** is a complete design for the page: typefaces, sizes, margins,
+colours, how the title, headings, tables and notes are set. You choose one by
+name:
+
+```yaml
+output:
+  docdesigner::pdf_document:
+    style: sociology
+```
+
+Styles ship in two **sets**. `academic` holds styles for papers, theses and
+drafts. `public` holds styles for writing addressed to a general or policy
+audience. To see a page of each, open the
+[style gallery](https://jncohen.github.io/docdesigner/articles/gallery.html)
+on the website, or render them yourself with `designer_specimens()`.
+
+Several styles are modelled on well-known publications. They borrow the
+layout and feel of those publications using open typefaces; they are not the
+publications' own templates, and a journal that supplies a template expects
+you to use its own.
+
+## The styles
+
+```{r styles-table, echo = FALSE, results = "asis"}
+# Built from the INSTALLED styles, so this table cannot disagree with what
+# ships. A hand-written table drifted badly in an earlier version.
+styles <- as.data.frame(docdesigner::designer_styles())
+for (set in unique(styles$set)) {
+  cat("\n### The `", set, "` set\n\n", sep = "")
+  rows <- styles[styles$set == set, ]
+  tab <- do.call(rbind, lapply(seq_len(nrow(rows)), function(i) {
+    s <- docdesigner::designer_style(rows$style[i])
+    data.frame(
+      Style    = paste0("`", rows$style[i], "`"),
+      `What it is` = rows$description[i],
+      Body     = s$typography$body,
+      Columns  = s$page$columns,
+      Sections = if (isTRUE(s$headings$number_sections)) "numbered" else "unnumbered",
+      check.names = FALSE, stringsAsFactors = FALSE)
+  }))
+  cat(paste(knitr::kable(tab, row.names = FALSE), collapse = "\n"), "\n")
+}
+```
+
+The help page `?docdesigner_styles` gives the same list with each style's
+page size, margins and type size.
+
+## Which one?
+
+**For a paper to circulate or submit.** `minimal` is the plain look of an
+unstyled R Markdown PDF and the default. `modern` is a clean preprint. `ssrn`
+is a working paper. `sociology`, `ajs` and `demography` follow social-science
+journals; `methods` suits papers with code; `nature` is a compact two-column
+article. With any of them, `doublespace: true` gives a manuscript for review
+and `title_layout: page` adds a title page.
+
+**For a thesis or dissertation.** `thesis` is plain and conservative.
+`qc-thesis` adds the Queens College title page for the MA in Data Analytics
+and Applied Social Research. See *Particular documents*.
+
+**For a draft you will print and mark up.** `review` has a wide writing
+margin, line and paragraph numbers and margin tags. See *Particular
+documents*.
+
+**For a policy or general audience.** `policy` is a think-tank brief.
+`government` follows federal statistical reports. `bulletin` is a two-column
+statistical bulletin. `economist` and `atlantic` follow magazine features.
+`humanities` follows university-press essays.
+
+## Things to know before you choose
+
+- **Two-column styles (`nature`, `economist`, `bulletin`) are hard on tables
+  and code.** Wide tables span both columns and move to the top of a later
+  page, tables never split across pages, and long code lines run past the
+  column. *Writing a document* gives the details. The last page of a
+  two-column document is also not balanced, so its right column can end well
+  above the left.
+- **`bulletin` needs the TeX Gyre fonts.** Full LaTeX installations include
+  them. With TinyTeX, install them once:
+  `tinytex::tlmgr_install("tex-gyre")`.
+- **Typefaces are open substitutes.** XITS stands in for Times, EB Garamond
+  for an oldstyle face, Source Serif 4 elsewhere. A style will not match its
+  model's proprietary typeface exactly.
+- **`minimal` leaves page 1 unnumbered.** This is intended.
+
+## Styles from elsewhere
+
+A style is a folder holding a `format.yml` file. To use one that is not
+installed, give its path:
+
+```yaml
+output:
+  docdesigner::pdf_document:
+    style: "path/to/my-style"
+```
+
+Sets of styles can be installed from GitHub and updated without updating the
+package:
+
+```r
+designer_install_set("academic")           # from jncohen/docdesigner
+designer_install_set(repo = "owner/repo")  # someone else's set
+designer_sets()                            # what is installed
+designer_update_sets()                     # fetch newer versions
+```
+
+Installed sets are kept in your R user directory and survive package
+updates. If an installed style has the same name as a built-in one, the
+installed one is used, with a warning.
+
+To write a style of your own, read *Creating a style*.

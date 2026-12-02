@@ -1,5 +1,14 @@
 # docdesigner (development version)
 
+- **The documentation is now a guide.** Six vignettes, read in order: Getting
+  started, Writing a document, Choosing a style, Particular documents,
+  Creating a style, Troubleshooting. They replace the User Manual, Style
+  Gallery, Publishing Workflows and Fonts and Troubleshooting vignettes. New
+  help pages cover what a function reference cannot: `?docdesigner` (a map),
+  `?docdesigner_yaml` (every header field and format option),
+  `?docdesigner_styles` (each style) and `?docdesigner_tokens` (every
+  token). The last two are generated from the styles and the schema.
+
 - **`pdf()` is now `pdf_document()`.** `library(docdesigner)` masked
   `grDevices::pdf()`, so code that saved a plot with `pdf()` called
   docdesigner's format instead. In the YAML, write

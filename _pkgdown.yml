@@ -9,21 +9,27 @@ navbar:
     right: [github]
 
 articles:
-  - title: Start
+  - title: The guide
+    desc: Six chapters, in reading order.
     contents:
       - getting-started
-      - user-manual
-  - title: Styles
+      - writing-documents
+      - choosing-a-style
+      - particular-documents
+      - creating-styles
+      - troubleshooting
+  - title: Gallery
     contents:
       - articles/gallery
-      - style-gallery
-      - creating-styles
-  - title: Publishing
-    contents:
-      - publishing-workflows
-      - font-installation-troubleshooting
 
 reference:
+  - title: Writing documents
+    desc: What goes in a document's header, and the styles it can name.
+    contents:
+      - docdesigner-package
+      - docdesigner_yaml
+      - docdesigner_styles
+      - docdesigner_tokens
   - title: Outputs
     contents:
       - pdf_document

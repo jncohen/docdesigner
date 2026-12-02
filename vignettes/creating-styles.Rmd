@@ -1,8 +1,8 @@
 ---
-title: "Creating a style"
+title: "5. Creating a style"
 output: rmarkdown::html_vignette
 vignette: >
-  %\VignetteIndexEntry{Creating a style}
+  %\VignetteIndexEntry{5. Creating a style}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 ---

@@ -1,0 +1,182 @@
+---
+title: "4. Particular documents"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{4. Particular documents}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+Three kinds of document need more than a style name: a thesis, a draft
+printed for marking up by hand, and a page for the web.
+
+## A thesis
+
+Two styles set a thesis. `thesis` is plain and conservative: double-spaced
+12pt type, a 1.5-inch binding margin and chapters on new pages. `qc-thesis`
+is the same with the Queens College title page for the MA in Data Analytics
+and Applied Social Research.
+
+Both use the thesis title layout:
+
+1. a title page with the degree statement and, if asked for, signature lines
+   for the committee;
+2. an optional copyright page;
+3. the contents, acknowledgements and abstract, numbered i, ii, iii;
+4. the body, with chapters starting on new pages from page 1.
+
+```yaml
+---
+title: "Thesis Title"
+author: "Student Name"
+date: "May 2027"
+degree: "Master of Arts in Sociology"
+institution: "Queens College"
+committee:
+  - name: "Faculty Member"
+    role: "Committee Chair"
+  - name: "Second Reader"
+    role: "Committee Member"
+signatures: true
+copyright: true
+toc: true
+acknowledgements: |
+  ...
+abstract: |
+  ...
+output:
+  docdesigner::pdf_document:
+    style: qc-thesis
+---
+```
+
+| Field | What it does |
+|---|---|
+| `degree` | The degree named in the statement on the title page. `qc-thesis` fills this in. |
+| `institution` | One line, or a list of lines. |
+| `committee` | A list of people, each with a `name` and a `role`. |
+| `signatures` | `true` prints a signature line for each committee member on the title page. On by default in `qc-thesis`; `signatures: false` removes them. |
+| `copyright` | `true` adds a copyright page. |
+| `toc` | `true` adds the table of contents. |
+
+Each level-one heading (`#`) is a chapter. Any style can take the thesis
+layout with `title_layout: thesis` under `docdesigner::pdf_document:`.
+
+Check the requirements of your own program before submitting. The
+`qc-thesis` format follows the Queens College graduate thesis rules; an
+individual program may ask for more.
+
+## A draft for review
+
+The `review` style is for a manuscript you print, read slowly and mark up by
+hand. It is not a publication design. Every choice serves writing on the page
+and finding each mark again in the source.
+
+```yaml
+---
+title: "Paper Title"
+warning: auto
+output:
+  docdesigner::pdf_document:
+    style: review
+    changes_since: v1.0
+---
+```
+
+What it gives you:
+
+- **Room to write.** A 3-inch right margin on every page and space between
+  paragraphs. The text is ragged and unhyphenated.
+- **Line and paragraph numbers.** Line numbers (every fifth, restarting on
+  each page) in the right margin and paragraph numbers in the left, so "p. 7,
+  l. 15" or "para. 14" names a spot in this printout and the next.
+- **A map of the argument.** The body opens with every heading to two levels
+  and its page. Write headings as claims: a heading of fewer than four words
+  is flagged `LABEL?` in the margin.
+- **A stamp on every page.** The running head names the section; the foot
+  gives the title, the git version (with `+` when the file has uncommitted
+  changes) and the date. `warning: auto` adds a stamped "Review draft" line
+  to page 1.
+- **Citation keys** printed after each citation.
+- **Changebars** beside every paragraph changed since the latest git tag, or
+  since `changes_since`, which may be a git tag, branch or commit, or the
+  path to an earlier copy of the file. They compare prose and ignore inline R
+  code, citations and numbers.
+- **Nothing moves.** Tables and figures stay where they are written.
+
+To turn one feature off for a single printout, use `markup`:
+
+```yaml
+output:
+  docdesigner::pdf_document:
+    style: review
+    markup:
+      line_numbers: 0
+```
+
+The keys are `line_numbers`, `paragraph_numbers`, `flags`, `cite_keys`,
+`map`, `claim_check`, `changebars` and `floats`.
+
+### Margin tags
+
+A tag written in the text prints in the right margin beside its line, and
+stays there on every printout until you delete it from the source.
+
+| Tag | Short form | Prints | Use it for |
+|---|---|---|---|
+| `[[VERIFY]]` | `[[V]]` | VERIFY | a citation not yet checked against its source |
+| `[[CITE]]` | `[[C]]` | CITATION NEEDED | a claim with no citation |
+| `[[FACT]]` | `[[F]]` | FACT CHECK | a fact to confirm |
+| `[[RECOMPUTE]]` | `[[N]]` | RECOMPUTE | a number whose data or model may change |
+| `[[QUESTION]]` | `[[Q]]` | QUESTION | a point to put to a coauthor |
+| `[[TODO]]` | | TODO | work still to do |
+| `[[WEAK]]` | | WEAK | an argument that does not yet hold |
+| `[[CUT]]` | | CUT | a passage to consider removing |
+| `[[CHECK]]` | | CHECK | anything else to look at again |
+| `[[FIX]]` | | FIX | a known error |
+
+Rules for writing tags:
+
+- Any tag takes a note after a colon: `[[TODO: add the 2019 wave]]`. The tag
+  goes to the margin and the words print in the text, in the tag colour.
+- Leave a space between a citation and its tag: `[@key] [[V]]` or
+  `@key [[V]]`. Written `[@key][[V]]`, Markdown reads the pair as a link and
+  the tag is lost.
+- Two tags on one line stack in the margin.
+- Use tags in ordinary paragraphs and list items. Do not put one in a
+  heading, a caption, a code chunk or the header.
+- Text in double brackets that is not on the list, like `[[not a tag]]`,
+  prints as written.
+- Tags print in the margin only in `review`. In every other style they
+  appear in the text as typed, so delete them before a final render.
+
+## A page for the web
+
+`docdesigner::html` writes plain HTML to paste into WordPress or another
+content system. It does not reproduce the PDF design, and styles do not apply
+to it.
+
+```yaml
+---
+title: "Article Title"
+author: "Your Name"
+output:
+  docdesigner::html
+---
+```
+
+By default it writes only the body of the page, copies the document's images
+into a folder beside the HTML file, and writes a short publishing checklist.
+Turn any of these off with `body_only: false`, `assets: false` or
+`checklist: false`.
+
+Before publishing:
+
+1. Open the HTML file and check figures, tables, citations and links.
+2. Upload the copied images to the site's media library.
+3. Paste the HTML into the editor and preview the post on a desktop and a
+   phone.
+
+A starter document comes with the package: `designer_use(template = "html")`,
+or **File > New File > R Markdown... > From Template > docdesigner HTML** in
+RStudio.

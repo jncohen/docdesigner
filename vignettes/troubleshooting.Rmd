@@ -1,0 +1,134 @@
+---
+title: "6. Troubleshooting"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{6. Troubleshooting}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+Start with the check. It finds most problems:
+
+```r
+docdesigner::designer_check()
+```
+
+It reports, for each thing the package needs, `OK` or what is wrong: the
+template, fonts, citation style, token schema and styles that come with the
+package; `rmarkdown`; pandoc; and the LaTeX engines it can find.
+
+## Installing the package
+
+**`there is no package called 'remotes'`.** Run
+`install.packages("remotes")` first.
+
+**The install stops and asks which packages to update.** Press Enter to skip
+the updates, or install with
+`remotes::install_github("jncohen/docdesigner", upgrade = "never")`. If
+RStudio then asks to restart R before installing, say yes.
+
+**`HTTP error 401` and `Bad credentials`.** You do not need a GitHub account
+or token to install docdesigner. This error means an old GitHub token saved
+on your computer, often by a course that set up GitHub in R, is being sent
+and rejected. Remove it and install again:
+
+```r
+Sys.unsetenv("GITHUB_PAT")
+gitcreds::gitcreds_delete()   # choose "Delete these credentials"
+remotes::install_github("jncohen/docdesigner", upgrade = "never")
+```
+
+A token can be saved in two places, which is why both lines are needed. If
+`GITHUB_PAT` is also set in your `.Renviron` file, delete that line too, or
+the error returns in the next session; `usethis::edit_r_environ()` opens the
+file.
+
+## Knitting
+
+**RStudio will not knit.** Save the document first. A new, unsaved document
+cannot be knitted.
+
+**`Parser error`, or `did not find expected key`.** The header's indentation
+is wrong. The message gives a line and column but does not name the cause.
+Check that:
+
+- `docdesigner::pdf_document:` is indented two spaces and `style:` four;
+- every line of a multi-line `abstract:` or `acknowledgements:` is indented
+  by the same two spaces, including the first;
+- no tab characters are used for indentation.
+
+**The PDF is produced but is not in the style.** The `output:` lines have
+lost their indentation, usually after pasting from a PDF, so R Markdown used
+its default format. Restore the indentation shown in *Getting started*.
+
+**`docdesigner::pdf() is now docdesigner::pdf_document()`.** The format was
+renamed. Change `docdesigner::pdf:` to `docdesigner::pdf_document:` in the
+header. The old name still works for now.
+
+**`pdf_document() needs pandoc 3.1.8 or newer`.** Update RStudio, which
+brings a newer pandoc, or install pandoc from <https://pandoc.org>.
+
+**`xelatex` not found, or a LaTeX error about a missing package.** Install a
+LaTeX distribution. TinyTeX is the smallest:
+
+```r
+install.packages("tinytex")
+tinytex::install_tinytex()
+```
+
+TinyTeX fetches further LaTeX packages the first time a document needs them,
+so a first knit can be slow. Do not run `install_tinytex()` when TinyTeX is
+already installed (`tinytex::is_tinytex()` returns `TRUE`).
+
+**A font is missing in the `bulletin` style.** It uses TeX Gyre Heros. With
+TinyTeX, install it once: `tinytex::tlmgr_install("tex-gyre")`.
+
+**Saving a plot with `pdf()` fails after `library(docdesigner)`.** While the
+old name `pdf()` is still exported, attaching the package hides R's own
+`pdf()` graphics device. Write `grDevices::pdf()`, or do not attach the
+package: the header's `docdesigner::pdf_document` works without
+`library(docdesigner)`.
+
+## Layout
+
+**A table is not where I wrote it.** Short tables are kept whole and may move
+to the top of the next page; in two-column styles every table is placed by
+LaTeX. Refer to tables by number. See *Writing a document*.
+
+**A table runs off the page in a two-column style.** Tables there never
+split and their cells do not wrap. Shorten the table or use a single-column
+style.
+
+**A heading sits at the foot of a page with white space under it, and the
+plot is on the next page.** A plot with no caption cannot move or shrink, so
+when it does not fit it takes the next page. Give the chunk a caption with
+`fig.cap`, or reduce `fig.height`.
+
+**Margin tags such as `[[TODO]]` print in the text.** They print in the
+margin only in the `review` style. Delete them before rendering in another
+style.
+
+## Fonts
+
+You should not need to install fonts. The package includes the faces its
+styles use (Source Serif 4, EB Garamond, XITS and Fira Code) and loads them
+from its own folder. A style may bring further faces in its own folder.
+
+## Project copies of the package's files
+
+Most projects use the files inside the package and need none of this.
+`designer_use(local_assets = TRUE)` copies the fonts, citation style and
+style sets into a project so that they can be edited there, and
+`designer_update_templates()` refreshes such copies after the package is
+updated.
+
+## Reporting a problem
+
+Send a report to the address on the package's GitHub page, or open an issue
+at <https://github.com/jncohen/docdesigner/issues>. Include:
+
+1. the PDF, or a screenshot of what went wrong;
+2. which style, and whether other styles do the same;
+3. a small `.Rmd` that reproduces it;
+4. the output of `designer_check()` and `sessionInfo()`;
+5. what you expected instead.
