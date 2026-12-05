@@ -1,10 +1,10 @@
-# docdesigner style — humanities
+# docdesigner style: humanities
 # The unhurried look of a university-press humanities essay (Critical Inquiry /
 # a scholarly book chapter): a single narrow column of oldstyle EB Garamond set
 # with generous leading, a centred small-caps display title over a short
 # ornamental rule, an italic subtitle, a small-caps incipit on the opening
 # paragraph, real footnotes below a short separator rule, block quotations
-# without quote marks, and no abstract. Colour is nearly absent — a single deep
+# without quote marks, and no abstract. Colour is nearly absent: a single deep
 # sepia accent for footnote markers and links.
 #
 # Rebuilt 2026-07-18 from the token-faithful model set
@@ -41,7 +41,7 @@ typography.microtype: true
 
 # ---- colour (near-absent; single deep sepia accent) -----------------------
 color.text: "#211E18"                 # warm near-black on a faintly warm page
-color.accent: "#5A3A2E"               # deep sepia-brown — footnote marks + links
+color.accent: "#5A3A2E"               # deep sepia-brown: footnote marks + links
 color.muted: "#6E6553"                 # 2026-10 design review
 color.rule: "#B7AE97"                 # warm grey ornamental / separator rules
 links.color: accent

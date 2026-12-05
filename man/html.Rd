@@ -23,3 +23,9 @@ An R Markdown output format.
 Produces body-only HTML suitable for copying into a CMS such as WordPress.
 It does not try to reproduce the PDF layout.
 }
+\examples{
+\dontshow{if (rmarkdown::pandoc_available()) withAutoprint(\{ # examplesIf}
+fmt <- html()
+class(fmt)
+\dontshow{\}) # examplesIf}
+}

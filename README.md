@@ -84,7 +84,7 @@ In R, four help pages cover the same ground for reference: `?docdesigner`,
 
 ## Known limitations
 
-1. **Tables in two-column styles** (`nature`, `economist`) are floats: they
+1. **Tables in two-column styles** (`compact`, `weekly`) are floats: they
    move, never split across pages, and lose their column widths. See
    *Writing a document* in the guide.
 2. **The author `orcid` is not printed.**
@@ -130,12 +130,5 @@ credited here. To take part, follow the
 [alpha testing instructions](alpha-testing-instructions.pdf) (or the short
 version, [TESTING.md](TESTING.md)).
 
-Thanks to:
-
-- **Jacquelyn Apostolo** tested 0.11.0 on Windows with TinyTeX, including a
-  35-page thesis converted from Word.
-- **Fariha Hossain** tested 0.11.0 and diagnosed the "401 Bad credentials"
-  install failure caused by a saved GitHub token.
-
-Their reports led to the `pdf_document()` rename, the readable
-`designer_styles()` listing and the install and template notes.
+Thanks to Jacquelyn Apostolo and Fariha Hossain for alpha testing and
+documentation development.

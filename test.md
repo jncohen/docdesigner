@@ -33,7 +33,6 @@ doublespace: false
 numbersections: true
 # maincolumns: 2            # uncomment to test two-column + references fix
 bibliography: test.bib
-csl: default.csl
 ---
 
 # Section 1: Body Text

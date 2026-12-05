@@ -25,7 +25,7 @@ Use:
 
 ```r
 docdesigner::designer_styles()
-docdesigner::designer_gallery()
+docdesigner::designer_gallery("gallery")
 ```
 
 Built-in styles live in `inst/sets/<set>/styles/<style>/format.yml`.

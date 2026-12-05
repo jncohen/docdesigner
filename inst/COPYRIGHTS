@@ -1,0 +1,68 @@
+The docdesigner package is copyright Joseph N. Cohen and is released under
+the MIT licence (see the file LICENSE).
+
+It includes the following works by others, each under its own licence.
+
+Fonts (inst/fonts), SIL Open Font License 1.1; the text is in
+inst/fonts/OFL.txt.
+
+  Source Serif 4 (SourceSerif4-*.otf)
+    Copyright 2014-2023 Adobe (http://www.adobe.com/), with Reserved Font
+    Name 'Source'.
+    https://github.com/adobe-fonts/source-serif
+
+  EB Garamond (EBGaramond-*.otf)
+    Copyright 2017 The EB Garamond Project Authors
+    https://github.com/octaviopardo/EBGaramond12
+
+  Fira Code (FiraCode-*.ttf)
+    Copyright 2014-2021 The Fira Code Project Authors
+    https://github.com/tonsky/FiraCode
+
+  XITS (XITS-*.otf)
+    Copyright 2001-2011 the STI Pub Companies (the American Chemical
+    Society, the American Institute of Physics, the American Mathematical
+    Society, the American Physical Society, Elsevier, Inc., and the
+    Institute of Electrical and Electronic Engineers, Inc.). Portions
+    copyright 1998-2003 MicroPress, Inc.; 1990 Elsevier, Inc.; 2014, 2015
+    (URW)++ Design & Development; 2009-2019 Khaled Hosny; and Daniel
+    Benjamin Miller.
+    https://github.com/aliftype/xits
+
+LaTeX template (inst/templates/docdesigner.tex), BSD 3-clause licence.
+
+  Derived from Pandoc's default LaTeX template, which is dual-licensed under
+  the GPL (version 2 or later) or the BSD 3-clause licence; it is used here
+  under the BSD 3-clause licence.
+  https://github.com/jgm/pandoc-templates
+
+Copyright (c) 2014-2024, John MacFarlane
+
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+
+    * Redistributions of source code must retain the above copyright
+      notice, this list of conditions and the following disclaimer.
+
+    * Redistributions in binary form must reproduce the above
+      copyright notice, this list of conditions and the following
+      disclaimer in the documentation and/or other materials provided
+      with the distribution.
+
+    * Neither the name of John MacFarlane nor the names of other
+      contributors may be used to endorse or promote products derived
+      from this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+"AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
+OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.

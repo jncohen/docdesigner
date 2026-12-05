@@ -14,7 +14,7 @@ docdesigner::designer_check()
 ```
 
 It reports, for each thing the package needs, `OK` or what is wrong: the
-template, fonts, citation style, token schema and styles that come with the
+template, fonts, token schema and styles that come with the
 package; `rmarkdown`; pandoc; and the LaTeX engines it can find.
 
 ## Installing the package
@@ -61,9 +61,9 @@ Check that:
 lost their indentation, usually after pasting from a PDF, so R Markdown used
 its default format. Restore the indentation shown in *Getting started*.
 
-**`docdesigner::pdf() is now docdesigner::pdf_document()`.** The format was
-renamed. Change `docdesigner::pdf:` to `docdesigner::pdf_document:` in the
-header. The old name still works for now.
+**`'pdf' is not an exported object from 'namespace:docdesigner'`.** The format
+was renamed in 0.12.0. Change `docdesigner::pdf:` to
+`docdesigner::pdf_document:` in the header.
 
 **`pdf_document() needs pandoc 3.1.8 or newer`.** Update RStudio, which
 brings a newer pandoc, or install pandoc from <https://pandoc.org>.
@@ -82,12 +82,6 @@ already installed (`tinytex::is_tinytex()` returns `TRUE`).
 
 **A font is missing in the `bulletin` style.** It uses TeX Gyre Heros. With
 TinyTeX, install it once: `tinytex::tlmgr_install("tex-gyre")`.
-
-**Saving a plot with `pdf()` fails after `library(docdesigner)`.** While the
-old name `pdf()` is still exported, attaching the package hides R's own
-`pdf()` graphics device. Write `grDevices::pdf()`, or do not attach the
-package: the header's `docdesigner::pdf_document` works without
-`library(docdesigner)`.
 
 ## Layout
 
@@ -117,9 +111,9 @@ from its own folder. A style may bring further faces in its own folder.
 ## Project copies of the package's files
 
 Most projects use the files inside the package and need none of this.
-`designer_use(local_assets = TRUE)` copies the fonts, citation style and
+`designer_use(".", local_assets = TRUE)` copies the fonts and
 style sets into a project so that they can be edited there, and
-`designer_update_templates()` refreshes such copies after the package is
+`designer_update_templates(".")` refreshes such copies after the package is
 updated.
 
 ## Reporting a problem

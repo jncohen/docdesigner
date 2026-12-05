@@ -12,3 +12,8 @@ One row per token: key, type, allowed values, default, status.
 \description{
 The token vocabulary as a data frame
 }
+\examples{
+tokens <- designer_tokens()
+nrow(tokens)
+head(tokens)
+}

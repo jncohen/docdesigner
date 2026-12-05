@@ -1,4 +1,4 @@
-# docdesigner style schema — the single source of truth.
+# docdesigner style schema: the single source of truth.
 #
 # The validator reads this file. The design brief is generated from this file. The
 # renderer consults it for scale lookups. Nothing about the token vocabulary is
@@ -217,7 +217,7 @@ tokens:
   title.abstract.label: {type: string, default: "Abstract", status: impl}
   title.abstract.rule:  {type: bool, default: false, status: impl}
   title.abstract.show:  {type: bool, default: true, status: impl,
-                         doc: "false suppresses it entirely — a magazine feature has a deck, not an abstract."}
+                         doc: "false suppresses it entirely: a magazine feature has a deck, not an abstract."}
   title.abstract.label_style: {type: enum, values: [heading, runin, none], default: heading, status: impl,
                                doc: "heading: centred bold over the block. runin: small-caps label inline with the first line. none: no label."}
   title.abstract.indent: {type: "scale:indent", default: none, status: impl, doc: "Inset from BOTH margins."}
@@ -310,7 +310,7 @@ tokens:
   header_footer.header.right:  {type: enum, values: [none, title, runningtitle, author, surname, section, page, folio, stamp], default: none, status: impl}
   header_footer.header.rule:   {type: bool, default: false, status: impl}
   header_footer.header.fill:   {type: role, nullable: true, status: impl,
-                                doc: "Fill the running head with a full-bleed colour band spanning the whole paper width, not just the text block. The Economist flag and a government masthead. Suppresses header.rule, which a filled band does not want."}
+                                doc: "Fill the running head with a full-bleed colour band spanning the whole paper width, not just the text block. Used by weekly and government. Suppresses header.rule, which a filled band does not want."}
   header_footer.header.bleed:  {type: bool, default: true, status: impl,
                                 doc: "With header.fill: true runs the band to the paper edges; false keeps it to the text measure, aligned with the body."}
   header_footer.header.color:  {type: role, nullable: true, status: impl,

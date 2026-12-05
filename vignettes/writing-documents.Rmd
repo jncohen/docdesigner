@@ -62,7 +62,7 @@ document needs it.
 | `date` | Any text. `` `r format(Sys.Date(), '%B %d, %Y')` `` prints today's date. |
 | `abstract` | The abstract. Every style prints it. |
 | `keywords` | A list, printed with the abstract in styles that show keywords. |
-| `kicker` | The small label above the title. Replaces the style's own ("POLICY BRIEF" in `policy`, "WORKING PAPER" in `ssrn` and `economist`), adds one to a style without, and `kicker: ""` removes it. |
+| `kicker` | The small label above the title. Replaces the style's own ("POLICY BRIEF" in `policy`, "WORKING PAPER" in `working-paper` and `weekly`), adds one to a style without, and `kicker: ""` removes it. |
 | `warning` | A line set between two rules, such as "DRAFT IN PROGRESS: DO NOT CIRCULATE". `warning: auto` prints a "Review draft" line with the git version and date. |
 | `acknowledgements` | A paragraph or more of thanks. `acknowledgments` also works. |
 | `bibliography` | A `.bib` file of references. |
@@ -141,7 +141,7 @@ Write tables in Markdown, or produce them from R with `knitr::kable()`.
 Because a table can move, refer to it by number ("Table 2"), not as "the
 table below".
 
-**In two-column styles (`nature`, `economist`, `bulletin`) every table is
+**In two-column styles (`compact`, `weekly`, `bulletin`) every table is
 placed by LaTeX**, and the limits are tighter:
 
 - A table that fits one column stays in the column. A wider one spans both

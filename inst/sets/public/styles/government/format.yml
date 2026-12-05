@@ -1,8 +1,8 @@
-# docdesigner style — government
+# docdesigner style: government
 # The official statistical-bulletin look of a federal statistics agency
 # (Census Bureau / Federal Reserve research reports): a solid navy agency
 # masthead band with a thin gold rule, a report-series line, a boxed
-# "Highlights" panel, numbered navy sections, and — the core of the identity —
+# "Highlights" panel, numbered navy sections and, at the core of the identity,
 # gridded, zebra-striped data tables with navy header rows, tabular figures,
 # and a source note. Data-forward and institutional.
 #
@@ -11,7 +11,7 @@
 # masthead band has no expression in the token vocabulary (no bleed concept);
 # margins are set from the BODY page instead and the band is flagged in
 # fidelity.md. FLAT dotted-key format (schema v2). Validates clean against
-# schema.yml (0 errors; the prior 18 are resolved — see fidelity.md).
+# schema.yml (0 errors; the prior 18 are resolved; see fidelity.md).
 
 id: government
 label: Government
@@ -43,7 +43,7 @@ typography.microtype: true
 
 # ---- colour (institutional navy + gold accent) ----------------------------
 color.text: "#1C2126"
-color.accent: "#1A3A5C"              # federal navy — section heads, rules, (masthead)
+color.accent: "#1A3A5C"              # federal navy: section heads, rules, (masthead)
 color.accent2: "#C4A64B"             # gold masthead/running-head stripe (see fidelity)
 color.muted: "#5A636B"
 color.knockout: "#FFFFFF"

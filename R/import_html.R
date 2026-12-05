@@ -26,16 +26,16 @@
 #' cannot answer.
 #'
 #' This produces a starting point, not a finished style. Tokens with no CSS
-#' analogue -- above all `title.layout`, the print-page architecture; also
+#' analogue (above all `title.layout`, the print-page architecture; also
 #' `page.columns`, `page.margin`, `page.twoside`, `header_footer.*`,
-#' and heading/table rule and role choices -- are
+#' and heading/table rule and role choices) are
 #' left at the seed style's value and named in the printed report. Set those
 #' by hand, informed by looking at the design itself.
 #' They are print-page architecture with no analogue in a screen layout, so
 #' they are never guessed; [designer_tokens()] lists the vocabulary to choose
 #' from.
 #'
-#' Run [designer_validate_style()] on the result before rendering with it --
+#' Run [designer_validate_style()] on the result before rendering with it:
 #' an extracted colour, font, or scale can still be malformed or reference a
 #' font family that is not bundled and needs to be declared and shipped
 #' under `assets/fonts/`.
@@ -43,12 +43,25 @@
 #' @param html Path to the exported HTML file.
 #' @param id New style id.
 #' @param from Existing style to seed unresolved tokens from. Default `"minimal"`.
-#' @param path Destination directory (a style bundle folder is created inside,
-#'   as in [designer_new_style()]).
+#' @param path Destination directory, for example `"."` for the working
+#'   directory. A folder named for the style is created inside it, as in
+#'   [designer_new_style()].
 #' @param label Human-readable style label. Defaults to `id`.
 #' @return The new style directory, invisibly. Prints an extraction report.
+#' @examplesIf requireNamespace("xml2", quietly = TRUE)
+#' page <- tempfile(fileext = ".html")
+#' writeLines(c(
+#'   "<html><head><style>",
+#'   ":root { --accent: #7a1f2b; }",
+#'   "body { font-family: 'Source Serif 4', serif; color: #222222; }",
+#'   "h1 { color: var(--accent); }",
+#'   "</style></head>",
+#'   "<body><h1>A title</h1><p>Some text.</p></body></html>"), page)
+#' dir <- tempfile("styles-")
+#' designer_import_html(page, id = "my-mockup", path = dir)
+#' unlink(c(page, dir), recursive = TRUE)
 #' @export
-designer_import_html <- function(html, id, from = "minimal", path = ".", label = id) {
+designer_import_html <- function(html, id, from = "minimal", path, label = id) {
   if (!requireNamespace("xml2", quietly = TRUE)) {
     stop("The 'xml2' package is required: install.packages(\"xml2\").", call. = FALSE)
   }
@@ -160,7 +173,7 @@ designer_import_html <- function(html, id, from = "minimal", path = ".", label =
     paste0("# Seeded from '", from, "' for every token the export did not answer."),
     "# Flat keys only. Run designer_validate_style() before rendering.",
     "#",
-    "# NOT extracted -- print-page architecture has no analogue in a screen",
+    "# NOT extracted: print-page architecture has no analogue in a screen",
     "# canvas and is never guessed. Set these by hand after reviewing the",
     "# design itself (designer_tokens() lists the values):",
     "#   title.layout, page.columns, page.margin, page.twoside,",
@@ -181,15 +194,18 @@ designer_import_html <- function(html, id, from = "minimal", path = ".", label =
     data.frame(key = character(), value = character(), source = character())
   }
 
-  cat("docdesigner: drafted style '", id, "' at ", out, "\n\n", sep = "")
-  cat("Extracted ", nrow(report), " token(s) from the CSS:\n", sep = "")
-  if (nrow(report)) print(report, row.names = FALSE)
-  cat("\nNot extracted -- structural tokens with no CSS analogue, left at '",
-      from, "'s value:\n", sep = "")
-  cat("  title.layout, page.columns, page.margin, page.twoside, header_footer.*,\n",
-      "  headings.<h>.color, headings.<h>.rule.*,\n",
-      "  title.rule.*, table.style, paragraph.indent vs paragraph.spacing\n", sep = "")
-  cat("\nRun designer_validate_style('", id, "') next.\n", sep = "")
+  message("docdesigner: drafted style '", id, "' at ", out, "\n")
+  message("Extracted ", nrow(report), " token(s) from the CSS:")
+  if (nrow(report)) {
+    message(paste(utils::capture.output(print(report, row.names = FALSE)),
+                  collapse = "\n"))
+  }
+  message("\nNot extracted: structural tokens with no CSS analogue, left at '",
+          from, "'s value:\n",
+          "  title.layout, page.columns, page.margin, page.twoside, header_footer.*,\n",
+          "  headings.<h>.color, headings.<h>.rule.*,\n",
+          "  title.rule.*, table.style, paragraph.indent vs paragraph.spacing\n")
+  message("Run designer_validate_style() on the new style next.")
 
   invisible(dest)
 }

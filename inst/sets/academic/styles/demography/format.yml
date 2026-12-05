@@ -1,4 +1,4 @@
-# docdesigner style — demography
+# docdesigner style: demography
 # The quietly authoritative look of long-established social-demography
 # journals: a single wide-measure column of oldstyle EB Garamond, centred
 # small-caps section heads, an italic run-in sub-head, a run-in-labelled
@@ -37,7 +37,7 @@ typography.microtype: true
 
 # ---- colour (near-monochrome + muted ink-blue) ----------------------------
 color.text: "#1B1B18"               # warm near-black on a faintly warm page
-color.accent: "#2A4B6E"             # muted ink-blue — links + rules only
+color.accent: "#2A4B6E"             # muted ink-blue: links + rules only
 color.muted: "#6A6862"
 color.rule: "#C9C6BC"
 links.color: accent

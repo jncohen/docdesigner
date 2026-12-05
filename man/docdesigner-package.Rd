@@ -91,12 +91,18 @@ Useful links:
 
 }
 \author{
-\strong{Maintainer}: Joseph N. Cohen \email{joseph.cohen@qc.cuny.edu}
+\strong{Maintainer}: Joseph N. Cohen \email{joseph.cohen@qc.cuny.edu} [copyright holder]
 
 Other contributors:
 \itemize{
-  \item Jacquelyn Apostolo (alpha testing) [contributor]
-  \item Fariha Hossain (alpha testing) [contributor]
+  \item Jacquelyn Apostolo (alpha testing and documentation development) [contributor]
+  \item Fariha Hossain (alpha testing and documentation development) [contributor]
+  \item Adobe (Source Serif 4 fonts) [copyright holder]
+  \item The EB Garamond Project Authors (EB Garamond fonts) [copyright holder]
+  \item The Fira Code Project Authors (Fira Code fonts) [copyright holder]
+  \item Khaled Hosny (XITS fonts) [copyright holder]
+  \item STI Pub Companies (STIX fonts, from which XITS derives) [copyright holder]
+  \item John MacFarlane (Pandoc's LaTeX template, from which docdesigner.tex derives) [copyright holder]
 }
 
 }

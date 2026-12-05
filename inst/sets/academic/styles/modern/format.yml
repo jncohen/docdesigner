@@ -1,8 +1,8 @@
-# docdesigner style — modern (until 2026-10 named minimal)
+# docdesigner style: modern (until 2026-10 named minimal)
 # The clean, modern preprint of the arXiv tradition: a single wide-measure
 # column of Source Serif 4, numbered accent section heads in the same face, a
 # flush-left accent title over a heavy accent rule, a run-in abstract, and a
-# near-monochrome palette whose one colour — a muted ink-blue — carries the
+# near-monochrome palette whose one colour, a muted ink-blue, carries the
 # title rule, section numbers, headings, and links.
 #
 # Rebuilt 2026-07-18 from the token-faithful model set
@@ -34,7 +34,7 @@ typography.mono_scale: 0.9           # firstpage code note: Fira Code at 0.9
 
 # ---- colour (near-monochrome + one muted ink-blue accent) -------------------
 color.text:    "#1A1A1A"             # near-black body ink
-color.accent:  "#244A7A"            # muted ink-blue — title, heads, numbers, links
+color.accent:  "#244A7A"            # muted ink-blue: title, heads, numbers, links
 color.muted:   "#6B6B6B"            # bylines, captions, running head
 color.rule:    "#C9C9C9"            # hairline rules / head separator
 color.code_bg: "#F6F7F9"            # light code panel (see declared-inert)
@@ -44,7 +44,7 @@ headings.number_sections: true       # "1  Introduction", numbers in accent
 headings.h1.scale: 1.5               # section: 21px on 14px base
 headings.h2.scale: 1.15              # subsection: 16px
 headings.h3.scale: 0.95              # sub-subsection: 13px
-# weight bold and colour accent are the schema defaults — inherited.
+# weight bold and colour accent are the schema defaults.
 
 # ---- title (flush-left accent title over a heavy accent rule) ---------------
 title.layout: header

@@ -169,7 +169,7 @@ A token is one line of \code{format.yml}, written as a dotted key and a value: \
   \item{\code{title.abstract.size}}{0.7 to 1.2. Default: \code{0.95}.}
   \item{\code{title.abstract.label}}{string. Default: \code{Abstract}.}
   \item{\code{title.abstract.rule}}{true | false. Default: \code{FALSE}.}
-  \item{\code{title.abstract.show}}{true | false. Default: \code{TRUE}. false suppresses it entirely — a magazine feature has a deck, not an abstract.}
+  \item{\code{title.abstract.show}}{true | false. Default: \code{TRUE}. false suppresses it entirely: a magazine feature has a deck, not an abstract.}
   \item{\code{title.abstract.label_style}}{heading | runin | none. Default: \code{heading}. heading: centred bold over the block. runin: small-caps label inline with the first line. none: no label.}
   \item{\code{title.abstract.indent}}{none | sm | md | lg. Default: \code{none}. Inset from BOTH margins.}
   \item{\code{title.abstract.weight}}{regular | bold. Default: \code{regular}. bold gives a standfirst rather than an abstract.}
@@ -283,7 +283,7 @@ A token is one line of \code{format.yml}, written as a dotted key and a value: \
   \item{\code{header_footer.header.center}}{none | title | runningtitle | author | surname | section | page | folio | stamp. Default: \code{none}.}
   \item{\code{header_footer.header.right}}{none | title | runningtitle | author | surname | section | page | folio | stamp. Default: \code{none}.}
   \item{\code{header_footer.header.rule}}{true | false. Default: \code{FALSE}.}
-  \item{\code{header_footer.header.fill}}{accent | accent2 | text | muted | rule | background | code_bg | knockout. Fill the running head with a full-bleed colour band spanning the whole paper width, not just the text block. The Economist flag and a government masthead. Suppresses header.rule, which a filled band does not want.}
+  \item{\code{header_footer.header.fill}}{accent | accent2 | text | muted | rule | background | code_bg | knockout. Fill the running head with a full-bleed colour band spanning the whole paper width, not just the text block. Used by weekly and government. Suppresses header.rule, which a filled band does not want.}
   \item{\code{header_footer.header.bleed}}{true | false. Default: \code{TRUE}. With header.fill: true runs the band to the paper edges; false keeps it to the text measure, aligned with the body.}
   \item{\code{header_footer.header.color}}{accent | accent2 | text | muted | rule | background | code_bg | knockout. Ink used inside the running head. Unset: muted for a plain head, text inside a band. With header.fill set this is the knockout colour -- white-on-red is fill: accent, color: knockout.}
   \item{\code{header_footer.footer.color}}{accent | accent2 | text | muted | rule | background | code_bg | knockout. Ink used in the running foot. Unset: muted.}

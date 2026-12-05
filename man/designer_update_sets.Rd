@@ -15,3 +15,9 @@ Invisibly \code{NULL}.
 \description{
 Update installed style sets
 }
+\examples{
+\dontrun{
+# Needs git and a network connection
+designer_update_sets()
+}
+}

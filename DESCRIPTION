@@ -1,29 +1,46 @@
 Package: docdesigner
-Title: Publication-Inspired Templates for Research PDFs and Slides
-Version: 0.11.0
+Title: Designed PDF Styles for 'R Markdown' Documents
+Version: 0.12.0
 Authors@R: c(
-    person("Joseph N.", "Cohen", role = c("aut", "cre"),
+    person("Joseph N.", "Cohen", role = c("aut", "cre", "cph"),
            email = "joseph.cohen@qc.cuny.edu"),
     person("Jacquelyn", "Apostolo", role = "ctb",
-           comment = "alpha testing"),
+           comment = "alpha testing and documentation development"),
     person("Fariha", "Hossain", role = "ctb",
-           comment = "alpha testing"))
-Description: Pandoc/R Markdown templates for research papers, book chapters,
-    reports and briefs. Provides publication-inspired, token-driven
-    style sets so researchers can produce polished, audience-aware PDF output
-    from R and reproduce the look of well-known publications.
+           comment = "alpha testing and documentation development"),
+    person("Adobe", role = "cph",
+           comment = "Source Serif 4 fonts"),
+    person("The EB Garamond Project Authors", role = "cph",
+           comment = "EB Garamond fonts"),
+    person("The Fira Code Project Authors", role = "cph",
+           comment = "Fira Code fonts"),
+    person("Khaled", "Hosny", role = "cph",
+           comment = "XITS fonts"),
+    person("STI Pub Companies", role = "cph",
+           comment = "STIX fonts, from which XITS derives"),
+    person("John", "MacFarlane", role = "cph",
+           comment = "Pandoc's LaTeX template, from which docdesigner.tex derives"))
+Description: Output formats for 'R Markdown' that render research papers,
+    theses, reports and briefs to PDF in designed styles. A style is a set of
+    tokens (fonts, colours, spacing, title layout) applied through 'Pandoc'
+    and 'XeLaTeX', so a document moves to another style by changing one line
+    of its header. Seventeen styles are included, with a validator and tools
+    for writing new ones.
 License: MIT + file LICENSE
+Copyright: See the file inst/COPYRIGHTS for the fonts and the LaTeX template
+    included with the package.
 URL: https://jncohen.github.io/docdesigner/, https://github.com/jncohen/docdesigner
 BugReports: https://github.com/jncohen/docdesigner/issues
+Depends:
+    R (>= 4.0.0)
 Imports:
     rmarkdown,
     yaml
 Suggests:
     knitr,
-    pkgdown,
     xml2
 VignetteBuilder: knitr
-SystemRequirements: pandoc (>= 3.1.8), XeLaTeX
+SystemRequirements: Pandoc (>= 3.1.8), XeLaTeX
 Encoding: UTF-8
 Config/Needs/website: pkgdown
 Roxygen: list(markdown = TRUE)

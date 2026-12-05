@@ -4,15 +4,15 @@ Alpha, version 0.11.0. Thank you for taking a look.
 
 **The full instructions are in
 [alpha-testing-instructions.pdf](alpha-testing-instructions.pdf)**, in this
-repository — click it above, then use the download button. This file is the
+repository. Click it above, then use the download button. This file is the
 short version, so nothing is lost if you would rather not open the PDF.
 
 ## Information sought
 
 Two questions, and only two:
 
-1. **Does it work** — on your machine, on your documents?
-2. **Is it easy to learn** — where did you get stuck, what did you have to look
+1. **Does it work** on your machine and on your documents?
+2. **Is it easy to learn?** Where did you get stuck, what did you have to look
    up, what did you expect to find and not find?
 
 Comments on how the styles look are welcome too. See "What I already know
@@ -46,7 +46,7 @@ designer_styles()     # the seventeen styles, with their sets
 ```
 
 Fix anything `designer_check()` flags before going further. Please tell me how
-this step went even if it went fine — installation is the step most likely to
+this step went even if it went fine. Installation is the step most likely to
 lose a new user, and the one I can least easily test myself.
 
 ## What to try
@@ -54,11 +54,11 @@ lose a new user, and the one I can least easily test myself.
 1. **Render something.** Any small R Markdown document, with
    `output: docdesigner::pdf_document: {style: minimal}`. One line names the style; that
    is the whole interface.
-2. **Render a real document of your own** — the messier the better — then switch
+2. **Render a real document of your own** (the messier the better), then switch
    the `style:` line three or four times. *This is the one that matters.* I
    want to know whether your content survives the switch: tables overflowing,
    figures in the wrong column, citations not resolving, code running off the
-   edge. `nature` and `economist` are two-column, where wide content suffers
+   edge. `compact` and `weekly` are two-column, where wide content suffers
    most.
 3. **Install a style set**: `designer_install_set("academic")`.
 
@@ -67,7 +67,7 @@ lose a new user, and the one I can least easily test myself.
 Please do comment on how the styles look. These are known and do not need
 reporting:
 
-1. Tables in `nature`, `economist` and `bulletin` move: in a two-column style
+1. Tables in `compact`, `weekly` and `bulletin` move: in a two-column style
    every table is placed by LaTeX, and one wider than a column goes to the top
    of the next page.
 2. `minimal` changed in 0.10.0. It is now the plain look of an unstyled R

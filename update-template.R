@@ -2,7 +2,7 @@
 # update-template.R
 #
 # NOTE: If you installed docdesigner as a package, the preferred update path is:
-#   docdesigner::designer_update_templates()
+#   docdesigner::designer_update_templates(".")
 #
 # The docdesigner_update() function below is for non-package/manual installs only.
 #
@@ -49,8 +49,8 @@ docdesigner_update <- function(
 
   # Style manifests
   message("Fetching styles...")
-  for (s in c("atlantic", "demography", "economist", "government", "humanities",
-              "methods", "minimal", "nature", "policy", "ssrn")) {
+  for (s in c("feature", "demography", "weekly", "government", "humanities",
+              "methods", "minimal", "compact", "policy", "working-paper")) {
     fetch(paste0("inst/styles/", s, "/style.yml"),
           file.path("styles", s, "style.yml"))
   }

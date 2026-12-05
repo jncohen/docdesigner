@@ -14,3 +14,6 @@ A data frame of sets with the library they live in (\code{core} or
 Built-in sets ship with the package; user sets install under the user data
 directory and survive package updates.
 }
+\examples{
+designer_sets()
+}

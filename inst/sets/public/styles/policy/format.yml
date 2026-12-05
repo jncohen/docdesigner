@@ -1,4 +1,4 @@
-# docdesigner style — policy
+# docdesigner style: policy
 # A think-tank policy brief, redesigned token-native in October 2026. The
 # earlier model's wordmark line, "By the numbers" stat rail and recommendation
 # callout had no expression in the token vocabulary and are dropped. What
@@ -18,7 +18,7 @@ description: >
 
 # ---- page ------------------------------------------------------------------
 # Stylesheet declares margin: normal (1in). The cover masthead runs full-bleed
-# (padding 0) — a bleed the token vocabulary cannot express; ordinary normal
+# (padding 0), a bleed the token vocabulary cannot express; ordinary normal
 # margins are taken from the body-page model instead (see fidelity.md).
 page.papersize: letter
 page.margins.top: 1        # measure: ~70 chars/line

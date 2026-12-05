@@ -24,9 +24,9 @@ audience. To see a page of each, open the
 on the website, or render them yourself with `designer_specimens()`.
 
 Several styles are modelled on well-known publications. They borrow the
-layout and feel of those publications using open typefaces; they are not the
-publications' own templates, and a journal that supplies a template expects
-you to use its own.
+layout and feel of those publications using open typefaces. They are not the
+publications' own templates, and docdesigner is not affiliated with or endorsed
+by any of them. A journal that supplies a template expects you to use its own.
 
 ## The styles
 
@@ -57,10 +57,10 @@ page size, margins and type size.
 ## Which one?
 
 **For a paper to circulate or submit.** `minimal` is the plain look of an
-unstyled R Markdown PDF and the default. `modern` is a clean preprint. `ssrn`
-is a working paper. `sociology`, `ajs` and `demography` follow social-science
-journals; `methods` suits papers with code; `nature` is a compact two-column
-article. With any of them, `doublespace: true` gives a manuscript for review
+unstyled R Markdown PDF and the default. `modern` is a clean preprint.
+`working-paper` follows economics working papers. `sociology`, `classic` and
+`demography` follow social-science journals; `methods` suits papers with code;
+`compact` is a dense two-column article. With any of them, `doublespace: true` gives a manuscript for review
 and `title_layout: page` adds a title page.
 
 **For a thesis or dissertation.** `thesis` is plain and conservative.
@@ -73,12 +73,12 @@ documents*.
 
 **For a policy or general audience.** `policy` is a think-tank brief.
 `government` follows federal statistical reports. `bulletin` is a two-column
-statistical bulletin. `economist` and `atlantic` follow magazine features.
+statistical bulletin. `weekly` and `feature` follow magazine features.
 `humanities` follows university-press essays.
 
 ## Things to know before you choose
 
-- **Two-column styles (`nature`, `economist`, `bulletin`) are hard on tables
+- **Two-column styles (`compact`, `weekly`, `bulletin`) are hard on tables
   and code.** Wide tables span both columns and move to the top of a later
   page, tables never split across pages, and long code lines run past the
   column. *Writing a document* gives the details. The last page of a

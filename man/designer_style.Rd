@@ -9,6 +9,15 @@ designer_style(style = "minimal")
 \arguments{
 \item{style}{Style name or path to a style directory.}
 }
+\value{
+A nested list of the style's tokens, with schema defaults and
+inherited values filled in.
+}
 \description{
 Inspect one style's resolved tokens
+}
+\examples{
+spec <- designer_style("modern")
+spec$typography$body
+spec$color$accent
 }

@@ -2,23 +2,23 @@
 % Please edit documentation in R/topics.R
 \name{docdesigner_styles}
 \alias{docdesigner_styles}
-\alias{style_ajs}
+\alias{style_classic}
+\alias{style_compact}
 \alias{style_demography}
 \alias{style_methods}
 \alias{style_minimal}
 \alias{style_modern}
-\alias{style_nature}
 \alias{style_qc_thesis}
 \alias{style_review}
 \alias{style_sociology}
-\alias{style_ssrn}
 \alias{style_thesis}
-\alias{style_atlantic}
+\alias{style_working_paper}
 \alias{style_bulletin}
-\alias{style_economist}
+\alias{style_feature}
 \alias{style_government}
 \alias{style_humanities}
 \alias{style_policy}
+\alias{style_weekly}
 \title{The styles}
 \description{
 The 17 styles that ship with docdesigner, by set. Name one in a document's header:
@@ -32,7 +32,7 @@ This page is generated from the styles themselves. \code{\link{designer_styles}(
 \details{
 Styles modelled on publications borrow their layout and feel with open typefaces. They are not those publications' own templates.
 }
-\section{ajs (academic set)}{
+\section{classic (academic set)}{
 
 Modelled on the American Journal of Sociology: a centred title and headings, a small-caps byline, footnotes and no colour.
 \describe{
@@ -42,6 +42,19 @@ Modelled on the American Journal of Sociology: a centred title and headings, a s
   \item{Sections}{unnumbered}
   \item{Title}{\code{header} layout by default}
 }
+}
+
+\section{compact (academic set)}{
+
+Modelled on Nature and Science articles: two columns of small type, a bold abstract and a heavy rule above the title.
+\describe{
+  \item{Typefaces}{Source Serif 4 text, Fira Code code}
+  \item{Type size}{8.5pt, line height 1.15}
+  \item{Page}{a4, 2 columns; margins top 0.583in, bottom 0.646in, inner 0.646in, outer 0.646in}
+  \item{Sections}{unnumbered}
+  \item{Title}{\code{header} layout by default}
+}
+Two columns: every table is placed by LaTeX, wide tables span both columns, and no table splits across pages.
 }
 
 \section{demography (academic set)}{
@@ -92,19 +105,6 @@ A clean preprint: Source Serif 4 with numbered blue section headings.
 }
 }
 
-\section{nature (academic set)}{
-
-Modelled on Nature and Science articles: two columns of small type, a bold abstract and a heavy rule above the title.
-\describe{
-  \item{Typefaces}{Source Serif 4 text, Fira Code code}
-  \item{Type size}{8.5pt, line height 1.15}
-  \item{Page}{a4, 2 columns; margins top 0.583in, bottom 0.646in, inner 0.646in, outer 0.646in}
-  \item{Sections}{unnumbered}
-  \item{Title}{\code{header} layout by default}
-}
-Two columns: every table is placed by LaTeX, wide tables span both columns, and no table splits across pages.
-}
-
 \section{qc-thesis (academic set)}{
 
 The thesis style with the Queens College title page for the MA in Data Analytics and Applied Social Research, including a committee signature block.
@@ -143,18 +143,6 @@ Modelled on ASA journals: a flush-left title, capital section headings, a small-
 }
 }
 
-\section{ssrn (academic set)}{
-
-A working paper in the NBER and SSRN tradition: a centred title, numbered sections, spaced paragraphs and no colour.
-\describe{
-  \item{Typefaces}{XITS text, Fira Code code}
-  \item{Type size}{12pt, line height 1.3}
-  \item{Page}{letter, 1 column; margins top 1in, bottom 1in, inner 1.25in, outer 1.25in}
-  \item{Sections}{numbered}
-  \item{Title}{\code{header} layout by default}
-}
-}
-
 \section{thesis (academic set)}{
 
 A thesis or dissertation: double-spaced Times-like type, a 1.5-inch binding margin, chapters on new pages, and a title page with an optional signature block.
@@ -168,14 +156,14 @@ A thesis or dissertation: double-spaced Times-like type, a 1.5-inch binding marg
 Uses the thesis title layout: a title page, front matter numbered in roman, and chapters on new pages.
 }
 
-\section{atlantic (public set)}{
+\section{working-paper (academic set)}{
 
-Modelled on long features in The Atlantic: a large centred title, a drop cap and red accents.
+A working paper in the NBER and SSRN tradition: a centred title, numbered sections, spaced paragraphs and no colour.
 \describe{
-  \item{Typefaces}{EB Garamond text, Fira Code code}
-  \item{Type size}{12pt, line height 1.45}
-  \item{Page}{letter, 1 column; margins top 0.65in, bottom 0.81in, inner 1.25in, outer 1.25in}
-  \item{Sections}{unnumbered}
+  \item{Typefaces}{XITS text, Fira Code code}
+  \item{Type size}{12pt, line height 1.3}
+  \item{Page}{letter, 1 column; margins top 1in, bottom 1in, inner 1.25in, outer 1.25in}
+  \item{Sections}{numbered}
   \item{Title}{\code{header} layout by default}
 }
 }
@@ -193,17 +181,16 @@ A two-column statistical bulletin: sans headings in blue bars, shaded table rows
 Two columns: every table is placed by LaTeX, wide tables span both columns, and no table splits across pages.
 }
 
-\section{economist (public set)}{
+\section{feature (public set)}{
 
-Modelled on The Economist: two columns, a red bar across the top of each page, a red kicker and numbered sections.
+Modelled on long features in The Atlantic: a large centred title, a drop cap and red accents.
 \describe{
-  \item{Typefaces}{Source Serif 4 text, Fira Code code}
-  \item{Type size}{9pt, line height 1.12}
-  \item{Page}{a4, 2 columns; margins normal}
-  \item{Sections}{numbered}
+  \item{Typefaces}{EB Garamond text, Fira Code code}
+  \item{Type size}{12pt, line height 1.45}
+  \item{Page}{letter, 1 column; margins top 0.65in, bottom 0.81in, inner 1.25in, outer 1.25in}
+  \item{Sections}{unnumbered}
   \item{Title}{\code{header} layout by default}
 }
-Two columns: every table is placed by LaTeX, wide tables span both columns, and no table splits across pages.
 }
 
 \section{government (public set)}{
@@ -240,6 +227,19 @@ A think-tank policy brief: a large flush-left headline, green accents, a Summary
   \item{Sections}{unnumbered}
   \item{Title}{\code{header} layout by default}
 }
+}
+
+\section{weekly (public set)}{
+
+Modelled on The Economist: two columns, a red bar across the top of each page, a red kicker and numbered sections.
+\describe{
+  \item{Typefaces}{Source Serif 4 text, Fira Code code}
+  \item{Type size}{9pt, line height 1.12}
+  \item{Page}{a4, 2 columns; margins normal}
+  \item{Sections}{numbered}
+  \item{Title}{\code{header} layout by default}
+}
+Two columns: every table is placed by LaTeX, wide tables span both columns, and no table splits across pages.
 }
 
 \seealso{

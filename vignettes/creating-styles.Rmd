@@ -49,7 +49,7 @@ you, to judge the result; for the assistant, to produce it.
 ```r
 # 1. The context folder, built around the style you will start from.
 #    Name two or three other styles to show the assistant the range.
-designer_ai_context("my-context", from = "policy", examples = c("economist", "minimal"))
+designer_ai_context("my-context", from = "policy", examples = c("weekly", "minimal"))
 ```
 
 A first message to the assistant can be as short as this:
@@ -223,7 +223,7 @@ distinguishable at a glance.
 `boxed` (a border round a tint) or `plain` (indented text under a title). If
 the style's quotes already carry a left bar, do not give callouts one too:
 readers will take the two for the same thing. The shipped styles show the
-pattern. atlantic, economist, modern and nature rule their quotes and fill
+pattern. `feature`, `weekly`, `modern` and `compact` rule their quotes and fill
 their callouts; methods, which boxes its abstract, boxes its callouts to
 match.
 

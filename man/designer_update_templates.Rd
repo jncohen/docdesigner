@@ -5,14 +5,14 @@
 \title{Update local docdesigner assets}
 \usage{
 designer_update_templates(
-  path = ".",
+  path,
   source = c("installed", "github"),
   branch = "main",
   overwrite = TRUE
 )
 }
 \arguments{
-\item{path}{Destination directory.}
+\item{path}{Destination directory, for example \code{"."} for the working directory.}
 
 \item{source}{\code{"installed"} copies assets from the installed package;
 \code{"github"} downloads assets from the repository.}
@@ -25,6 +25,12 @@ designer_update_templates(
 Invisibly returns \code{path}.
 }
 \description{
-Refreshes editable local copies of the fonts, CSL file and style sets. Most projects do not need local assets; use this only when a
-project deliberately keeps editable or frozen copies.
+Refreshes editable local copies of the fonts and style sets. Most projects
+do not need local assets; use this only when a project deliberately keeps editable or frozen copies.
+}
+\examples{
+dir <- file.path(tempdir(), "local-assets")
+designer_update_templates(dir)
+list.files(dir)
+unlink(dir, recursive = TRUE)
 }

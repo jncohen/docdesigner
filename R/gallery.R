@@ -8,8 +8,11 @@
 #' @param file Gallery filename.
 #' @param open If `TRUE`, open the gallery in a browser.
 #' @return The gallery path, invisibly.
+#' @examples
+#' out <- designer_gallery(tempfile("gallery-"), open = FALSE)
+#' basename(out)
 #' @export
-designer_gallery <- function(output_dir = "rendered-examples/gallery",
+designer_gallery <- function(output_dir,
                              file = "style-gallery.html",
                              open = interactive()) {
   dir.create(output_dir, recursive = TRUE, showWarnings = FALSE)

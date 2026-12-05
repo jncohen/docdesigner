@@ -74,7 +74,7 @@ In RStudio, choose **File > New File > R Markdown... > From Template >
 docdesigner PDF**. Or write the starter document from the console:
 
 ```r
-designer_use()        # writes pdf.Rmd into the current folder
+designer_use(".")     # writes pdf.Rmd into the current folder
 ```
 
 Save the file, then press **Knit**. RStudio will not knit a document that has
@@ -119,7 +119,7 @@ Change one line and knit again:
 ```yaml
 output:
   docdesigner::pdf_document:
-    style: nature
+    style: compact
 ```
 
 The same document is now set in two columns with a heavy rule above the

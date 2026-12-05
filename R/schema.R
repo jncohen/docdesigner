@@ -59,7 +59,7 @@ dd_assign_path <- function(l, path, value) {
 }
 
 #' Expand a flat dotted-key style file into a nested token list
-#' @keywords internal
+#' @noRd
 dd_expand_dotted <- function(x) {
   out <- list()
   for (k in names(x)) {
@@ -162,6 +162,8 @@ dd_check_value <- function(key, value, spec, schema, known_fonts) {
 #'
 #' @param style A style id, a style directory, or a path to a `format.yml`.
 #' @return A data frame of issues, invisibly. Printed as a report.
+#' @examples
+#' designer_validate_style("modern")
 #' @export
 designer_validate_style <- function(style) {
   schema <- dd_schema()
@@ -329,6 +331,10 @@ print.docdesigner_validation <- function(x, verbose = FALSE, ...) {
 #' The token vocabulary as a data frame
 #'
 #' @return One row per token: key, type, allowed values, default, status.
+#' @examples
+#' tokens <- designer_tokens()
+#' nrow(tokens)
+#' head(tokens)
 #' @export
 designer_tokens <- function() {
   schema <- dd_schema()

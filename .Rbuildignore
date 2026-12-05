@@ -46,3 +46,5 @@
 ^alpha-testing-instructions\.Rmd$
 ^.*\.local\.md$
 ^vignettes/articles$
+^cran-comments\.md$
+^CRAN-SUBMISSION$

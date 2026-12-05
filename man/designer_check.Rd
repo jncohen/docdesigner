@@ -18,3 +18,6 @@ A data frame with check results, invisibly printed as a compact report.
 Reports whether the package can find its bundled assets and common rendering
 tools.
 }
+\examples{
+designer_check(tempdir())
+}

@@ -4,7 +4,7 @@ library(docdesigner)
 styles <- designer_styles()
 stopifnot(is.data.frame(styles))
 stopifnot(all(c("style", "label", "description", "set") %in% names(styles)))
-stopifnot(all(c("minimal", "modern", "demography", "policy", "nature") %in% styles$style))
+stopifnot(all(c("minimal", "modern", "demography", "policy", "compact") %in% styles$style))
 # Descriptions are folded YAML; the trailing newline must not reach the user.
 stopifnot(!any(grepl("\n", styles$description, fixed = TRUE)))
 printed <- utils::capture.output(print(styles))
@@ -238,20 +238,13 @@ unlink(wide, recursive = TRUE)
 # --- Bundled assets are discoverable -----------------------------------------
 stopifnot(file.exists(docdesigner:::dd_template()))
 stopifnot(dir.exists(docdesigner:::dd_fonts_dir()))
-stopifnot(file.exists(docdesigner:::dd_csl()))
 
 # --- Output formats build ----------------------------------------------------
 minimal_format <- pdf_document(style = "minimal")
 stopifnot(inherits(minimal_format, "rmarkdown_output_format"))
 stopifnot(identical(minimal_format$pandoc$latex_engine, "xelatex"))
-# pdf() is the deprecated name: it warns once per session, then builds the
-# same format.
-assign("pdf_alias_warned", FALSE, envir = docdesigner:::dd_cache)
-alias_warning <- tryCatch(pdf(style = "minimal"), warning = function(w) conditionMessage(w))
-stopifnot(is.character(alias_warning), grepl("pdf_document", alias_warning, fixed = TRUE))
-alias_format <- withCallingHandlers(pdf(style = "minimal"),
-                                    warning = function(w) stop("pdf() warned twice"))
-stopifnot(inherits(alias_format, "rmarkdown_output_format"))
+# Attaching the package must not mask R's own pdf() graphics device.
+stopifnot(!"pdf" %in% getNamespaceExports("docdesigner"))
 # pdf_document() renders through the package's structural template, not pandoc's.
 stopifnot(any(grepl("docdesigner.tex", minimal_format$pandoc$args, fixed = TRUE)))
 page_format <- pdf_document(style = "minimal", title_layout = "page")

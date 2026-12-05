@@ -42,6 +42,9 @@ dd_role_doc <- function() {
 #' @param path If given, write the brief to this file. Otherwise return it as
 #'   a character vector of lines.
 #' @return Character vector of Markdown lines, invisibly if `path` is given.
+#' @examples
+#' brief <- designer_design_brief()
+#' head(brief, 12)
 #' @export
 designer_design_brief <- function(path = NULL) {
   schema <- dd_schema()
@@ -55,7 +58,7 @@ designer_design_brief <- function(path = NULL) {
     "",
     "You are designing a print PDF style for **docdesigner**, an R Markdown",
     "rendering engine. The engine only understands a fixed, bounded set of",
-    "design tokens -- it cannot render anything outside them. Treat every",
+    "design tokens; it cannot render anything outside them. Treat every",
     "constraint below as a hard boundary, not a suggestion: a design that",
     "relies on something not listed here (a gradient, a fifth accent hue, an",
     "arbitrary font) will only be partially recoverable when it's imported",
@@ -102,7 +105,7 @@ designer_design_brief <- function(path = NULL) {
     paste0("- Base body size: one of ", paste0("`", schema$tokens$typography.base_size$values, "`", collapse = ", "), "."),
     "- Line height: 1.0-2.0x (typical: 1.2-1.4).",
     "- Heading sizes are a *multiple of the base size*, not a free value: h1/h2/h3 each between 0.5x and 4.0x body size. A typical scale is h1 around 1.3-1.5x, h2 around 1.1-1.2x, h3 at or near 1.0x.",
-    "- Heading weight: light, regular, or bold -- no in-between.",
+    "- Heading weight: light, regular, or bold. Nothing in between.",
     "- Heading case: none, upper, lower, or smallcaps.",
     "",
     "## Rules and rhythm \u2014 named steps only",
@@ -276,7 +279,7 @@ designer_design_brief <- function(path = NULL) {
     "```",
     "",
     "The import extracts colour, font, and type-scale values mechanically.",
-    "It does not set `title.layout` or any other structural token -- those",
+    "It does not set `title.layout` or any other structural token; those",
     "are still your call, informed by which archetype you designed toward",
     "above. `?docdesigner::designer_import_html` lists exactly",
     "what is and isn't extracted."

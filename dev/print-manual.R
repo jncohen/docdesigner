@@ -1,11 +1,11 @@
-# Build one printable PDF of the documentation, for review on paper.
+# Build the two printable PDFs of the documentation, for review on paper.
 #
 #   Rscript dev/print-manual.R [output directory]
 #
-# Part 1 is the guide: the six vignettes joined into one document and set in
+# docdesigner-guide.pdf is the guide: the six vignettes joined into one document and set in
 # the `review` style (wide writing margin, line and paragraph numbers).
-# Part 2 is the reference manual R builds from the help pages (R CMD Rd2pdf).
-# The two are joined with qpdf or pdfunite when either is installed.
+# docdesigner-reference.pdf is the reference manual R builds from the help
+# pages (R CMD Rd2pdf).
 #
 # Needs the CURRENT source installed (R CMD INSTALL .), xelatex and pdflatex.
 
@@ -43,7 +43,7 @@ chapter_body <- function(name) {
 guide <- c(
   "---",
   'title: "docdesigner: the guide"',
-  paste0('subtitle: "First draft for review, version ', version, '"'),
+  paste0('subtitle: "For final review, version ', version, '"'),
   'author: "Joseph N. Cohen"',
   paste0('date: "', format(Sys.Date(), "%B %d, %Y"), '"'),
   "output:",
@@ -68,22 +68,17 @@ message("Guide:     ", guide_pdf)
 
 ref_pdf <- file.path(out_dir, "docdesigner-reference.pdf")
 unlink(ref_pdf)
+# Build first: the author list is written into DESCRIPTION only by R CMD build.
+# --internals keeps the ?docdesigner overview, which also credits contributors.
+owd <- setwd(work)
+system2(file.path(R.home("bin"), "R"),
+        c("CMD", "build", "--no-build-vignettes", shQuote(root)),
+        stdout = FALSE, stderr = FALSE)
+utils::untar(paste0("docdesigner_", version, ".tar.gz"))
+setwd(owd)
 status <- system2(file.path(R.home("bin"), "R"),
-                  c("CMD", "Rd2pdf", "--no-preview", "--force",
-                    paste0("--output=", shQuote(ref_pdf)), shQuote(root)),
+                  c("CMD", "Rd2pdf", "--no-preview", "--force", "--internals",
+                    paste0("--output=", shQuote(ref_pdf)), shQuote(file.path(work, "docdesigner"))),
                   stdout = FALSE, stderr = FALSE)
 if (!file.exists(ref_pdf)) stop("R CMD Rd2pdf failed (status ", status, ").")
 message("Reference: ", ref_pdf)
-
-both <- file.path(out_dir, paste0("docdesigner-manual-", version, ".pdf"))
-unlink(both)
-qpdf <- Sys.which("qpdf"); unite <- Sys.which("pdfunite")
-if (nzchar(qpdf)) {
-  system2(qpdf, c("--empty", "--pages", shQuote(guide_pdf), shQuote(ref_pdf), "--", shQuote(both)))
-} else if (nzchar(unite)) {
-  system2(unite, c(shQuote(guide_pdf), shQuote(ref_pdf), shQuote(both)))
-} else if (requireNamespace("qpdf", quietly = TRUE)) {
-  qpdf::pdf_combine(c(guide_pdf, ref_pdf), both)
-}
-if (file.exists(both)) message("Combined:  ", both) else
-  message("No qpdf or pdfunite found: print the two PDFs separately.")

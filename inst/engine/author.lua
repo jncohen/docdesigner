@@ -7,7 +7,7 @@
 --       dept: "Department of Sociology"
 --
 -- Pandoc's LaTeX template writes `\author{$author$}`, and a template renders
--- an object as the boolean "true" -- so the title block read "TRUE" (ajs sets
+-- an object as the boolean "true" -- so the title block read "TRUE" (classic sets
 -- the byline in capitals) instead of the name. This filter replaces each
 -- object author with its `name` before the template runs, leaving string
 -- authors alone, so `\author{}` and the PDF metadata both get the names.

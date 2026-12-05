@@ -27,3 +27,7 @@ This is generated from \code{inst/engine/schema.yml}, not hand-maintained, so
 it cannot drift from what the engine actually accepts the way a
 hand-written brief would as the schema evolves.
 }
+\examples{
+brief <- designer_design_brief()
+head(brief, 12)
+}

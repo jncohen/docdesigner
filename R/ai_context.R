@@ -30,7 +30,8 @@
 #' Everything is generated from the installed package, so it describes the
 #' version you will render with. Regenerate it after updating docdesigner.
 #'
-#' @param path Folder to write. Created if it does not exist.
+#' @param path Folder to write, for example `"docdesigner-context"`. Created
+#'   if it does not exist.
 #' @param from The shipped style the new style will start from. It is copied
 #'   into `examples/` and named in the instructions as the scaffold.
 #' @param examples Further shipped styles to copy into `examples/`. Two or
@@ -39,8 +40,13 @@
 #' @param overwrite If `FALSE` (default), refuse to write into a folder that
 #'   already holds a context folder.
 #' @return The folder path, invisibly.
+#' @examples
+#' dir <- file.path(tempdir(), "docdesigner-context")
+#' designer_ai_context(dir, from = "minimal", examples = "policy")
+#' list.files(dir)
+#' unlink(dir, recursive = TRUE)
 #' @export
-designer_ai_context <- function(path = "docdesigner-context", from = "minimal",
+designer_ai_context <- function(path, from = "minimal",
                                 examples = NULL, overwrite = FALSE) {
   ids <- unique(c(from, examples))
   dirs <- lapply(ids, dd_style_dir)

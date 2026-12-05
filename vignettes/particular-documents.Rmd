@@ -177,6 +177,6 @@ Before publishing:
 3. Paste the HTML into the editor and preview the post on a desktop and a
    phone.
 
-A starter document comes with the package: `designer_use(template = "html")`,
+A starter document comes with the package: `designer_use(".", template = "html")`,
 or **File > New File > R Markdown... > From Template > docdesigner HTML** in
 RStudio.

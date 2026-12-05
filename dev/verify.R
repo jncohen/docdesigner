@@ -11,7 +11,7 @@ cat("\n== designer_styles() ==\n"); print(designer_styles())
 cat("\n== designer_sets() ==\n");   print(designer_sets())
 
 out <- file.path(tempdir(), "dd-verify"); dir.create(out, showWarnings = FALSE)
-for (st in c("minimal", "economist", "humanities", "methods", "nature")) {
+for (st in c("minimal", "weekly", "humanities", "methods", "compact")) {
   cat("\nRendering specimen in style:", st, "... ")
   ok <- tryCatch({
     rmarkdown::render("dev/specimen.md",

@@ -4,7 +4,7 @@
 \alias{designer_import_html}
 \title{Draft a style scaffold from an HTML design mockup}
 \usage{
-designer_import_html(html, id, from = "minimal", path = ".", label = id)
+designer_import_html(html, id, from = "minimal", path, label = id)
 }
 \arguments{
 \item{html}{Path to the exported HTML file.}
@@ -13,8 +13,9 @@ designer_import_html(html, id, from = "minimal", path = ".", label = id)
 
 \item{from}{Existing style to seed unresolved tokens from. Default \code{"minimal"}.}
 
-\item{path}{Destination directory (a style bundle folder is created inside,
-as in \code{\link[=designer_new_style]{designer_new_style()}}).}
+\item{path}{Destination directory, for example \code{"."} for the working
+directory. A folder named for the style is created inside it, as in
+\code{\link[=designer_new_style]{designer_new_style()}}.}
 
 \item{label}{Human-readable style label. Defaults to \code{id}.}
 }
@@ -29,17 +30,32 @@ cannot answer.
 }
 \details{
 This produces a starting point, not a finished style. Tokens with no CSS
-analogue -- above all \code{title.layout}, the print-page architecture; also
+analogue (above all \code{title.layout}, the print-page architecture; also
 \code{page.columns}, \code{page.margin}, \code{page.twoside}, \verb{header_footer.*},
-and heading/table rule and role choices -- are
+and heading/table rule and role choices) are
 left at the seed style's value and named in the printed report. Set those
 by hand, informed by looking at the design itself.
 They are print-page architecture with no analogue in a screen layout, so
 they are never guessed; \code{\link[=designer_tokens]{designer_tokens()}} lists the vocabulary to choose
 from.
 
-Run \code{\link[=designer_validate_style]{designer_validate_style()}} on the result before rendering with it --
+Run \code{\link[=designer_validate_style]{designer_validate_style()}} on the result before rendering with it:
 an extracted colour, font, or scale can still be malformed or reference a
 font family that is not bundled and needs to be declared and shipped
 under \verb{assets/fonts/}.
+}
+\examples{
+\dontshow{if (requireNamespace("xml2", quietly = TRUE)) withAutoprint(\{ # examplesIf}
+page <- tempfile(fileext = ".html")
+writeLines(c(
+  "<html><head><style>",
+  ":root { --accent: #7a1f2b; }",
+  "body { font-family: 'Source Serif 4', serif; color: #222222; }",
+  "h1 { color: var(--accent); }",
+  "</style></head>",
+  "<body><h1>A title</h1><p>Some text.</p></body></html>"), page)
+dir <- tempfile("styles-")
+designer_import_html(page, id = "my-mockup", path = dir)
+unlink(c(page, dir), recursive = TRUE)
+\dontshow{\}) # examplesIf}
 }
