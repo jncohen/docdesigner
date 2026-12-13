@@ -62,7 +62,7 @@ document needs it.
 | `date` | Any text. `` `r knitr::inline_expr("format(Sys.Date(), '%B %d, %Y')")` `` prints today's date. |
 | `abstract` | The abstract. Every style prints it. |
 | `keywords` | A list, printed with the abstract in styles that show keywords. |
-| `kicker` | The small label above the title. Replaces the style's own ("POLICY BRIEF" in `policy`, "WORKING PAPER" in `working-paper` and `weekly`), adds one to a style without, and `kicker: ""` removes it. |
+| `kicker` | The small label above the title. Replaces the style's own (such as "Policy Brief" in `policy` or "Research Article" in `sociology`), adds one to a style without, and `kicker: ""` removes it. |
 | `warning` | A line set between two rules, such as "DRAFT IN PROGRESS: DO NOT CIRCULATE". `warning: auto` prints a "Review draft" line with the git version and date. |
 | `acknowledgements` | A paragraph or more of thanks. `acknowledgments` also works. |
 | `bibliography` | A `.bib` file of references. |

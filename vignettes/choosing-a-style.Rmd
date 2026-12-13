@@ -65,8 +65,9 @@ page size, margins and type size.
 unstyled R Markdown PDF and the default. `modern` is a clean preprint.
 `working-paper` follows economics working papers. `sociology`, `classic` and
 `demography` follow social-science journals; `methods` suits papers with code;
-`compact` is a dense two-column article. With any of them, `doublespace: true` gives a manuscript for review
-and `title_layout: page` adds a title page.
+`compact` is a dense two-column article. With any of them,
+`doublespace: true` gives a manuscript for review and `title_layout: page`
+adds a title page.
 
 **For a thesis or dissertation.** `thesis` is plain and conservative.
 `qc-thesis` adds the Queens College title page for the MA in Data Analytics

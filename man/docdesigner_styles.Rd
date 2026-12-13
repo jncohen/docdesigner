@@ -30,11 +30,11 @@ output:
 This page is generated from the styles themselves. \code{\link{designer_styles}()} lists what is installed on this machine, including sets added with \code{\link{designer_install_set}()}, and \code{\link{designer_style}()} returns every token of one style.
 }
 \details{
-Styles modelled on publications borrow their layout and feel with open typefaces. They are not those publications' own templates.
+Styles modeled on publications borrow their layout and feel with open typefaces. They are not those publications' own templates.
 }
 \section{classic (academic set)}{
 
-Modelled on the American Journal of Sociology: a centred title and headings, a small-caps byline, footnotes and no colour.
+Modeled on the American Journal of Sociology: a centered title and headings, a small-caps byline, footnotes and no color.
 \describe{
   \item{Typefaces}{XITS text, Fira Code code}
   \item{Type size}{11.5pt, line height 1.3}
@@ -46,7 +46,7 @@ Modelled on the American Journal of Sociology: a centred title and headings, a s
 
 \section{compact (academic set)}{
 
-Modelled on Nature and Science articles: two columns of small type, a bold abstract and a heavy rule above the title.
+Modeled on Nature and Science articles: two columns of small type, a bold abstract and a heavy rule above the title.
 \describe{
   \item{Typefaces}{Source Serif 4 text, Fira Code code}
   \item{Type size}{8.5pt, line height 1.15}
@@ -59,7 +59,7 @@ Two columns: every table is placed by LaTeX, wide tables span both columns, and 
 
 \section{demography (academic set)}{
 
-Modelled on social-demography journals: EB Garamond with oldstyle figures, small-caps section headings and near-black ink.
+Modeled on social-demography journals: EB Garamond with oldstyle figures, small-caps section headings and near-black ink.
 \describe{
   \item{Typefaces}{EB Garamond text, Fira Code code}
   \item{Type size}{12pt, line height 1.3}
@@ -133,7 +133,7 @@ Prints margin tags; see \link{docdesigner_yaml}.
 
 \section{sociology (academic set)}{
 
-Modelled on ASA journals: a flush-left title, capital section headings, a small-caps abstract label and no colour.
+Modeled on ASA journals: a flush-left title, capital section headings, a small-caps abstract label and no color.
 \describe{
   \item{Typefaces}{Source Serif 4 text, Fira Code code}
   \item{Type size}{10.5pt, line height 1.45}
@@ -158,7 +158,7 @@ Uses the thesis title layout: a title page, front matter numbered in roman, and 
 
 \section{working-paper (academic set)}{
 
-A working paper in the NBER and SSRN tradition: a centred title, numbered sections, spaced paragraphs and no colour.
+A working paper in the NBER and SSRN tradition: a centered title, numbered sections, spaced paragraphs and no color.
 \describe{
   \item{Typefaces}{XITS text, Fira Code code}
   \item{Type size}{12pt, line height 1.3}
@@ -183,7 +183,7 @@ Two columns: every table is placed by LaTeX, wide tables span both columns, and 
 
 \section{feature (public set)}{
 
-Modelled on long features in The Atlantic: a large centred title, a drop cap and red accents.
+Modeled on long features in The Atlantic: a large centered title, a drop cap and red accents.
 \describe{
   \item{Typefaces}{EB Garamond text, Fira Code code}
   \item{Type size}{12pt, line height 1.45}
@@ -195,7 +195,7 @@ Modelled on long features in The Atlantic: a large centred title, a drop cap and
 
 \section{government (public set)}{
 
-Modelled on federal statistical reports: a navy bar across the top of each page, a Highlights summary and numbered sections.
+Modeled on federal statistical reports: a navy bar across the top of each page, a Highlights summary and numbered sections.
 \describe{
   \item{Typefaces}{Source Serif 4 text, Fira Code code}
   \item{Type size}{10.5pt, line height 1.32}
@@ -207,7 +207,7 @@ Modelled on federal statistical reports: a navy bar across the top of each page,
 
 \section{humanities (public set)}{
 
-Modelled on university-press essays: EB Garamond with oldstyle figures, a centred small-caps title and generous leading.
+Modeled on university-press essays: EB Garamond with oldstyle figures, a centered small-caps title and generous leading.
 \describe{
   \item{Typefaces}{EB Garamond text, Fira Code code}
   \item{Type size}{11.5pt, line height 1.45}
@@ -231,7 +231,7 @@ A think-tank policy brief: a large flush-left headline, green accents, a Summary
 
 \section{weekly (public set)}{
 
-Modelled on The Economist: two columns, a red bar across the top of each page, a red kicker and numbered sections.
+Modeled on The Economist: two columns, a red bar across the top of each page, a red kicker and numbered sections.
 \describe{
   \item{Typefaces}{Source Serif 4 text, Fira Code code}
   \item{Type size}{9pt, line height 1.12}

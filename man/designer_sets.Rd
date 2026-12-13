@@ -11,8 +11,11 @@ A data frame of sets with the library they live in (\code{core} or
 \code{user}), the upstream repo they were installed from, and a style count.
 }
 \description{
-Built-in sets ship with the package; user sets install under the user data
-directory and survive package updates.
+A set is a group of styles distributed together: a folder with \code{set.yml}
+and one folder per style. Two sets come with the package (\code{academic} and
+\code{public}). Sets installed with \code{\link[=designer_install_set]{designer_install_set()}} are kept in the
+user data directory, so they survive package updates; a style in one of
+them replaces a built-in style of the same id, with a warning.
 }
 \examples{
 designer_sets()

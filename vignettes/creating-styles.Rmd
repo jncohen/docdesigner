@@ -40,13 +40,13 @@ so on. The engine turns those tokens into LaTeX. You never write LaTeX, and a
 style cannot break a document: every token is checked against a schema with
 fixed types, bounds and named steps.
 
-This guide assumes you design a style with an AI assistant. You decide what
+This chapter assumes you design a style with an AI assistant. You decide what
 the style is for and judge every page. The assistant writes the file, checks
 it and renders it. The split plays to each side: an assistant writes valid
 tokens quickly once it has the vocabulary, and a person sees at a glance
 whether a page works.
 
-The guide covers the workflow, the context to give the assistant, the rules
+The chapter covers the workflow, the context to give the assistant, the rules
 for setting tokens, the principles that separate a good style from a merely
 valid one, and markup styles for drafts. It closes with the full token
 reference. Everything after the workflow is background for both of you: for
@@ -134,7 +134,7 @@ folder again after updating docdesigner.
 | `examples/*.yml` | `designer_new_style()` | Shipped styles with their authors' comments. An assistant imitates what it sees, so show it reasoned files. |
 | `specimen.md` | | A test document with every element a style sets. |
 | `check-style.R` | | The loop as one script: validate, render, write each page as a PNG. Needs the pdftools package for the images. |
-| This article | [the website](https://jncohen.github.io/docdesigner/articles/creating-styles.html) | What makes a style good, not just valid. The brief says what is allowed; this says what works. |
+| This chapter | [the website](https://jncohen.github.io/docdesigner/articles/creating-styles.html) | What makes a style good, not just valid. The brief says what is allowed; this says what works. |
 | Your model pages | | Screenshots or PDF pages of what the style should resemble. The single most useful input when imitating a publication. |
 
 How you hand these over depends on the assistant.
@@ -218,11 +218,14 @@ cat(pipe_table(data.frame(Rule = paste0("`", vapply(rules, `[[`, "", "id"), "`")
 Two kinds of decision go into a page, and docdesigner keeps them apart.
 
 **Structure** is what goes where. `title.layout` is the main structural
-token: `header` sets the title block at the head of the first page, and `page`
-gives the title and abstract a page of their own. `page.columns` (one or two)
-is the other. Because structure varies by occasion as much as by style, the
+token: `header` sets the title block at the head of the first page, `page`
+gives the title and abstract a page of their own, and `thesis` sets a thesis
+title page and front matter. `page.columns` (one or two) is the other. Because structure varies by occasion as much as by style, the
 title layout can also be chosen per document with
 `pdf_document(title_layout = "page")`.
+
+The validator warns about margins wider than 1.25in, except under the
+`thesis` layout, where colleges set the binding margin.
 
 **Look** is everything else: faces, sizes, colors, rules, spacing, and how
 each element (title, abstract, headings, quotes, callouts, tables, captions,
@@ -230,7 +233,7 @@ running heads) is treated. Look tokens apply in every layout. A centered
 small-caps title with a short rule is centered, small-caps and ruled whether it
 opens page 1 or stands on a title page.
 
-Design the look once and check it in both layouts.
+Design the look once and check it in the `header` and `page` layouts.
 
 ## Block elements
 
@@ -248,7 +251,7 @@ distinguishable at a glance.
 the style's quotes already carry a left bar, do not give callouts one too:
 readers will take the two for the same thing. The shipped styles show the
 pattern. `feature`, `weekly`, `modern` and `compact` rule their quotes and fill
-their callouts; methods, which boxes its abstract, boxes its callouts to
+their callouts; `methods`, which boxes its abstract, boxes its callouts to
 match.
 
 # Principles of good style
@@ -362,8 +365,8 @@ who reads the document and how, then choose.
 ## Only the page is evidence
 
 A token can be correct in `format.yml`, correct in the resolved spec, and
-still wrong on the page. Look at every page of a realistic render, in both
-title layouts, before you share a style. In particular check:
+still wrong on the page. Look at every page of a realistic render, in the
+`header` and `page` layouts, before you share a style. In particular check:
 
 - a two-line title, and a long author line;
 - a table wider than half the measure, in a two-column style;
@@ -396,9 +399,10 @@ A markup style answers to different rules from a publication style.
 
 - **One column.** Line numbers, paragraph numbers, tags and changebars live in
   the margins. The validator warns when a markup style sets two columns.
-- **A wide outer margin.** It is where the reader writes. Any `markup.*`
-  token lifts the 1.25in margin cap, and `page.margins.outer` may go to 3.5in;
-  `review` uses 3in. One-sided pages (`page.twoside: false`) keep it on the
+- **A wide outer margin.** It is where the reader writes. Once a style turns
+  on a markup feature, the validator's 1.25in limit no longer applies to
+  `page.margins.outer`, which may go to 3.5in; `review` uses 3in. The limit
+  still applies to the other three margins. One-sided pages (`page.twoside: false`) keep it on the
   right of every page.
 - **Nothing floats.** With `markup.floats: false` a table or figure stays
   beside the text that discusses it, so a note about one finds the other.
@@ -406,7 +410,7 @@ A markup style answers to different rules from a publication style.
   hyphenation keep each line break, and so each line number, the same from
   one printout to the next.
 - **The tags belong to the engine.** `[[V]]`, `[[C]]`, `[[TODO]]` and the rest
-  are fixed; the README lists them. A style switches them on with
+  are fixed; *Particular documents* lists them. A style switches them on with
   `markup.flags` and colors them with `markup.flag_color`, but cannot add or
   rename one.
 

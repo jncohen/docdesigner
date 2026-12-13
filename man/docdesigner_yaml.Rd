@@ -48,7 +48,7 @@ Indentation matters. \code{docdesigner::pdf_document:} is indented two
 spaces and its options four. Every line of a multi-line field such as
 \code{abstract: |} is indented by the same two spaces. A knit that fails
 with "Parser error" or "did not find expected key" almost always means a
-line of the header is indented differently from its neighbours.
+line of the header is indented differently from its neighbors.
 }
 
 \section{Document fields}{

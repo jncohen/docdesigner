@@ -165,12 +165,12 @@ A token is one line of \code{format.yml}, written as a dotted key and a value: \
   \item{\code{title.byline.color}}{accent | accent2 | text | muted | rule | background | code_bg | knockout. Default: \code{muted}.}
   \item{\code{title.date.show}}{true | false. Default: \code{TRUE}.}
   \item{\code{title.date.color}}{accent | accent2 | text | muted | rule | background | code_bg | knockout. Default: \code{muted}.}
-  \item{\code{title.abstract.width}}{half | text | full. Narrow the abstract to this width, centred. Overrides indent.}
+  \item{\code{title.abstract.width}}{half | text | full. Narrow the abstract to this width, centered. Overrides indent.}
   \item{\code{title.abstract.size}}{0.7 to 1.2. Default: \code{0.95}.}
   \item{\code{title.abstract.label}}{string. Default: \code{Abstract}.}
   \item{\code{title.abstract.rule}}{true | false. Default: \code{FALSE}.}
   \item{\code{title.abstract.show}}{true | false. Default: \code{TRUE}. false suppresses it entirely: a magazine feature has a deck, not an abstract.}
-  \item{\code{title.abstract.label_style}}{heading | runin | none. Default: \code{heading}. heading: centred bold over the block. runin: small-caps label inline with the first line. none: no label.}
+  \item{\code{title.abstract.label_style}}{heading | runin | none. Default: \code{heading}. heading: centered bold over the block. runin: small-caps label inline with the first line. none: no label.}
   \item{\code{title.abstract.indent}}{none | sm | md | lg. Default: \code{none}. Inset from BOTH margins.}
   \item{\code{title.abstract.weight}}{regular | bold. Default: \code{regular}. bold gives a standfirst rather than an abstract.}
   \item{\code{title.abstract.color}}{accent | accent2 | text | muted | rule | background | code_bg | knockout. Default: \code{text}.}
@@ -259,7 +259,7 @@ A token is one line of \code{format.yml}, written as a dotted key and a value: \
 
 \describe{
   \item{\code{callout.style}}{filled | ruled | boxed | plain. Default: \code{filled}. filled: tinted panel, no border. ruled: a left bar, no fill. boxed: a border round a tinted panel. plain: indented text with the title, no ornament.}
-  \item{\code{callout.color}}{accent | accent2 | text | muted | rule | background | code_bg | knockout. Default: \code{accent}. The bar, border and title colour, and the base of the fill tint.}
+  \item{\code{callout.color}}{accent | accent2 | text | muted | rule | background | code_bg | knockout. Default: \code{accent}. The bar, border and title color, and the base of the fill tint.}
   \item{\code{callout.tint}}{0 to 40. Default: \code{8}. Fill strength: percent of callout.color mixed into white. filled and boxed only; 0 = no fill.}
   \item{\code{callout.rule}}{hairline | thin | medium | thick | heavy. Default: \code{thick}. ruled: the bar. boxed: the border, where hairline or thin is usual.}
   \item{\code{callout.size}}{0.8 to 1.1. Default: \code{0.95}. Text size, as a multiple of typography.base_size.}
@@ -283,9 +283,9 @@ A token is one line of \code{format.yml}, written as a dotted key and a value: \
   \item{\code{header_footer.header.center}}{none | title | runningtitle | author | surname | section | page | folio | stamp. Default: \code{none}.}
   \item{\code{header_footer.header.right}}{none | title | runningtitle | author | surname | section | page | folio | stamp. Default: \code{none}.}
   \item{\code{header_footer.header.rule}}{true | false. Default: \code{FALSE}.}
-  \item{\code{header_footer.header.fill}}{accent | accent2 | text | muted | rule | background | code_bg | knockout. Fill the running head with a full-bleed colour band spanning the whole paper width, not just the text block. Used by weekly and government. Suppresses header.rule, which a filled band does not want.}
+  \item{\code{header_footer.header.fill}}{accent | accent2 | text | muted | rule | background | code_bg | knockout. Fill the running head with a full-bleed color band spanning the whole paper width, not just the text block. Used by weekly and government. Suppresses header.rule, which a filled band does not want.}
   \item{\code{header_footer.header.bleed}}{true | false. Default: \code{TRUE}. With header.fill: true runs the band to the paper edges; false keeps it to the text measure, aligned with the body.}
-  \item{\code{header_footer.header.color}}{accent | accent2 | text | muted | rule | background | code_bg | knockout. Ink used inside the running head. Unset: muted for a plain head, text inside a band. With header.fill set this is the knockout colour -- white-on-red is fill: accent, color: knockout.}
+  \item{\code{header_footer.header.color}}{accent | accent2 | text | muted | rule | background | code_bg | knockout. Ink used inside the running head. Unset: muted for a plain head, text inside a band. With header.fill set this is the knockout color -- white-on-red is fill: accent, color: knockout.}
   \item{\code{header_footer.footer.color}}{accent | accent2 | text | muted | rule | background | code_bg | knockout. Ink used in the running foot. Unset: muted.}
   \item{\code{header_footer.footer.left}}{none | title | runningtitle | author | surname | section | page | folio | stamp. Default: \code{none}.}
   \item{\code{header_footer.footer.center}}{none | title | runningtitle | author | surname | section | page | folio | stamp. Default: \code{none}.}
@@ -294,7 +294,7 @@ A token is one line of \code{format.yml}, written as a dotted key and a value: \
   \item{\code{header_footer.alternate}}{true | false. Default: \code{FALSE}. Under page.twoside: mirror the left and right slots on even pages, so \code{right} is always the outer edge and \code{left} the inner. Slot values: folio is page/pages; stamp is the running title, version and date (see pdf_document(version = )).}
   \item{\code{header_footer.section_chars}}{20 to 120. Set: \code{section} in a running head shows the first level-1 heading on the page, numbered and cut at this many characters. Unset: LaTeX's own \\rightmark.}
   \item{\code{header_footer.page_number.format}}{arabic | roman. Default: \code{arabic}. Front-matter page numbers in the thesis layout. roman: i, ii, ...; the body starts again at 1.}
-  \item{\code{header_footer.first_page}}{plain | none | header | folio. Default: \code{plain}. plain: LaTeX default (centred footer folio, no running head on page 1). none: nothing on page 1. header: carry the running head onto page 1 too. folio: page 1 keeps the band and the folio slots, but drops the running title.}
+  \item{\code{header_footer.first_page}}{plain | none | header | folio. Default: \code{plain}. plain: LaTeX default (centered footer folio, no running head on page 1). none: nothing on page 1. header: carry the running head onto page 1 too. folio: page 1 keeps the band and the folio slots, but drops the running title.}
 }
 }
 
@@ -304,7 +304,7 @@ A token is one line of \code{format.yml}, written as a dotted key and a value: \
   \item{\code{markup.line_numbers}}{0 to 10. Default: \code{0}. Number every nth line in the outer margin, restarting on each page. 0: off.}
   \item{\code{markup.paragraph_numbers}}{true | false. Default: \code{FALSE}. Number body paragraphs continuously in the inner margin (¶n), so a note made on one printout finds its paragraph in the next.}
   \item{\code{markup.flags}}{true | false. Default: \code{FALSE}. [[TODO]], [[CITE]], [[WEAK]], [[CUT]], [[CHECK]], [[FIX]], [[VERIFY]], [[FACT]], [[RECOMPUTE]] and [[QUESTION]] in the text print as margin tags, with [[V]], [[C]], [[F]], [[N]] and [[Q]] as short forms; [[TAG: words]] also keeps the words inline in markup.flag_color.}
-  \item{\code{markup.flag_color}}{accent | accent2 | text | muted | rule | background | code_bg | knockout. Default: \code{accent}. Colour role for margin tags and the words a tag keeps inline.}
+  \item{\code{markup.flag_color}}{accent | accent2 | text | muted | rule | background | code_bg | knockout. Default: \code{accent}. Color role for margin tags and the words a tag keeps inline.}
   \item{\code{markup.cite_keys}}{true | false. Default: \code{FALSE}. Print each citation's bibliography key in small muted type after it.}
   \item{\code{markup.map}}{0 to 3. Default: \code{0}. Open the body with a map of the argument: each heading to this depth, with its words and starting page. 0: off.}
   \item{\code{markup.claim_check}}{true | false. Default: \code{FALSE}. Flag [[LABEL?]] beside a heading of fewer than four words: a label where a claim belongs. Advisory.}

@@ -23,24 +23,21 @@ directory. A folder named for the style is created inside it, as in
 The new style directory, invisibly. Prints an extraction report.
 }
 \description{
-Parses colour, font, and type-scale values out of a standalone HTML
+Parses color, font, and type-scale values out of a standalone HTML
 mockup (a self-contained page, as design tools export) and writes a draft
 \code{format.yml}, seeded from an existing style for every token the mockup
 cannot answer.
 }
 \details{
 This produces a starting point, not a finished style. Tokens with no CSS
-analogue (above all \code{title.layout}, the print-page architecture; also
+analogue (above all \code{title.layout}; also
 \code{page.columns}, \code{page.margin}, \code{page.twoside}, \verb{header_footer.*},
 and heading/table rule and role choices) are
 left at the seed style's value and named in the printed report. Set those
-by hand, informed by looking at the design itself.
-They are print-page architecture with no analogue in a screen layout, so
-they are never guessed; \code{\link[=designer_tokens]{designer_tokens()}} lists the vocabulary to choose
-from.
+by hand from the design itself; \code{\link[=designer_tokens]{designer_tokens()}} lists the values.
 
 Run \code{\link[=designer_validate_style]{designer_validate_style()}} on the result before rendering with it:
-an extracted colour, font, or scale can still be malformed or reference a
+an extracted color, font, or scale can still be malformed or reference a
 font family that is not bundled and needs to be declared and shipped
 under \verb{assets/fonts/}.
 }

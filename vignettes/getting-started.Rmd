@@ -49,6 +49,13 @@ Do not run `install_tinytex()` if TinyTeX is already installed;
 ## Install docdesigner
 
 ```r
+install.packages("docdesigner")
+```
+
+To get the development version, which may be ahead of CRAN, install from
+GitHub instead:
+
+```r
 install.packages("remotes")   # skip if you already have it
 remotes::install_github("jncohen/docdesigner", upgrade = "never")
 ```

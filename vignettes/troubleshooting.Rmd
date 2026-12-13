@@ -19,6 +19,10 @@ package; `rmarkdown`; pandoc; and the LaTeX engines it can find.
 
 ## Installing the package
 
+`install.packages("docdesigner")` installs the released version from CRAN.
+The problems below arise only when installing the development version from
+GitHub.
+
 **`there is no package called 'remotes'`.** Run
 `install.packages("remotes")` first.
 
@@ -113,13 +117,13 @@ from its own folder. A style may bring further faces in its own folder.
 Most projects use the files inside the package and need none of this.
 `designer_use(".", local_assets = TRUE)` copies the fonts and
 style sets into a project so that they can be edited there, and
-`designer_update_templates(".")` refreshes such copies after the package is
-updated.
+`designer_update_assets(".", overwrite = TRUE)` refreshes such copies after
+the package is updated. Without `overwrite = TRUE` it leaves existing copies
+alone, so your edits are kept.
 
 ## Reporting a problem
 
-Send a report to the address on the package's GitHub page, or open an issue
-at <https://github.com/jncohen/docdesigner/issues>. Include:
+Open an issue at <https://github.com/jncohen/docdesigner/issues>. Include:
 
 1. the PDF, or a screenshot of what went wrong;
 2. which style, and whether other styles do the same;

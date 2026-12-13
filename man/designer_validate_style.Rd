@@ -14,7 +14,7 @@ designer_validate_style(style)
 
 \item{x}{A \code{docdesigner_validation} object from \code{designer_validate_style()}.}
 
-\item{verbose}{List every not-yet-implemented token instead of summarising.}
+\item{verbose}{List every not-yet-implemented token instead of summarizing.}
 
 \item{...}{Unused; present for S3 \code{print} compatibility.}
 }

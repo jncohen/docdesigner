@@ -15,7 +15,7 @@ Character vector of Markdown lines, invisibly if \code{path} is given.
 }
 \description{
 Generates a Markdown document that states docdesigner's token vocabulary
-as hard design constraints: the colour roles, the bundled fonts, the named
+as hard design constraints: the color roles, the bundled fonts, the named
 scale steps (space, rule weight, margin, width), the bounded type scale,
 and the \code{title.layout} structures. Give this to whoever designs a new
 style, before they start, so the result is something

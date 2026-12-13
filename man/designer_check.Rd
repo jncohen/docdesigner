@@ -12,7 +12,7 @@ designer_check(path = ".", engine = c("xelatex", "pdflatex", "lualatex"))
 \item{engine}{LaTeX engines to check.}
 }
 \value{
-A data frame with check results, invisibly printed as a compact report.
+A data frame of results, invisibly. Printed as a report.
 }
 \description{
 Reports whether the package can find its bundled assets and common rendering

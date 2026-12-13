@@ -14,7 +14,9 @@ A nested list of the style's tokens, with schema defaults and
 inherited values filled in.
 }
 \description{
-Inspect one style's resolved tokens
+Every token a style renders with. Where the style does not set a token
+itself, the value comes from the style it inherits from, and failing that
+from the default.
 }
 \examples{
 spec <- designer_style("modern")
