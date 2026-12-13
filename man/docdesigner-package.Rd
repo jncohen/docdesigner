@@ -6,11 +6,11 @@
 \alias{docdesigner-package}
 \title{docdesigner: designed PDFs from R Markdown}
 \description{
-docdesigner provides R Markdown output formats that render attractive
-research papers, theses, and reports in PDF format. The document names a
-\emph{style} in its header; the style sets the typefaces, the page, the
-title block, headings, tables and notes. Changing the style re-typesets
-the same document.
+docdesigner provides R Markdown output formats for typeset PDF documents.
+Authors select a style through a single field in the YAML header, and the
+package generates the corresponding LaTeX. It includes seventeen styles in
+two collections, academic and public, and supports the creation and
+distribution of custom styles.
 }
 \section{How it is used}{
 

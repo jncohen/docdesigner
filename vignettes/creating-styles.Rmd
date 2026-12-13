@@ -426,8 +426,8 @@ numbers on a page that opens with a figure.
 The simplest way to share a style is the folder: anyone can render with
 `pdf_document(style = "path/to/folder")`. To ship several styles together, put them in
 a set: a folder holding `set.yml` and `styles/<id>/format.yml` for each style.
-Fonts a style needs go in `styles/<id>/assets/fonts/` or the set's own
-`assets/fonts/`.
+Fonts go in an `assets/fonts/` folder, either inside the style's own folder
+or at the top of the set.
 
 ```yaml
 # set.yml

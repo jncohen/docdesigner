@@ -20,12 +20,11 @@ Authors@R: c(
            comment = "STIX fonts, from which XITS derives"),
     person("John", "MacFarlane", role = "cph",
            comment = "Pandoc's LaTeX template, from which docdesigner.tex derives"))
-Description: Provides 'R Markdown' output formats that render attractive
-    research papers, theses, and reports in PDF format. A style is a set of
-    tokens (fonts, colors, spacing, title layout) applied through 'Pandoc'
-    and 'XeLaTeX', so a document moves to another style by changing one line
-    of its header. Seventeen styles are included, with a validator and tools
-    for writing new ones.
+Description: Provides 'R Markdown' output formats for typeset PDF documents.
+    Authors select a style through a single field in the YAML header, and the
+    package generates the corresponding 'LaTeX'. It includes seventeen styles
+    in two collections, academic and public, and supports the creation and
+    distribution of custom styles.
 License: MIT + file LICENSE
 Copyright: See the file inst/COPYRIGHTS for the fonts and the LaTeX template
     included with the package.
