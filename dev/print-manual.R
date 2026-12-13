@@ -76,6 +76,10 @@ guide <- c(
   'author: "Joseph N. Cohen"',
   paste0('date: "', format(Sys.Date(), "%B %d, %Y"), '"'),
   "toc: true",
+  # Versions before 0.12.0 can give a table another table's column widths;
+  # dd_preamble() has the same line and its reason.
+  "header-includes:",
+  "  - '\\AtBeginEnvironment{longtable}{\\ifx\\LTcaptype\\empty\\stepcounter{LT@tables}\\fi}'",
   "output:",
   "  docdesigner::pdf_document:",
   paste0("    style: ", Sys.getenv("GUIDE_STYLE", "methods")),
