@@ -4,7 +4,7 @@
 # What it deliberately does NOT attempt, and why, is set out below and in
 # the roxygen block of designer_import_html().
 #
-# Scope, in one line: colour, font-family, type scale, weight, and case are
+# Scope, in one line: color, font-family, type scale, weight, and case are
 # legible in CSS and are extracted here. Print-page architecture --
 # title.layout, page.columns, page.margin, header_footer.* placement -- has
 # no analogue in a screen canvas and is never guessed. That is where the
@@ -20,7 +20,7 @@
 
 #' Draft a style scaffold from an HTML design mockup
 #'
-#' Parses colour, font, and type-scale values out of a standalone HTML
+#' Parses color, font, and type-scale values out of a standalone HTML
 #' mockup (a self-contained page, as design tools export) and writes a draft
 #' `format.yml`, seeded from an existing style for every token the mockup
 #' cannot answer.
@@ -36,7 +36,7 @@
 #' from.
 #'
 #' Run [designer_validate_style()] on the result before rendering with it:
-#' an extracted colour, font, or scale can still be malformed or reference a
+#' an extracted color, font, or scale can still be malformed or reference a
 #' font family that is not bundled and needs to be declared and shipped
 #' under `assets/fonts/`.
 #'
@@ -89,7 +89,7 @@ designer_import_html <- function(html, id, from = "minimal", path, label = id) {
   extracted <- list()
   note <- function(key, value, source) extracted[[key]] <<- list(value = value, source = source)
 
-  # ---- colour ---------------------------------------------------------------
+  # ---- color ---------------------------------------------------------------
   accent <- dd_html_hex(h1_style$color %||% vars[["--color-primary"]] %||% vars[["--accent"]])
   if (!is.null(accent)) note("color.accent", accent, "h1 { color } (or --color-primary / --accent)")
 
@@ -271,7 +271,7 @@ dd_html_effective_style <- function(doc, css, selector) {
 
 # Accepts `#RRGGBB` / `RRGGBB` or `rgb(r, g, b)`; returns bare uppercase hex
 # or NULL (e.g. for `currentColor`, gradients, or anything else unreadable
-# as a flat colour).
+# as a flat color).
 dd_html_hex <- function(x) {
   if (is.null(x)) return(NULL)
   x <- trimws(x)
@@ -315,7 +315,7 @@ dd_html_pt_step <- function(pt) {
   paste0(steps[which.min(abs(steps - pt))], "pt")
 }
 
-# Nearest of the *style's own* extracted accent/text/muted colours by RGB
+# Nearest of the *style's own* extracted accent/text/muted colors by RGB
 # distance, so a role token (what links.color requires) is set to a role
 # name, never a raw hex the validator would reject.
 dd_html_nearest_role <- function(hex, seed) {

@@ -84,7 +84,7 @@ stopifnot(!any(grepl("leaked", stripped)))
 stopifnot(!any(grepl("<script|<style", stripped)))
 stopifnot(sum(grepl("keep me", stripped)) == 2L)
 
-# --- Colour coercion ---------------------------------------------------------
+# --- Color coercion ---------------------------------------------------------
 stopifnot(identical(docdesigner:::dd_hex("#b21f24"), "B21F24"))
 stopifnot(identical(docdesigner:::dd_hex("006A71"), "006A71"))
 bad <- tryCatch(docdesigner:::dd_hex("nope"), error = function(e) conditionMessage(e))
@@ -208,7 +208,7 @@ writeLines(c("id: bad", "label: Bad", "nonsense.key: 1",
 v <- suppressWarnings(designer_validate_style(file.path(bad, "format.yml")))
 stopifnot(sum(v$severity == "error") >= 4)
 stopifnot(any(grepl("unknown token", v$message)))
-stopifnot(any(grepl("colour role", v$message)))
+stopifnot(any(grepl("color role", v$message)))
 unlink(bad, recursive = TRUE)
 
 # No shipped style exceeds the 1.25in margin cap (thesis layouts exempt).
@@ -418,7 +418,7 @@ stopifnot(identical(docdesigner:::dd_error_digest("a\n\nb\nc"), "a / b / c"))
 stopifnot(identical(docdesigner:::dd_error_digest(""), "(no message)"))
 
 # --- User style-set library --------------------------------------------------
-# tools::R_user_dir() honours R_USER_DATA_DIR, so we can stand up a throwaway
+# tools::R_user_dir() honors R_USER_DATA_DIR, so we can stand up a throwaway
 # user set library and exercise discovery, shadowing, inheritance, and the
 # format_version gate against the real code rather than a mock.
 old_data_dir <- Sys.getenv("R_USER_DATA_DIR", unset = NA)
@@ -500,8 +500,8 @@ write_style("custom", "some-folder",
 spec <- designer_style("brandnew")
 reg <- docdesigner:::dd_font_registry(spec)
 dirs <- docdesigner:::dd_font_dirs(spec)
-# dd_font_family_dir() returns a normalised path with a trailing slash, because
-# that is what fontspec's Path= requires. Do not re-normalise it here: that
+# dd_font_family_dir() returns a normalized path with a trailing slash, because
+# that is what fontspec's Path= requires. Do not re-normalize it here: that
 # would strip the slash and the comparison would fail on a correct result.
 inter_dir <- docdesigner:::dd_font_family_dir("Inter", reg, dirs)
 stopifnot(identical(inter_dir, paste0(normalizePath(fdir, winslash = "/"), "/")))

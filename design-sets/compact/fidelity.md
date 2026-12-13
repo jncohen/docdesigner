@@ -4,12 +4,12 @@ Rebuilt 2026-07-18 from the nature design models.
 Validates clean against `schema.yml` (0 errors, 0 warnings). compact is the
 **two-column** style (`page.columns: 2`), so the notes below pay particular
 attention to what the token vocabulary can and cannot reach across columns.
-Categories: **exact** (renders as modelled today), **approximated** (right
+Categories: **exact** (renders as modeled today), **approximated** (right
 token, coarser than the model), **declared-inert** (valid token, but
 `status: new`/`port` — validates, not yet rendered), **not expressible**
 (needs new schema vocabulary). A prior-format table closes the report.
 
-## Exact (status: impl — renders as modelled)
+## Exact (status: impl — renders as modeled)
 - A4 paper, **two columns**, measured asymmetric margins (top 0.583 /
   bottom 0.646 / inner 0.646 / outer 0.646 in).
 - Source Serif 4 body + heading, Fira Code mono; base 8.5pt; microtype on.
@@ -19,7 +19,7 @@ token, coarser than the model), **declared-inert** (valid token, but
   all `color: text`, never accent (case/style/align are `impl`, wired 1.0.3).
 - Title flush-left, scale 2.2, black headline (`title.color: text`,
   `title.align: left` — `impl`).
-- Unlabelled **bold lead-paragraph standfirst**: `abstract.label_style: none`
+- Unlabeled **bold lead-paragraph standfirst**: `abstract.label_style: none`
   + `abstract.weight: bold` + `abstract.size: 1.05`, full measure. All three
   are `impl` — this treatment IS expressible now (see prior-format note).
 - Dense body: 1em first-line indent (`paragraph.indent: sm`), no paragraph
@@ -111,7 +111,7 @@ measurement corrections** and added tokens, not error fixes:
 | `title.abstract.size: 1.18` | `1.05` | correct standfirst/body ratio (13.4/12.6 px) |
 | `typography.mono_scale: 0.9` | `0.85` | measured code/body ratio ~0.84 |
 | (comment) "margin narrow = 0.85in" | measured margins kept | schema `narrow` is 0.75in; the comment mis-stated the scale, so measured inches are authoritative |
-| lead-abstract "mockup-only, no token" comment | expressed via `label_style: none` + `weight: bold` | both `impl` — the unlabelled bold standfirst is expressible now; the old comment was stale |
+| lead-abstract "mockup-only, no token" comment | expressed via `label_style: none` + `weight: bold` | both `impl` — the unlabeled bold standfirst is expressible now; the old comment was stale |
 | (absent) | `+ headings.h4.color: text` | pin h4 to black; else it falls through to the accent default |
 | (absent) | `+ code.background/border + color.code_bg` | capture the tinted bordered code panel in the page model |
 | (absent) | `+ quote.rule/color/indent` | capture the left accent-rule blockquote in the stylesheet |

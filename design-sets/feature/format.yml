@@ -1,7 +1,7 @@
 # docdesigner style — feature
 # The Atlantic's long-form magazine feature: a warm off-white page, a large
 # high-contrast serif display title over a red accent kicker, an italic deck,
-# a centred small-caps byline, a short accent rule, a drop-cap opening, spaced
+# a centered small-caps byline, a short accent rule, a drop-cap opening, spaced
 # small-caps cross-heads, and a single narrow measure of old-style body serif.
 #
 # Rebuilt 2026-07-18 from the token-faithful model set
@@ -13,7 +13,7 @@
 id: feature
 label: Feature
 description: >
-  Modelled on long features in The Atlantic: a large centred title, a drop
+  Modeled on long features in The Atlantic: a large centered title, a drop
   cap and red accents.
 
 # ---- page (symmetric wide measure; margins measured from the models) --------
@@ -39,7 +39,7 @@ typography.mono_scale: 0.75          # code extract 12px / 16px body
 typography.justification: justified
 typography.microtype: true
 
-# ---- colour (warm near-black + a single editorial red) ----------------------
+# ---- color (warm near-black + a single editorial red) ----------------------
 color.text: "#1C1913"
 color.accent: "#B2332A"              # kicker, title rule, pull quotes, links
 color.muted: "#6E695F"                 # 2026-10 design review
@@ -51,7 +51,7 @@ links.color: accent
 # ---- headings (spaced small-caps cross-heads; italic sub-heads) -------------
 headings.number_sections: false
 headings.run_in: [h3]                # h3 typeset run-in with the paragraph
-# h1 = # cross-head ("THE SHAPE OF THE CLIMB"): centred spaced small caps, small.
+# h1 = # cross-head ("THE SHAPE OF THE CLIMB"): centered spaced small caps, small.
 headings.h1.scale: 1.0                 # 2026-10 design review
 headings.h1.weight: bold
 headings.h1.case: smallcaps
@@ -70,9 +70,9 @@ headings.h3.color: text
 headings.h4.color: text              # else falls through to the accent default
 
 # ---- title — follows the OPENER (atlantic-firstpage) ------------------------
-# Centred kicker / title / deck / byline over a short red rule; the body flows
+# Centered kicker / title / deck / byline over a short red rule; the body flows
 # on the SAME page (no separate cover), so layout `header`. No abstract:
-# a magazine feature carries a deck, not a labelled block.
+# a magazine feature carries a deck, not a labeled block.
 title.layout: header
 title.align: center
 title.scale: 2.8                       # 2026-10 design review
@@ -83,8 +83,8 @@ title.subtitle.color: muted          # model deck #3A352C is darker; see fidelit
 title.byline.color: text             # byline in text ink, not the muted default
 title.rule.position: below
 title.rule.weight: thick             # 2px
-title.rule.length: 0.667             # 64px centred short rule (not full measure)
-title.rule.color: accent             # the short rule is red, not the grey rule role
+title.rule.length: 0.667             # 64px centered short rule (not full measure)
+title.rule.color: accent             # the short rule is red, not the gray rule role
 title.abstract.show: true              # 2026-10 review
 
 # ---- paragraphs (first-line indent, no extra spacing; drop-cap opener) -------

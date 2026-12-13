@@ -18,7 +18,7 @@
 id: weekly
 label: Weekly
 description: >
-  Modelled on The Economist: two columns, a red bar across the top of each
+  Modeled on The Economist: two columns, a red bar across the top of each
   page, a red kicker and numbered sections.
 
 # ---- page (two-column; A4 per the spec sheet; 1in margins) ------------------
@@ -41,13 +41,13 @@ typography.mono_scale: 0.9           # spec: mono 0.9x
 # Loaded by NAME with an \IfFontExistsTF guard — absence degrades to the serif.
 typography.label: Arial
 
-# ---- colour (near-black ink + a single spot red) ---------------------------
+# ---- color (near-black ink + a single spot red) ---------------------------
 color.text: "#111111"
 color.accent: "#E3120B"              # the Economist red: flag, kicker, rules, links
 color.muted: "#6E6E6E"
 color.knockout: "#FFFFFF"
 color.rule: "#C9C9C9"
-color.code_bg: "#F5F5F4"             # light-grey code block ground
+color.code_bg: "#F5F5F4"             # light-gray code block ground
 links.color: accent
 
 # ---- headings (small BLACK bold serif cross-heads, not the red accent) -----
@@ -104,11 +104,11 @@ paragraph.spacing: none
 
 # ---- figures / tables ------------------------------------------------------
 # Inline, single-column figures — do NOT span columns.
-figure.caption.color: muted          # captions are muted grey (sans face inexpressible)
+figure.caption.color: muted          # captions are muted gray (sans face inexpressible)
 table.style: booktabs                # top/header/bottom rules
 table.row_stretch: 1.1               # spec: row 1.1
 
-# ---- code (unhighlighted, bordered light-grey block) -----------------------
+# ---- code (unhighlighted, bordered light-gray block) -----------------------
 code.highlight: none                 # spec: code none (monochrome)
 code.border: true
 code.background: code_bg
@@ -119,7 +119,7 @@ quote.rule: true                     # vertical red accent rule at the left
 
 # ---- running head + folio --------------------------------------------------
 # Continuation pages carry a text running head (running title | author) under a
-# hairline; the folio is CENTRED at the foot. The opener's red flag band is a
+# hairline; the folio is CENTERED at the foot. The opener's red flag band is a
 # separate object with no token (see fidelity). footer.right: none suppresses
 # the default second folio; footer.rule off (the folio stands alone).
 # The red flag band: white-on-red, full paper width, the style's signature

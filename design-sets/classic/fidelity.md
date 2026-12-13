@@ -5,7 +5,7 @@ New style: authored 2026-07-18 directly from the token-faithful model set
 `format.yml` — the design had not been started, so there is no prior-error
 table. Validates clean against `schema.yml` (0 errors).
 
-Categories: **exact** (renders as modelled today), **approximated** (right
+Categories: **exact** (renders as modeled today), **approximated** (right
 token, coarser than the model), **declared-inert** (valid token, but
 `status: new`/`port` — validates, not yet rendered by the engine), **not
 expressible** (needs new schema vocabulary).
@@ -17,12 +17,12 @@ expressible** (needs new schema vocabulary).
   `#555555`, rule `#111111`. Lining figures (schema default) — correct for a
   Times-family journal.
 - Symmetric margins (top 0.8 / bottom 0.875 / sides 1.23 in), single column.
-- Section heads all **regular** weight, centred: h1 full-caps A-head
-  (`case: upper`, `align: center`), h2 centred-italic B-head, near-black not
+- Section heads all **regular** weight, centered: h1 full-caps A-head
+  (`case: upper`, `align: center`), h2 centered-italic B-head, near-black not
   accent. (`case`/`align`/`style`/`weight` are `status: impl`, wired 1.0.3.)
-- Title layout journal, **centred** opener title at scale 1.5, byline in
+- Title layout journal, **centered** opener title at scale 1.5, byline in
   small caps and text ink (`byline.color: text` impl; `byline.case` port).
-- Unlabelled abstract: `title.abstract.label_style: none` (impl) — the AJS
+- Unlabeled abstract: `title.abstract.label_style: none` (impl) — the AJS
   signature, an indented block with no "Abstract" heading.
 - Booktabs table, row stretch 1.15; plain (unhighlighted) code.
 - Running head carries onto the opener (`first_page: header`); no duplicate
@@ -32,7 +32,7 @@ expressible** (needs new schema vocabulary).
 - **Paragraph indent** `lg` (1.5em) for the model's 1.6em first-line indent —
   nearest scale step. Same step used for the abstract's own first-line indent.
 - **Abstract inset** `indent: md` (~1em ≈ 0.42in) for the model's 40px each-side
-  inset — the `indent` scale tops out (lg = 1.5em) below the modelled inset.
+  inset — the `indent` scale tops out (lg = 1.5em) below the modeled inset.
 - **Title scale** 1.5 for the opener's 22px title over 15px body (1.47); the
   standalone title page runs slightly larger (25px) — the opener governs.
 - **Running head** `page` (left) + `runningtitle` (right) applied throughout,
@@ -53,13 +53,13 @@ expressible** (needs new schema vocabulary).
   `header_footer.first_page: header` — `status: new`; validate, not yet rendered.
 
 Note: `headings.h*.case`/`align`/`style`/`weight` are `status: impl` (wired
-1.0.3), so the centred caps / centred-italic heads are expected to render —
+1.0.3), so the centered caps / centered-italic heads are expected to render —
 confirm by eye, since `verify-tokens.R` checks margins, fonts, and columns but
 not heading case.
 
 ## Not expressible (needs new schema vocabulary)
 - **First-page journal citation line** — "The Chicago Review of Sociology ·
-  Volume 129 · Number 6 · May 2026" centred atop the title page. No
+  Volume 129 · Number 6 · May 2026" centered atop the title page. No
   `journaltitle`/`volume`/`issue` enum values exist for the running head or a
   masthead line.
 - **Verso journal-name running head** — the model's even-page head reads
@@ -67,9 +67,9 @@ not heading case.
   the article title on recto. The header enum has no `journaltitle` value and
   the file applies a single (non-mirrored) `page` + `runningtitle` scheme to
   all pages; the journal-name slot is dropped.
-- **True drop-folio** — the model also shows a centred folio at the page foot
+- **True drop-folio** — the model also shows a centered folio at the page foot
   on every sample page (page 1 style) alongside the top running-head folio.
-  The engine applies one running-head scheme to all pages; the bottom-centre
+  The engine applies one running-head scheme to all pages; the bottom-center
   drop folio is not reproduced (the head folio stands in).
 - **First-page acknowledgment / correspondence footnote + copyright & billing
   code** — the unnumbered rule-topped note ("Direct correspondence to…") and

@@ -6,15 +6,15 @@
 #
 # Design rule: a style never writes a raw LaTeX dimension. Lengths are named
 # steps on a scale, defined below. Numbers appear only where they are bounded
-# and cannot produce invalid LaTeX. Hex colours appear only under `color:`;
-# everywhere else a token names a colour *role*.
+# and cannot produce invalid LaTeX. Hex colors appear only under `color:`;
+# everywhere else a token names a color *role*.
 #
 # status:
 #   impl  implemented and rendering today
 #   port  planned for the structural template; validates but is currently ignored
 #   new   requires new LaTeX; validates but is currently ignored
 #   risk  feasible but fragile, especially with columns: 2
-#   deprecated  still honoured, but superseded; `replaced_by` names the successor
+#   deprecated  still honored, but superseded; `replaced_by` names the successor
 
 format_version: 2
 
@@ -53,7 +53,7 @@ scales:
     text: "0.85\\linewidth"
     full: "\\linewidth"
 
-# Colour roles. `color.*` takes a hex value; every other colour token names one
+# Color roles. `color.*` takes a hex value; every other color token names one
 # of these. `accent2`, `background`, `code_bg` may be null.
 roles: [accent, accent2, text, muted, rule, background, code_bg, knockout]
 
@@ -114,7 +114,7 @@ tokens:
   typography.hyphenation: {type: bool, default: true, status: impl, doc: "false: no word is broken at a line end."}
   typography.microtype:   {type: bool, default: true, status: impl}
 
-  # -- colour ----------------------------------------------------------------
+  # -- color ----------------------------------------------------------------
   color.accent:     {type: hex, default: "333333", status: impl}
   color.accent2:    {type: hex, nullable: true, status: impl}
   color.text:       {type: hex, default: "000000", status: impl}
@@ -212,14 +212,14 @@ tokens:
   title.date.show:  {type: bool, default: true, status: impl}
   title.date.color: {type: role, default: muted, status: impl}
 
-  title.abstract.width: {type: "scale:width", nullable: true, status: impl, doc: "Narrow the abstract to this width, centred. Overrides indent."}
+  title.abstract.width: {type: "scale:width", nullable: true, status: impl, doc: "Narrow the abstract to this width, centered. Overrides indent."}
   title.abstract.size:  {type: num, min: 0.7, max: 1.2, default: 0.95, status: impl}
   title.abstract.label: {type: string, default: "Abstract", status: impl}
   title.abstract.rule:  {type: bool, default: false, status: impl}
   title.abstract.show:  {type: bool, default: true, status: impl,
                          doc: "false suppresses it entirely: a magazine feature has a deck, not an abstract."}
   title.abstract.label_style: {type: enum, values: [heading, runin, none], default: heading, status: impl,
-                               doc: "heading: centred bold over the block. runin: small-caps label inline with the first line. none: no label."}
+                               doc: "heading: centered bold over the block. runin: small-caps label inline with the first line. none: no label."}
   title.abstract.indent: {type: "scale:indent", default: none, status: impl, doc: "Inset from BOTH margins."}
   title.abstract.weight: {type: enum, values: [regular, bold], default: regular, status: impl,
                           doc: "bold gives a standfirst rather than an abstract."}
@@ -289,10 +289,10 @@ tokens:
   #   :::
   # Every style renders one; these tokens tune it. Defaults give a lightly
   # tinted accent panel, so a style that says nothing still gets a callout in
-  # its own colour.
+  # its own color.
   callout.style: {type: enum, values: [filled, ruled, boxed, plain], default: filled, status: impl,
                   doc: "filled: tinted panel, no border. ruled: a left bar, no fill. boxed: a border round a tinted panel. plain: indented text with the title, no ornament."}
-  callout.color: {type: role, default: accent, status: impl, doc: "The bar, border and title colour, and the base of the fill tint."}
+  callout.color: {type: role, default: accent, status: impl, doc: "The bar, border and title color, and the base of the fill tint."}
   callout.tint:  {type: num, min: 0, max: 40, default: 8, status: impl,
                   doc: "Fill strength: percent of callout.color mixed into white. filled and boxed only; 0 = no fill."}
   callout.rule:  {type: "scale:rule_weight", default: thick, status: impl, doc: "ruled: the bar. boxed: the border, where hairline or thin is usual."}
@@ -310,11 +310,11 @@ tokens:
   header_footer.header.right:  {type: enum, values: [none, title, runningtitle, author, surname, section, page, folio, stamp], default: none, status: impl}
   header_footer.header.rule:   {type: bool, default: false, status: impl}
   header_footer.header.fill:   {type: role, nullable: true, status: impl,
-                                doc: "Fill the running head with a full-bleed colour band spanning the whole paper width, not just the text block. Used by weekly and government. Suppresses header.rule, which a filled band does not want."}
+                                doc: "Fill the running head with a full-bleed color band spanning the whole paper width, not just the text block. Used by weekly and government. Suppresses header.rule, which a filled band does not want."}
   header_footer.header.bleed:  {type: bool, default: true, status: impl,
                                 doc: "With header.fill: true runs the band to the paper edges; false keeps it to the text measure, aligned with the body."}
   header_footer.header.color:  {type: role, nullable: true, status: impl,
-                                doc: "Ink used inside the running head. Unset: muted for a plain head, text inside a band. With header.fill set this is the knockout colour -- white-on-red is fill: accent, color: knockout."}
+                                doc: "Ink used inside the running head. Unset: muted for a plain head, text inside a band. With header.fill set this is the knockout color -- white-on-red is fill: accent, color: knockout."}
   header_footer.footer.color:  {type: role, nullable: true, status: impl,
                                 doc: "Ink used in the running foot. Unset: muted."}
   header_footer.footer.left:   {type: enum, values: [none, title, runningtitle, author, surname, section, page, folio, stamp], default: none, status: impl}
@@ -327,7 +327,7 @@ tokens:
                                 doc: "Set: `section` in a running head shows the first level-1 heading on the page, numbered and cut at this many characters. Unset: LaTeX's own \\rightmark."}
   header_footer.page_number.format: {type: enum, values: [arabic, roman], default: arabic, status: impl, doc: "Front-matter page numbers in the thesis layout. roman: i, ii, ...; the body starts again at 1."}
   header_footer.first_page:    {type: enum, values: [plain, none, header, folio], default: plain, status: impl,
-                                doc: "plain: LaTeX default (centred footer folio, no running head on page 1). none: nothing on page 1. header: carry the running head onto page 1 too. folio: page 1 keeps the band and the folio slots, but drops the running title."}
+                                doc: "plain: LaTeX default (centered footer folio, no running head on page 1). none: nothing on page 1. header: carry the running head onto page 1 too. folio: page 1 keeps the band and the folio slots, but drops the running title."}
 
   # -- markup (working drafts) ----------------------------------------------
   # Features for a draft printed to be read and marked up by hand. Each is off
@@ -339,7 +339,7 @@ tokens:
                              doc: "Number body paragraphs continuously in the inner margin (\u00b6n), so a note made on one printout finds its paragraph in the next."}
   markup.flags:             {type: bool, default: false, status: impl,
                              doc: "[[TODO]], [[CITE]], [[WEAK]], [[CUT]], [[CHECK]], [[FIX]], [[VERIFY]], [[FACT]], [[RECOMPUTE]] and [[QUESTION]] in the text print as margin tags, with [[V]], [[C]], [[F]], [[N]] and [[Q]] as short forms; [[TAG: words]] also keeps the words inline in markup.flag_color."}
-  markup.flag_color:        {type: role, default: accent, status: impl, doc: "Colour role for margin tags and the words a tag keeps inline."}
+  markup.flag_color:        {type: role, default: accent, status: impl, doc: "Color role for margin tags and the words a tag keeps inline."}
   markup.cite_keys:         {type: bool, default: false, status: impl,
                              doc: "Print each citation's bibliography key in small muted type after it."}
   markup.map:               {type: int, min: 0, max: 3, default: 0, status: impl,

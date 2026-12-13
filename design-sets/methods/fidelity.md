@@ -2,7 +2,7 @@
 
 Rebuilt 2026-07-18 from the methods design models.
 Validates clean against `schema.yml` (0 errors). Categories: **exact** (renders
-as modelled today), **approximated** (right token, coarser than the model),
+as modeled today), **approximated** (right token, coarser than the model),
 **declared-inert** (valid token, but `status: new`/`port` — validates, not yet
 rendered by the engine), **not expressible** (needs new schema vocabulary).
 
@@ -10,17 +10,17 @@ rendered by the engine), **not expressible** (needs new schema vocabulary).
 - Typeface Source Serif 4 body/heading, Fira Code mono; base 10pt; line-height
   1.3; mono scale 0.88×; justified with hyphenation.
 - Palette: text `#16181C`, accent `#0F766E` (deep teal), muted `#667085`, rule
-  `#D4D9DE`. Links coloured (accent), not underlined.
+  `#D4D9DE`. Links colored (accent), not underlined.
 - Symmetric 1in margins (`page.margin: normal`), single column, US Letter.
 - Numbered sections; teal-bold section heads (h1) and subsection heads (h2);
   near-black italic subhead (h3). `headings.*.color`, `.weight`, `.style` are
-  all `status: impl` (1.0.3), so these render as modelled.
+  all `status: impl` (1.0.3), so these render as modeled.
 - Title layout journal, flush-left, title in near-black at scale 2.4, accent
   underline (`rule.position: below`, medium, accent), muted italic subtitle,
   author byline in text ink.
 - Paragraphs: no indent, 0.5em spacing (`paragraph.spacing: sm`).
 - Booktabs table, bold header, row-stretch 1.15.
-- Continuation running head with hairline rule; centred foot folio.
+- Continuation running head with hairline rule; centered foot folio.
 
 ## Approximated
 - **Heading scales** h1 `1.5` / h2 `1.2` / h3 `1.0` — measured from the body
@@ -33,7 +33,7 @@ rendered by the engine), **not expressible** (needs new schema vocabulary).
   title page larger (44px ≈ 3.0×). 2.4 is the canonical middle.
 - **Abstract label** `label_style: heading` for the model's small uppercase
   label set *above* the block — `heading` is the nearest (label over the block)
-  but it centres in the heading face, where the model shows a left-aligned mono
+  but it centers in the heading face, where the model shows a left-aligned mono
   accent label. See declared-inert / not-expressible for the boxed treatment.
 - **Quote inset** `quote.indent: md` (~1em) for the model's 16px left padding
   beside the accent rule.
@@ -86,7 +86,7 @@ rendered by the engine), **not expressible** (needs new schema vocabulary).
   token.
 - **Opener folio suppression** — the firstpage model shows no folio (title
   metadata fills the foot); with `footer.center: page` the plain page-1 style
-  still emits a centred folio. True drop-folio behaviour (suppress on opener,
+  still emits a centered folio. True drop-folio behavior (suppress on opener,
   present on continuation) has no control.
 
 ## Prior validation errors — none
@@ -101,4 +101,4 @@ The changes in this rebuild are model-driven, not error fixes:
 | `headings.h1/h2.scale: 1.4 / 1.15` | `1.5 / 1.2` | Measured from the rendered body-page section heads (22px ÷ 14.5px) |
 | `quote.indent: sm` | `md` | 16px left padding measures closer to md (~1em) |
 | header slots left as inactive comments | `header.left: surname`, `header.right: section`, `header.rule: true` | Now `status: impl` (1.0.3); the body-page running head is emitted |
-| (no folio token) | `footer.center: page`, `footer.right: none` | Centred foot folio per spec sheet "footer: page", without the default right-folio duplicate |
+| (no folio token) | `footer.center: page`, `footer.right: none` | Centered foot folio per spec sheet "footer: page", without the default right-folio duplicate |

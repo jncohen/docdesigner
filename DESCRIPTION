@@ -22,7 +22,7 @@ Authors@R: c(
            comment = "Pandoc's LaTeX template, from which docdesigner.tex derives"))
 Description: Output formats for 'R Markdown' that render research papers,
     theses, reports and briefs to PDF in designed styles. A style is a set of
-    tokens (fonts, colours, spacing, title layout) applied through 'Pandoc'
+    tokens (fonts, colors, spacing, title layout) applied through 'Pandoc'
     and 'XeLaTeX', so a document moves to another style by changing one line
     of its header. Seventeen styles are included, with a validator and tools
     for writing new ones.

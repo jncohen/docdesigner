@@ -1,7 +1,7 @@
 # docdesigner style: demography
 # The quietly authoritative look of long-established social-demography
-# journals: a single wide-measure column of oldstyle EB Garamond, centred
-# small-caps section heads, an italic run-in sub-head, a run-in-labelled
+# journals: a single wide-measure column of oldstyle EB Garamond, centered
+# small-caps section heads, an italic run-in sub-head, a run-in-labeled
 # indented abstract, page·surname running heads, and a near-monochrome palette
 # with a muted ink-blue used only for links and hairline rules.
 #
@@ -13,7 +13,7 @@
 id: demography
 label: Demography
 description: >
-  Modelled on social-demography journals: EB Garamond with oldstyle figures,
+  Modeled on social-demography journals: EB Garamond with oldstyle figures,
   small-caps section headings and near-black ink.
 
 # ---- page (asymmetric margins measured from the models) --------------------
@@ -35,23 +35,23 @@ typography.justification: justified
 typography.numbers: oldstyle        # oldstyle numerals in running prose
 typography.microtype: true
 
-# ---- colour (near-monochrome + muted ink-blue) ----------------------------
+# ---- color (near-monochrome + muted ink-blue) ----------------------------
 color.text: "#1B1B18"               # warm near-black on a faintly warm page
 color.accent: "#2A4B6E"             # muted ink-blue: links + rules only
 color.muted: "#6A6862"
 color.rule: "#C9C6BC"
 links.color: accent
 
-# ---- headings (centred small-caps sections; italic run-in sub-head) --------
+# ---- headings (centered small-caps sections; italic run-in sub-head) --------
 headings.number_sections: false
 headings.run_in: [h3]               # h3 typeset run-in with the paragraph
-# h1 = # sections (Introduction, Results): centred small-caps, near-black.
+# h1 = # sections (Introduction, Results): centered small-caps, near-black.
 headings.h1.scale: 1.1                 # 2026-10 design review
 headings.h1.weight: bold            # bundled EB Garamond ships Regular/Bold only
 headings.h1.case: smallcaps
 headings.h1.align: center
 headings.h1.color: text
-# h2 = ## subsections: same centred small-caps treatment.
+# h2 = ## subsections: same centered small-caps treatment.
 headings.h2.scale: 1.1                 # 2026-10 design review
 headings.h2.weight: bold
 headings.h2.case: smallcaps
@@ -92,7 +92,7 @@ table.header.weight: bold           # mockup header is 600; nearest bundled weig
 table.caption.position: above       # table titles sit above, notes below
 
 # ---- quotes / code ---------------------------------------------------------
-quote.style: normal                 # block quotations indented, not italicised
+quote.style: normal                 # block quotations indented, not italicized
 quote.indent: md
 code.highlight: none
 

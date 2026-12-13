@@ -123,7 +123,7 @@
 #' spaces and its options four. Every line of a multi-line field such as
 #' \code{abstract: |} is indented by the same two spaces. A knit that fails
 #' with "Parser error" or "did not find expected key" almost always means a
-#' line of the header is indented differently from its neighbours.
+#' line of the header is indented differently from its neighbors.
 #'
 #' @section Document fields:
 #' \describe{
@@ -278,7 +278,7 @@ dd_doc_styles <- function() {
            "\\code{\\link{designer_style}()} returns every token of one ",
            "style."),
     "@details",
-    paste0("Styles modelled on publications borrow their layout and feel ",
+    paste0("Styles modeled on publications borrow their layout and feel ",
            "with open typefaces. They are not those publications' own ",
            "templates."))
   for (i in seq_len(nrow(st))) {

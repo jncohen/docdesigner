@@ -1,7 +1,7 @@
 # docdesigner style — compact
 # The compact, high-density TWO-COLUMN look of Nature / Science research
 # articles: small transitional-serif type set tight, a category kicker
-# (ARTICLE) over a heavy black rule, an unlabelled bold lead-paragraph
+# (ARTICLE) over a heavy black rule, an unlabeled bold lead-paragraph
 # abstract spanning both columns, superscript numeric citations, bold black
 # named section heads, "Fig. 1 |" / "Table 1 |" caption labels, and a
 # near-monochrome palette with a single restrained ink-blue accent. The
@@ -16,7 +16,7 @@
 id: compact
 label: Compact
 description: >
-  Modelled on Nature and Science articles: two columns of small type, a bold
+  Modeled on Nature and Science articles: two columns of small type, a bold
   abstract and a heavy rule above the title.
 
 # ---- page (A4, two-column; margins measured from the page models) ----------
@@ -40,7 +40,7 @@ typography.line_height: 1.15       # spec-sheet body specimen leading
 typography.justification: justified
 typography.microtype: true
 
-# ---- colour (near-monochrome; one restrained ink-blue accent) -------------
+# ---- color (near-monochrome; one restrained ink-blue accent) -------------
 color.text: "#0A0A0A"
 color.accent: "#0B4F8A"            # category kicker, citations, links only
 color.muted: "#6A6F76"             # affiliations, captions, running foot
@@ -48,7 +48,7 @@ color.rule: "#0A0A0A"             # the heavy black title rule is the signature
 color.code_bg: "#F6F7F9"           # tinted code-block panel in the page model
 links.color: accent
 
-# ---- headings (bold BLACK named heads; never accent-coloured) -------------
+# ---- headings (bold BLACK named heads; never accent-colored) -------------
 # Specimen sizes over a 14px body: Results 16px (h1=1.14), Discussion 14px
 # (h2=1.0), Data availability 13px italic (h3=0.93).
 headings.number_sections: false
@@ -72,7 +72,7 @@ title.color: text                 # black headline, not accent
 title.rule.position: above        # heavy rule sits above the kicker+title
 title.rule.weight: thick          # 2.5px signature rule (~2pt)
 title.rule.color: rule            # black
-# The opener is a bold standfirst, not a labelled abstract: full-measure,
+# The opener is a bold standfirst, not a labeled abstract: full-measure,
 # weight 600, no "Abstract" label (13.4px on 12.6px body = ~1.05).
 title.abstract.label_style: none
 title.abstract.weight: bold

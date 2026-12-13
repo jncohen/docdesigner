@@ -2,7 +2,7 @@
 
 Rebuilt 2026-07-18 from the ssrn design models.
 Validates clean against `schema.yml` (0 errors; the prior 8 are resolved — see
-bottom). Categories: **exact** (renders as modelled today), **approximated**
+bottom). Categories: **exact** (renders as modeled today), **approximated**
 (right token, coarser than the model), **declared-inert** (valid token, but
 `status: new`/`port` — validates, not yet rendered by the engine), **not
 expressible** (needs new schema vocabulary). The stylesheet is the explicit
@@ -13,14 +13,14 @@ in = px/96, pt = px*0.75).
 - Typeface XITS body/heading (bundled Times-metrics serif), Fira Code mono;
   base 12pt; line-height 1.68; justified; microtype on.
 - Palette: text `#1A1A1A`, accent `#333333` (links only), muted `#555555`,
-  rule `#B8B8B8`. Effectively colourless — the identity is its restraint.
+  rule `#B8B8B8`. Effectively colorless — the identity is its restraint.
 - Margins top 1.0 / bottom 1.0 / sides 1.25 in (models: sides 1.333 in; capped
   by the house rule of no margin over 1.25in), single column.
 - Numbered sections; bold near-black section/subsection heads (not the accent).
 - Booktabs tables with a bold header; code unhighlighted (`none`).
-- Folio centred in the footer, no footer rule (`footer.center: page`,
+- Folio centered in the footer, no footer rule (`footer.center: page`,
   `footer.right: none`, `footer.rule: false`). Continuation pages and the
-  `plain`-styled opener both carry the centred drop-folio.
+  `plain`-styled opener both carry the centered drop-folio.
 
 ## Approximated
 - **Paragraph indent** `lg` (1.5em) for the model's `text-indent: 1.6em`
@@ -33,7 +33,7 @@ in = px/96, pt = px*0.75).
   h1/h2/h3 at 16/15/13px on a 14px body (~1.14 / 1.07 / 0.93); the rendered
   body pages show section heads at 15px on 14.5px (~1.03). Values chosen between
   the two; the gradation is gentle by design.
-- **Title colour** left at the `text` default (near-black `#111`/`#1A1A1A` in
+- **Title color** left at the `text` default (near-black `#111`/`#1A1A1A` in
   the models); byline set to `text` ink to match the author line (affiliation
   is the muted italic — see not-expressible).
 
@@ -43,24 +43,24 @@ in = px/96, pt = px*0.75).
   wired it renders as a standalone italic h3. Exercised only in the stylesheet
   specimen (the body pages show no h3).
 - `title.layout: plain`, `title.page_break_after: true`, `title.date.show`,
-  `title.keywords.show` — `status: port`/`new`. The standalone centred title
+  `title.keywords.show` — `status: port`/`new`. The standalone centered title
   page (title page 1, body from page 2), the date line, and the keyword line
-  won't render until those ports land; today they degrade to plain centred
+  won't render until those ports land; today they degrade to plain centered
   front matter carried as metadata/body text.
-- `title.byline.color` — the byline colour hook is `port`.
+- `title.byline.color` — the byline color hook is `port`.
 
 Note: this style targets the LEFT compact opener (`ssrn-firstpage`), not the
-centred standalone title page (`ssrn-title`). `title.align: left`,
+centered standalone title page (`ssrn-title`). `title.align: left`,
 `title.abstract.label_style: runin`, `.indent`, `.size`, `title.scale`, and
 `headings.h*.color`/`style` are `status: impl` (wired 1.0.3), so the flush-left
 title, the run-in "Abstract." label, and the near-black italic h3 render today.
-The centred title page returns once `title.layout`/`title.page_break_after`
+The centered title page returns once `title.layout`/`title.page_break_after`
 land (both port/new). (Corrected 2026-07-18 from an initial center/heading
 read that matched the title-page model, not the opener the specimen renders.)
 
 ## Not expressible (needs new schema vocabulary)
 - **Working-paper series line** — "Meridian Economics Working Paper Series /
-  Working Paper No. 31428 / https://www.working-paper.com/abstract=31428" centred at the
+  Working Paper No. 31428 / https://www.working-paper.com/abstract=31428" centered at the
   top of the title page (and a compact "…Series · No. 31428" rule-underlined
   band on the firstpage variant). No series/working-paper-number token exists.
 - **JEL classification line** — "JEL Classification: D31, I24, J24" under the

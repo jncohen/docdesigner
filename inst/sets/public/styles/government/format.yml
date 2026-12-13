@@ -16,7 +16,7 @@
 id: government
 label: Government
 description: >
-  Modelled on federal statistical reports: a navy bar across the top of each
+  Modeled on federal statistical reports: a navy bar across the top of each
   page, a Highlights summary and numbered sections.
 
 # ---- page -----------------------------------------------------------------
@@ -41,7 +41,7 @@ typography.line_height: 1.32
 typography.justification: justified
 typography.microtype: true
 
-# ---- colour (institutional navy + gold accent) ----------------------------
+# ---- color (institutional navy + gold accent) ----------------------------
 color.text: "#1C2126"
 color.accent: "#1A3A5C"              # federal navy: section heads, rules, (masthead)
 color.accent2: "#C4A64B"             # gold masthead/running-head stripe (see fidelity)

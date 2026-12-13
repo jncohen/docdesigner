@@ -212,7 +212,7 @@ dd_yaml_line <- function(key, value) {
   } else if (value %in% c("true", "false")) {
     value                      # a schema default that is already a bool literal
   } else if (grepl("^[0-9]|[:#]| $|^ ", value) || grepl("^[0-9A-Fa-f]{6}$", value)) {
-    paste0("\"", value, "\"")  # hex colours and pt sizes must stay strings
+    paste0("\"", value, "\"")  # hex colors and pt sizes must stay strings
   } else {
     value
   }

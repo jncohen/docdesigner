@@ -2,7 +2,7 @@
 # In this header, indentation matters: keep the spaces as they are.
 # A knit that fails with "Parser error" or "did not find expected key"
 # almost always means a line here is indented differently from its
-# neighbours.
+# neighbors.
 title: "Document Title"
 author: "Your Name"
 date: "`r format(Sys.Date(), '%B %d, %Y')`"

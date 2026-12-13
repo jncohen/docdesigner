@@ -37,10 +37,10 @@ typography.mono_scale: 0.88          # spec sheet: mono 0.88× (default 0.82)
 typography.justification: justified  # body specimens are justified with hyphens
 typography.microtype: true
 
-# ---- colour (near-black + deep teal, grayscale-safe) ----------------------
+# ---- color (near-black + deep teal, grayscale-safe) ----------------------
 color.text: "#16181C"                # near-black, slightly cool
 color.accent: "#0F766E"              # deep teal: section heads, rules, labels, links
-color.muted: "#667085"               # cool grey: byline, captions, notes
+color.muted: "#667085"               # cool gray: byline, captions, notes
 color.rule: "#D4D9DE"                # hairline running-head / dividers
 color.code_bg: "#F4F6F8"             # tint behind listings
 color.background: "#E9F3F2"          # light teal tint: the boxed abstract panel
@@ -111,12 +111,12 @@ quote.indent: md                     # ~16px inset from the rule
 
 # ---- running head + folio --------------------------------------------------
 # Continuation pages carry a hairline running head (author · running title on
-# the left, section on the right); the folio sits centred in the foot. Page 1
+# the left, section on the right); the folio sits centered in the foot. Page 1
 # stays plain (its journal-furniture band is not expressible; see fidelity).
 header_footer.header.left: surname   # renders the FULL author name today (no name-parsing)
 header_footer.header.right: section
 header_footer.header.rule: true
-header_footer.footer.center: page    # centred folio, matching the body page
+header_footer.footer.center: page    # centered folio, matching the body page
 header_footer.footer.right: none     # avoid the default right-folio duplicate
 header_footer.footer.rule: false
 

@@ -3,7 +3,7 @@
 Rebuilt 2026-07-18 from the atlantic design models.
 Validates clean against `schema.yml` (0 errors; the prior file's 2 invalid-hex
 errors and several mis-valued tokens are resolved — see bottom). Categories:
-**exact** (renders as modelled today), **approximated** (right token, coarser
+**exact** (renders as modeled today), **approximated** (right token, coarser
 than the model), **declared-inert** (valid token, but `status: new`/`port` —
 validates, not yet rendered by the engine), **not expressible** (needs new
 schema vocabulary). The stylesheet is the explicit token spec sheet;
@@ -20,11 +20,11 @@ the standalone cover (`atlantic-title`).
   single column, `page.twoside: true` (heads and the outer folio alternate
   recto/verso, as the firstpage/page models show).
 - Body leading 1.62, justified, microtype on.
-- Title (opener): centred, near-black (`title.color: text` — the kicker, not
+- Title (opener): centered, near-black (`title.color: text` — the kicker, not
   the title, is red), `title.scale: 3.4` (54px / 16px body); italic deck; a
   short **accent** rule below it (`thick` = 2pt, `length: 0.667` in = 64px);
   abstract suppressed (`title.abstract.show: false`). Byline in text ink.
-- Cross-heads near-black, not accent: h1 centred spaced small-caps bold; h2
+- Cross-heads near-black, not accent: h1 centered spaced small-caps bold; h2
   italic bold; h3 italic bold run-in. (`case`/`align`/`style`/`color` on
   headings are `status: impl`, wired 1.0.3.)
 - Paragraph: `lg` first-line indent, `spacing: none` (indent-separated, no
@@ -46,9 +46,9 @@ the standalone cover (`atlantic-title`).
   nearest scale step.
 - **Title scale 3.4** targets the opener's 54px title; the standalone cover
   (`atlantic-title`) sets it at 82px — not the port targeted here.
-- **Deck colour** `title.subtitle.color: muted` (`#8A857A`); the model deck is a
-  darker warm grey `#3A352C`. No role matches it (defining `color.accent2` would
-  be `status: new` and ignored), so it renders one step lighter than modelled.
+- **Deck color** `title.subtitle.color: muted` (`#8A857A`); the model deck is a
+  darker warm gray `#3A352C`. No role matches it (defining `color.accent2` would
+  be `status: new` and ignored), so it renders one step lighter than modeled.
 - **h1 `case: smallcaps`** for the model's spaced FULL-caps crosshead (the
   stylesheet labels the treatment "spaced small-caps"); the 0.28em tracking has
   no token. **h1.scale 0.8 / h2.scale 0.95 / h3.scale 0.9** — the crossheads are
@@ -61,11 +61,11 @@ the standalone cover (`atlantic-title`).
 - **`quote.color: muted`**, **`mono_scale: 0.75`** (code extract 12px / 16px).
 
 ## Declared-inert (valid, awaiting engine wiring)
-- `title.layout: essay` — `status: port`. The nearest centred layout to the
-  model's "feature"; today the opener degrades to plain centred front matter
+- `title.layout: essay` — `status: port`. The nearest centered layout to the
+  model's "feature"; today the opener degrades to plain centered front matter
   carried as body flow (which is in fact what the firstpage model shows).
 - `title.byline.color` renders (`impl`), but `title.byline.position: below` and
-  `title.byline.case: upper` (the centred uppercase "By Joseph N. Cohen") are
+  `title.byline.case: upper` (the centered uppercase "By Joseph N. Cohen") are
   `status: port` — the byline's placement/casing is not yet controllable.
 - `paragraph.drop_cap.lines: 3` (`new`) and `.color: text` (`risk`) — the
   drop-cap opener (model initial ~5.2em, ~3 lines, near-black). Validates; not
@@ -92,17 +92,17 @@ the standalone cover (`atlantic-title`).
 ## Not expressible (needs new schema vocabulary)
 - **Kicker / eyebrow** — "THE AMERICAN IDEA" in accent spaced caps above the
   title (on both the opener and the cover). No `title.kicker` token exists.
-- **Large centred pull-quote** — the display pull-quote on the opener ("We built
-  a ladder, and called it a ramp.") is accent, italic, centred, no rule. The
+- **Large centered pull-quote** — the display pull-quote on the opener ("We built
+  a ladder, and called it a ramp.") is accent, italic, centered, no rule. The
   `quote.*` tokens render the *left-ruled block quotation*, a different object;
-  there is no centred display-pull-quote token.
+  there is no centered display-pull-quote token.
 - **Small-caps lead-in** — the opening line runs the first few words in small
   caps after the drop cap ("For most of…"). No lead-in / first-line-caps token.
 - **Masthead / publication name** — "The Meridian Monthly" in the running head
   and foot (and the cover nameplate). The header enum offers `title` /
   `runningtitle` but no publication/masthead slot.
 - **Date in the running head** — "May 2026". No date value in the header enum.
-- **Standalone cover page** — nameplate + centred feature block + full-bleed
+- **Standalone cover page** — nameplate + centered feature block + full-bleed
   illustration + "Illustration by ——" credit (`atlantic-title`). Needs a
   masthead-page layout, a figure-credit token, and `title.page_break_after`
   (`port`) for the separate leaf.
@@ -115,12 +115,12 @@ several mis-valued tokens; all now corrected.
 
 | Was | Fix |
 |---|---|
-| `color.accent: "8F1D14"` (invalid hex — no `#`; also the wrong colour) | `color.accent: "#B2332A"` (model accent red) |
-| `color.rule: "8F1D14"` (invalid hex — no `#`; wrong role colour) | `color.rule: "#CFC9BD"` (model head/foot hairline) |
-| `color.muted: "#3A352C"` (the deck colour, not the muted role) | `color.muted: "#8A857A"` (palette "muted" swatch) |
-| `title.rule.color: rule` (would paint the short rule the grey rule role) | `title.rule.color: accent` (the model rule is red) |
+| `color.accent: "8F1D14"` (invalid hex — no `#`; also the wrong color) | `color.accent: "#B2332A"` (model accent red) |
+| `color.rule: "8F1D14"` (invalid hex — no `#`; wrong role color) | `color.rule: "#CFC9BD"` (model head/foot hairline) |
+| `color.muted: "#3A352C"` (the deck color, not the muted role) | `color.muted: "#8A857A"` (palette "muted" swatch) |
+| `title.rule.color: rule` (would paint the short rule the gray rule role) | `title.rule.color: accent` (the model rule is red) |
 | `headings.h1.scale: 1.45` / `h2 1.18` (chasing the title; crossheads are small) | `h1 0.8` / `h2 0.95` / `h3 0.9` (spaced-caps crossheads) |
-| `title.layout: masthead` | `title.layout: essay` (nearest centred layout; both `port`) |
+| `title.layout: masthead` | `title.layout: essay` (nearest centered layout; both `port`) |
 | `code.highlight: kate` | `code.highlight: none` (the extract is unhighlighted) |
 | `typography.base_size: "11pt"` | `"11.5pt"` (reconciles spec "~11pt" with the 12pt render) |
 | (opener kicker/deck/byline/rule/drop-cap/heads/table largely unauthored) | authored from the models — see sections above |

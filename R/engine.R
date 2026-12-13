@@ -501,7 +501,7 @@ dd_preamble <- function(s) {
   align_env <- if (identical(ti$align, "center")) "center" else "flushleft"
 
   # pandoc's LaTeX template appends the subtitle to \@title at a fixed \large,
-  # inheriting the title's face and colour -- which is why every title.subtitle.*
+  # inheriting the title's face and color -- which is why every title.subtitle.*
   # token sat at status: port. It defines \subtitle with \providecommand, i.e.
   # only if undefined, and rmarkdown injects this preamble BEFORE that line. So
   # defining \subtitle here pre-empts pandoc's and is what makes the subtitle
@@ -551,12 +551,12 @@ dd_preamble <- function(s) {
   rule_tex <- ""
   if (!identical(rpos, "none")) {
     w <- dd_len("rule_weight", ti$rule$weight, "thick")
-    # A short centred rule is a distinct design move from a full-measure one
+    # A short centered rule is a distinct design move from a full-measure one
     # (feature's masthead uses 64px), so title.rule.length overrides \linewidth.
     len <- if (!is.null(ti$rule$length)) paste0(ti$rule$length, "in") else "\\linewidth"
     rule_tex <- paste0("{\\color{", ti$rule$color %||% "rule", "}\\rule{", len, "}{", w, "}}")
   }
-  # Above: inside the alignment environment, so a short rule centres with the
+  # Above: inside the alignment environment, so a short rule centers with the
   # title, then a gap to the kicker or title.
   above_tex <- if (rpos %in% c("above", "both")) paste0(rule_tex, "\\par\\vskip0.6em") else ""
   # With the byline above the title, the kicker moves up with it (below).
@@ -568,7 +568,7 @@ dd_preamble <- function(s) {
       "\\color{", ti$color %||% "text", "}}")
   if (rpos %in% c("below", "both")) {
     # The rule is emitted after \end{center}, i.e. back in ordinary flush-left
-    # mode. A full-measure rule fills the line so it looks centred either way,
+    # mode. A full-measure rule fills the line so it looks centered either way,
     # but a short one would sit at the left margin without this.
     below_tex <- if (identical(align_env, "center")) paste0("\\centerline{", rule_tex, "}") else rule_tex
     add("\\posttitle{\\par\\end{", align_env, "}\\vskip0.3em", below_tex, "\\vskip0.4em}")
@@ -588,7 +588,7 @@ dd_preamble <- function(s) {
   } else {
     asize <- round(base * as.numeric(ab$size %||% 0.95), 1)
     aind <- dd_len("indent", ab$indent, "none")
-    # title.abstract.width narrows the block to a width, centred: the same
+    # title.abstract.width narrows the block to a width, centered: the same
     # list margins, computed from the measure instead of an indent step.
     if (!is.null(ab$width)) {
       aind <- paste0("\\dimexpr(\\linewidth-", dd_len("width", ab$width, "text"), ")/2\\relax")
@@ -596,7 +596,7 @@ dd_preamble <- function(s) {
     awt <- if (identical(ab$weight %||% "regular", "bold")) "\\bfseries" else ""
     lab <- ab$label %||% "Abstract"
     lstyle <- ab$label_style %||% "heading"
-    # The heading label honours label_align / label_case / label_color, so it
+    # The heading label honors label_align / label_case / label_color, so it
     # works both plain and as the title of a boxed abstract (methods wants a
     # right-justified, all-caps, accent label inside the panel).
     lalign <- switch(ab$label_align %||% "center",
@@ -785,8 +785,8 @@ dd_preamble <- function(s) {
   # and \\author commands, rather than by rewriting \\\\title afterwards. That is
   # not a stylistic choice -- rewriting \\\\title uppercases the SUBTITLE too,
   # because pandoc appends the subtitle to \\\\title (see the \\subtitle block
-  # above) and the engine colours it \\color{muted}. Uppercasing that block asks
-  # xcolor for a colour named MUTED and the build dies at \\maketitle. Wrapping
+  # above) and the engine colors it \\color{muted}. Uppercasing that block asks
+  # xcolor for a color named MUTED and the build dies at \\maketitle. Wrapping
   # the setter sees only the clean title text. The engine already had to solve
   # this once, which is what \\ddrtitle upstream is for.
   #
@@ -801,7 +801,7 @@ dd_preamble <- function(s) {
       # "Joseph N. Cohen \\\\ \\emph{Meridian University}" -- and lowercasing the
       # lot rendered the affiliation as "meridian university", which reads as
       # a typo. Small caps over the text as written keeps proper nouns
-      # capitalised, which is the conventional byline look anyway.
+      # capitalized, which is the conventional byline look anyway.
       smallcaps = "\\textsc{#1}",
       NULL)
     if (is.null(inner)) return(invisible(NULL))
@@ -827,10 +827,10 @@ dd_preamble <- function(s) {
   # Float placement. LaTeX's defaults (a float may take at most 70% of a page
   # top, and a page under 50% floats becomes a float-only page) were set for
   # 1980s figures. With short tables and figures both floating, they left
-  # pages holding a table and a figure centred in white space while the text
+  # pages holding a table and a figure centered in white space while the text
   # resumed overleaf. These are the usual journal-class values.
   # A page of floats alone starts at the top, as journals set it; LaTeX's
-  # default centres them, leaving a table adrift mid-page.
+  # default centers them, leaving a table adrift mid-page.
   add("\\makeatletter\\setlength{\\@fptop}{0pt}\\setlength{\\@fpbot}{0pt plus 1fil}",
       "\\setlength{\\@dblfptop}{0pt}\\setlength{\\@dblfpbot}{0pt plus 1fil}\\makeatother")
   add("\\renewcommand{\\topfraction}{0.85}\\renewcommand{\\bottomfraction}{0.6}",
@@ -873,7 +873,7 @@ dd_preamble <- function(s) {
   # breaklines entirely -- so long code lines simply ran off the measure. Ten of
   # the twelve styles set highlight: none, but it was invisible until weekly,
   # whose two columns are narrow enough that the overflow landed on top of the
-  # neighbouring column instead of quietly in the margin.
+  # neighboring column instead of quietly in the margin.
   #
   # Recasting `verbatim` as a fancyvrb Verbatim brings it under \\fvset. Options
   # are left empty on purpose so it inherits whatever \\fvset just set, rather
@@ -943,9 +943,9 @@ dd_preamble <- function(s) {
     if (identical(fc$align, "center")) opts <- c(opts, "justification=centering")
     if (identical(fc$align, "left"))   opts <- c(opts, "justification=raggedright")
     if (length(opts)) add("\\captionsetup[figure]{", paste(opts, collapse = ","), "}")
-    # Table captions take the same label style, size and colour, so a style's
+    # Table captions take the same label style, size and color, so a style's
     # two kinds of caption agree. They are also held to a readable width,
-    # centred over the table: at the full measure, a long caption ran far
+    # centered over the table: at the full measure, a long caption ran far
     # wider than a narrow table and wrapped awkwardly.
     topts <- setdiff(opts, c("justification=raggedright", "justification=centering"))
     add("\\captionsetup[table]{", paste(c(topts, "width=0.85\\linewidth", "justification=centering"),
@@ -992,8 +992,8 @@ dd_preamble <- function(s) {
   # Two-column furniture: the gap between columns and a hairline in it.
   if (!is.null(s$page$gutter)) add("\\setlength{\\columnsep}{", dd_len("gutter", s$page$gutter, "md"), "}")
   if (isTRUE(s$page$column_rule)) {
-    # Recent LaTeX colours the column rule through \columnseprulecolor; older
-    # kernels have no such hook, so the rule is coloured by patching the
+    # Recent LaTeX colors the column rule through \columnseprulecolor; older
+    # kernels have no such hook, so the rule is colored by patching the
     # two-column output routine instead.
     add("\\setlength{\\columnseprule}{0.4pt}\\makeatletter\\ifdefined\\columnseprulecolor",
         "\\renewcommand{\\columnseprulecolor}{\\color{rule}}\\else",
@@ -1046,7 +1046,7 @@ dd_preamble <- function(s) {
     tsetup <- c(tsetup, dd_size(tsz, round(tsz * 1.2, 1)))
   }
   # table.style: zebra shades alternate body rows, in table.zebra_color or a
-  # light wash of the rule colour; grid draws its rules in the rule colour.
+  # light wash of the rule color; grid draws its rules in the rule color.
   zebra <- tb$zebra_color %||% (if (identical(tstyle, "zebra")) "rule!15" else NULL)
   # A style with its own rules has every table written by tables.lua, which
   # shades rows itself, in groups (dd-table-zebra, set by pdf_document()). Only a
@@ -1276,7 +1276,7 @@ dd_preamble <- function(s) {
   }
 
   # --- Full-bleed masthead band ---------------------------------------------
-  # header.fill turns the running head into a colour band spanning the whole
+  # header.fill turns the running head into a color band spanning the whole
   # PAPER width, not the text block -- the Economist flag, a government
   # masthead. fancyhdr can only lay type inside the text measure, so the band
   # is drawn by one \\fancyhead[L] box that starts at the paper edge:
@@ -1335,7 +1335,7 @@ dd_preamble <- function(s) {
   add("\\renewcommand{\\footrulewidth}{", frule_w, "}")
   # article's \maketitle forces \thispagestyle{plain} on the opening page, so
   # page 1 is governed by redefining the plain style:
-  #   plain  -- fancyhdr's plain: a centred folio at the foot, nothing else.
+  #   plain  -- fancyhdr's plain: a centered folio at the foot, nothing else.
   #   none   -- nothing at all on page 1.
   #   header -- the full running head and foot, band included.
   #   folio  -- the band and the folio slots only, no running title.

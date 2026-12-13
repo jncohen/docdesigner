@@ -1,7 +1,7 @@
 The docdesigner package is copyright Joseph N. Cohen and is released under
-the MIT licence (see the file LICENSE).
+the MIT license (see the file LICENSE).
 
-It includes the following works by others, each under its own licence.
+It includes the following works by others, each under its own license.
 
 Fonts (inst/fonts), SIL Open Font License 1.1; the text is in
 inst/fonts/OFL.txt.
@@ -29,11 +29,11 @@ inst/fonts/OFL.txt.
     Benjamin Miller.
     https://github.com/aliftype/xits
 
-LaTeX template (inst/templates/docdesigner.tex), BSD 3-clause licence.
+LaTeX template (inst/templates/docdesigner.tex), BSD 3-clause license.
 
   Derived from Pandoc's default LaTeX template, which is dual-licensed under
-  the GPL (version 2 or later) or the BSD 3-clause licence; it is used here
-  under the BSD 3-clause licence.
+  the GPL (version 2 or later) or the BSD 3-clause license; it is used here
+  under the BSD 3-clause license.
   https://github.com/jgm/pandoc-templates
 
 Copyright (c) 2014-2024, John MacFarlane

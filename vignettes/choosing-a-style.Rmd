@@ -8,7 +8,7 @@ vignette: >
 ---
 
 A **style** is a complete design for the page: typefaces, sizes, margins,
-colours, how the title, headings, tables and notes are set. You choose one by
+colors, how the title, headings, tables and notes are set. You choose one by
 name:
 
 ```yaml
@@ -23,7 +23,7 @@ audience. To see a page of each, open the
 [style gallery](https://jncohen.github.io/docdesigner/articles/gallery.html)
 on the website, or render them yourself with `designer_specimens()`.
 
-Several styles are modelled on well-known publications. They borrow the
+Several styles are modeled on well-known publications. They borrow the
 layout and feel of those publications using open typefaces. They are not the
 publications' own templates, and docdesigner is not affiliated with or endorsed
 by any of them. A journal that supplies a template expects you to use its own.

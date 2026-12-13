@@ -138,7 +138,7 @@ stays there on every printout until you delete it from the source.
 Rules for writing tags:
 
 - Any tag takes a note after a colon: `[[TODO: add the 2019 wave]]`. The tag
-  goes to the margin and the words print in the text, in the tag colour.
+  goes to the margin and the words print in the text, in the tag color.
 - Leave a space between a citation and its tag: `[@key] [[V]]` or
   `@key [[V]]`. Written `[@key][[V]]`, Markdown reads the pair as a link and
   the tag is lost.

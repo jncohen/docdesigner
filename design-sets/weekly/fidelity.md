@@ -2,7 +2,7 @@
 
 Rebuilt 2026-07-18 from the economist design models.
 Validates clean against `schema.yml` (0 errors; the prior stale-format issues
-are resolved — see bottom). Categories: **exact** (renders as modelled today),
+are resolved — see bottom). Categories: **exact** (renders as modeled today),
 **approximated** (right token, coarser than the model), **declared-inert**
 (valid token, but `status: new`/`port`/`risk` — validates, not yet rendered by
 the engine), **not expressible** (needs new schema vocabulary). The stylesheet
@@ -41,7 +41,7 @@ is the explicit token spec sheet; title/firstpage/page are rendered intent
   rendered body indents second-and-later paras by `text-indent: 1em`. Exact step.
 - **Standfirst → subtitle** `title.subtitle` at scale 1.8, upright, text ink —
   approximates the bold serif deck; the **bold** weight is the gap (see below).
-- **Byline** `case: upper`, `color: muted` — the model byline is dark-grey
+- **Byline** `case: upper`, `color: muted` — the model byline is dark-gray
   (`#444`) Archivo caps; mapped to muted caps in the serif face.
 
 ## Declared-inert (valid token, awaiting engine wiring)
@@ -50,11 +50,11 @@ is the explicit token spec sheet; title/firstpage/page are rendered intent
   metadata-driven and degrade to plain front matter until the title port lands.
 - `figure.caption.color`, `code.border`, `code.background` (+ `color.code_bg`),
   `quote.color`, `quote.rule` — all `status: new`: they validate but the muted
-  caption ink, the bordered light-grey code block, and the red-ruled quote are
+  caption ink, the bordered light-gray code block, and the red-ruled quote are
   not rendered yet. The quote follows the STYLE-SHEET specimen (muted, red side
   rule); the page-model pull-quote (black bold italic, red top rule) is a
   second quote treatment the single quote.* block cannot also carry.
-- **Drop cap** — `paragraph.drop_cap.lines: 3` is modelled (opening "I"/"N"),
+- **Drop cap** — `paragraph.drop_cap.lines: 3` is modeled (opening "I"/"N"),
   but the token is `status: new` and rule `dropcap-twocolumn` warns it is
   unreliable under `columns: 2` (`lettrine`). Left UNSET to keep the file
   warning-free; it is both inert and column-fragile today.
@@ -62,7 +62,7 @@ is the explicit token spec sheet; title/firstpage/page are rendered intent
 ## Not expressible (needs new schema vocabulary)
 - **The red FILLED flag band** — the white-on-red masthead bar ("Security ·
   Working Papers · Vol. 4 · 2026") that runs across the top of the opener and
-  body pages. `header_footer.header.*` has no fill/colour-band token
+  body pages. `header_footer.header.*` has no fill/color-band token
   (`fancyhdr` emits no `\fancyhead` fill); `header.first_page` is limited to
   `[plain, none]`, so the page-1 running band cannot be requested at all.
 - **The red kicker / eyebrow** — "Menacing Taiwan" above the headline. No
@@ -84,13 +84,13 @@ The previous `format.yml` was a thin ~0.7KB draft; the following were fixed:
 | Was | Fix |
 |---|---|
 | `color.accent: "B21F24"` (wrong red, missing `#`) | → `color.accent: "#E3120B"` (the model red, valid hex) |
-| `color.rule: "B21F24"` (accent red, no `#`) | → `color.rule: "#C9C9C9"` (the model's light-grey rule) |
+| `color.rule: "B21F24"` (accent red, no `#`) | → `color.rule: "#C9C9C9"` (the model's light-gray rule) |
 | missing `color.muted` | → `color.muted: "#6E6E6E"` (model muted ink) |
 | `title.layout: masthead` | → `title.layout: plain` (flush-left opener; masthead is a one-page treatment the model is not) |
 | `title.scale: 2.48` | → `title.scale: 3.0` (the spec-sheet Title value) |
-| `title.rule.color: accent` only, no title colour set | → added `title.color: text` (headline is BLACK, the core correction) |
+| `title.rule.color: accent` only, no title color set | → added `title.color: text` (headline is BLACK, the core correction) |
 | `headings.h1.scale: 1.32` / `h2: 1.12` | → `1.15` / `1.0` (spec-sheet specimen gradation) |
 | no `page.columns` | → `page.columns: 2` (the style is two-column) |
-| no folio control (default `footer.right: page`) | → `footer.center: page` + `footer.right: none` (single centred folio) |
+| no folio control (default `footer.right: page`) | → `footer.center: page` + `footer.right: none` (single centered folio) |
 | `code.highlight: pygments` | → `code.highlight: none` (spec-sheet: code none / monochrome) |
 | missing `page.papersize`, base size only partly set | → `page.papersize: a4`, `base_size: 9pt`, `line_height: 1.12`, `mono_scale: 0.9` |

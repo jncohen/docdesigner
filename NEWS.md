@@ -16,8 +16,8 @@ The first version prepared for CRAN.
 - **Five styles have new names**, so that no style is named for a publication:
   `ajs` is now `classic`, `nature` is `compact`, `economist` is `weekly`,
   `atlantic` is `feature` and `ssrn` is `working-paper`.
-- **The citation style `default.csl` is no longer included.** Its licence
-  (CC BY-SA) did not fit the package's MIT licence. No style used it by
+- **The citation style `default.csl` is no longer included.** Its license
+  (CC BY-SA) did not fit the package's MIT license. No style used it by
   default, so documents without a `csl:` field are unchanged. To use another
   citation style, name its file in `csl:`.
 
@@ -27,7 +27,7 @@ The first version prepared for CRAN.
   new help pages: `?docdesigner`, `?docdesigner_yaml` (header fields and
   format options), `?docdesigner_styles` and `?docdesigner_tokens`.
 - Every function's help page has an example.
-- The licences of the included fonts and LaTeX template are stated in the
+- The licenses of the included fonts and LaTeX template are stated in the
   installed file `COPYRIGHTS`.
 
 ## Contributors
@@ -143,15 +143,15 @@ development.
   indent, with no first-line indent, so they no longer read as ordinary
   paragraphs. Footnotes sit at the foot of the page even when a page ends
   early. Table captions take the figure-caption style and a readable width,
-  centred over the table. Small-caps headings are letterspaced. In
+  centered over the table. Small-caps headings are letterspaced. In
   two-column justified styles, hyphenation is cheaper and loose lines rarer.
   Per style: ajs, demography and ssrn set body text at 1.3 leading, atlantic
-  and humanities at 1.45; atlantic's and humanities' grey is darker, for
+  and humanities at 1.45; atlantic's and humanities' gray is darker, for
   readable contrast; atlantic's title is smaller; demography's,
   atlantic's and humanities' section heads are larger; bulletin orders its
   title block kicker, byline, date, title and sets its summary in regular
   weight; government's Highlights label is flush left; economist and nature
-  set quotations in text colour.
+  set quotations in text color.
 - **Spacing review.** The warning line sits evenly between its two rules.
   Reference lists have a small gap between entries again; the template port
   had restored a full blank line. Keywords print inside the abstract, above
@@ -239,13 +239,13 @@ development.
   `ruled`, `boxed` or `plain`; `callout.color`, `callout.tint`,
   `callout.rule`, `callout.size` and `callout.title.*` tune it. Eight
   styles set their own treatment so that callouts stay distinct from their
-  quotes; the rest use a tinted panel in their accent colour.
+  quotes; the rest use a tinted panel in their accent color.
 - **Pandoc 3.1.8 or newer is required.** Older versions write bibliographies
   in a form the template cannot typeset; `pdf()` now says so plainly instead
   of failing in LaTeX. `DESCRIPTION` records the requirement.
 - **New article: *Creating a style*.** The workflow, the rules for setting
   tokens, principles of good document design (measure, leading, hierarchy,
-  colour and contrast, tables), and a full token reference generated from the
+  color and contrast, tables), and a full token reference generated from the
   schema. It replaces `STYLE-SPEC.md`, which had drifted from the engine.
 - **New specimen gallery.** `examples/gallery-document.Rmd` is a short real
   analysis of R's `airquality` data with three figures, three tables, a
@@ -256,7 +256,7 @@ development.
   the callout, and the CSS conventions `designer_import_html()` needs.
 - **`minimal` is now LaTeX's own look; the old `minimal` is `modern`.** The
   new `minimal`, still the default for `pdf()`, looks like an unstyled R
-  Markdown PDF: Latin Modern, 1-inch margins, a centred unbolded title, bold
+  Markdown PDF: Latin Modern, 1-inch margins, a centered unbolded title, bold
   unnumbered headings, black ink, and no page number on page 1. The previous
   default, a clean modern preprint, is unchanged apart from its margins and
   is now called `modern`. Documents that named `style: minimal` for that look
@@ -264,8 +264,8 @@ development.
 - **Style review.** Wider text blocks: ajs, demography, modern, sociology and
   policy now have 1.25-inch side margins; atlantic, government and humanities
   are slightly narrower than before. ajs and demography put the folio at the
-  centre of the foot; demography's running head is set in text ink and ajs's
-  captions are no longer grey. sociology is monochrome. ssrn's block
+  center of the foot; demography's running head is set in text ink and ajs's
+  captions are no longer gray. sociology is monochrome. ssrn's block
   quotations are italic with a left rule. methods no longer numbers code
   lines. economist carries the running title top left and the folio top
   right, with no running title on page 1. government's masthead bar now
@@ -314,14 +314,14 @@ development.
   line-length pass left it a narrow text block with nearly 2-inch side
   margins, which cramped its wide regression tables.
 - **ajs, sociology and ssrn now look distinct.** They had been near-clones: the
-  same Times-like face, centred titles and loose leading.
-  - ajs: centred capital title over a short hairline, small-caps byline,
-    centred capital and italic heads, indented paragraphs, monochrome.
+  same Times-like face, centered titles and loose leading.
+  - ajs: centered capital title over a short hairline, small-caps byline,
+    centered capital and italic heads, indented paragraphs, monochrome.
   - sociology: Source Serif 4, a flush-left title under a sans "Research
     Article" kicker with a burgundy rule, burgundy capital section heads, and
     a small-caps run-in abstract.
-  - ssrn: a "Working Paper" series line over a centred title, numbered
-    sections, paragraphs separated by space, no running head, no colour.
+  - ssrn: a "Working Paper" series line over a centered title, numbered
+    sections, paragraphs separated by space, no running head, no color.
 - **policy is redesigned.** Its earlier description promised a wordmark, a
   stat rail and a recommendation callout, none of which the tokens can
   express. It is now a token-native think-tank brief: a sans "Policy Brief"
@@ -351,7 +351,7 @@ the first item stopped every render for anyone using RStudio's pandoc.
   every style failed to render unless a newer pandoc was installed alongside.
 - **The masthead band now appears on page 1.** economist and government ask
   for it there (`header_footer.first_page: header`), but page 1 showed a plain
-  grey running head; the band started on page 2.
+  gray running head; the band started on page 2.
 - **Two-column tables** (nature, economist): the caption now sits above the
   table, as `table.caption.position` declares, and keeps its inline markup. A
   caption containing `&`, `%`, `$`, `#` or `_` no longer breaks the build.
@@ -364,8 +364,8 @@ the first item stopped every render for anyone using RStudio's pandoc.
 - `designer_update_templates(source = "github")` requested a `defaults.yml`
   that no longer exists and stopped before fetching anything. It now fetches
   `schema.yml`, the fonts and the styles.
-- A colour written as bare digits (`color.text: 000000`) now gets clear
-  advice to quote it, and the validator accepts exactly the colours that
+- A color written as bare digits (`color.text: 000000`) now gets clear
+  advice to quote it, and the validator accepts exactly the colors that
   render (an unquoted `333333` used to render but fail validation).
 - The HTML image-path rewrite no longer mangles `data.png` when `a.png` is
   also referenced.
@@ -381,9 +381,9 @@ The design layer, as far as it can go without the template port.
 - **Tier 1 complete.** Every remaining token the shipped styles declared and
   the engine ignored now renders: figure caption position (via `floatrow`),
   the opening drop cap (via a Lua filter), code line numbers, and the
-  `accent2`/`code_bg` colour roles. Declared-but-inert tokens are down from 28
+  `accent2`/`code_bg` color roles. Declared-but-inert tokens are down from 28
   to 6, and the schema from 102 implemented to 134.
-- **The masthead band.** `header_footer.header.{fill,color}` draw a colour band
+- **The masthead band.** `header_footer.header.{fill,color}` draw a color band
   across the full paper width, not just the text block: the Economist red
   flag and the government navy masthead. These are the two styles that did not
   resemble their models, and this is the furniture they were missing.
@@ -391,7 +391,7 @@ The design layer, as far as it can go without the template port.
   fancyvrb environments only, and `code.highlight: none` makes pandoc emit
   LaTeX's built-in `verbatim`, which ignored line breaking entirely. Ten of the
   twelve styles set `highlight: none`; it was visible only in economist, whose
-  two columns are narrow enough that the overflow landed on the neighbouring
+  two columns are narrow enough that the overflow landed on the neighboring
   column rather than in the margin.
 - Running heads no longer overprint: `\headheight` scales with the base size,
   which a two-line head needs and the previous hardcoded 14pt could not hold.
@@ -419,5 +419,5 @@ then silently ignored by the engine. These now render:
 
 Left deliberately unimplemented rather than faked: `links.underline`,
 `table.header.rule_below`, `color.background` (ambiguous: already works as a
-colour role; painting the page with it would be a regression), and
+color role; painting the page with it would be a regression), and
 `title.keywords.*` (pandoc puts keywords in PDF metadata, not the body).

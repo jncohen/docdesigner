@@ -110,14 +110,14 @@ dd_check_value <- function(key, value, spec, schema, known_fonts) {
       bad(paste0("must be one of: ", paste(spec$values, collapse = ", "),
                  " (got '", value, "')")),
     role = if (!as.character(value) %in% schema$roles)
-      bad(paste0("must name a colour role: ", paste(schema$roles, collapse = ", "),
+      bad(paste0("must name a color role: ", paste(schema$roles, collapse = ", "),
                  " (got '", value, "'). Hex values belong under color.*")),
     # Defer to dd_hex(), the engine's own coercion, so the validator accepts
     # exactly what renders -- an unquoted 333333 included -- and gives the
-    # same "quote it" advice for a colour YAML mangled into a number.
+    # same "quote it" advice for a color YAML mangled into a number.
     hex = tryCatch({ dd_hex(value); NULL },
                    error = function(e) bad(if (is.numeric(value)) conditionMessage(e) else
-                     paste0("must be a 6-digit hex colour (got '", value, "')"))),
+                     paste0("must be a 6-digit hex color (got '", value, "')"))),
     bool = if (!is.logical(value) || length(value) != 1L)
       bad("must be true or false"),
     int = {
@@ -289,7 +289,7 @@ designer_validate_style <- function(style) {
 }
 
 #' @param x A `docdesigner_validation` object from `designer_validate_style()`.
-#' @param verbose List every not-yet-implemented token instead of summarising.
+#' @param verbose List every not-yet-implemented token instead of summarizing.
 #' @param ... Unused; present for S3 `print` compatibility.
 #' @rdname designer_validate_style
 #' @export
@@ -301,7 +301,7 @@ print.docdesigner_validation <- function(x, verbose = FALSE, ...) {
   }
   # Errors and warnings are per-token and actionable. `info` is a bulk
   # statement about the engine's maturity, not about this style -- a complete
-  # scaffold generates ~90 of them. Summarise unless asked.
+  # scaffold generates ~90 of them. Summarize unless asked.
   for (sev in c("error", "warning")) {
     rows <- x[x$severity == sev, , drop = FALSE]
     if (!nrow(rows)) next

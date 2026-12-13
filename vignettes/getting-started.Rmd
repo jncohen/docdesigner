@@ -108,7 +108,7 @@ meaning:
 
 A knit that fails with `Parser error` or `did not find expected key` almost
 always means one line of the header is indented differently from its
-neighbours. A header whose `output:` lines have lost their indentation knits
+neighbors. A header whose `output:` lines have lost their indentation knits
 without the style and says nothing. Text copied from a PDF often loses its
 indentation, so check it after pasting.
 

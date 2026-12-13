@@ -26,6 +26,6 @@ This is a new submission.
   example is in `\dontrun{}` because it needs git and a network connection.
 * The package includes four font families under the SIL Open Font License
   1.1 and a LaTeX template derived from Pandoc's, under the BSD 3-clause
-  licence. Their copyright holders are listed in `Authors@R` and in
-  `inst/COPYRIGHTS`; the licence text for the fonts is in
+  license. Their copyright holders are listed in `Authors@R` and in
+  `inst/COPYRIGHTS`; the license text for the fonts is in
   `inst/fonts/OFL.txt`.

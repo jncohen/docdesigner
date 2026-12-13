@@ -129,7 +129,7 @@ folder again after updating docdesigner.
 | File | Also available as | What it gives the assistant |
 |:------------------------|:----------------------------|:------------------------------------------------|
 | `AI-INSTRUCTIONS.md` | | How to work: what to ask you first, the loop, the validator's cross-token rules, and the mistakes assistants make most. Load it first. |
-| `brief.md` | `designer_design_brief()` | The hard constraints: colour roles, fonts, named steps, the type scale, title layouts, markup styles. |
+| `brief.md` | `designer_design_brief()` | The hard constraints: color roles, fonts, named steps, the type scale, title layouts, markup styles. |
 | `tokens.csv` | `designer_tokens()` | Every key that exists, with its allowed values, default and status. The commonest failure is an invented key. |
 | `examples/*.yml` | `designer_new_style()` | Shipped styles with their authors' comments. An assistant imitates what it sees, so show it reasoned files. |
 | `specimen.md` | | A test document with every element a style sets. |
@@ -183,8 +183,8 @@ that line; adding the same key again further down is a YAML error.
 1. **Declare only what differs.** Every token has a default. A style that
    restates defaults freezes them: when the engine's default improves, your
    style will not follow.
-2. **Hex colours live only under `color.*`.** Everywhere else a token names a
-   colour *role*: `accent`, `accent2`, `text`, `muted`, `rule`, `background`,
+2. **Hex colors live only under `color.*`.** Everywhere else a token names a
+   color *role*: `accent`, `accent2`, `text`, `muted`, `rule`, `background`,
    `code_bg` or `knockout`. Change the palette in one place and every element
    that uses a role follows. Quote hex values (`"#0B5E55"`); unquoted, YAML can
    read some of them as numbers.
@@ -224,10 +224,10 @@ is the other. Because structure varies by occasion as much as by style, the
 title layout can also be chosen per document with
 `pdf_document(title_layout = "page")`.
 
-**Look** is everything else: faces, sizes, colours, rules, spacing, and how
+**Look** is everything else: faces, sizes, colors, rules, spacing, and how
 each element (title, abstract, headings, quotes, callouts, tables, captions,
-running heads) is treated. Look tokens apply in every layout. A centred
-small-caps title with a short rule is centred, small-caps and ruled whether it
+running heads) is treated. Look tokens apply in every layout. A centered
+small-caps title with a short rule is centered, small-caps and ruled whether it
 opens page 1 or stands on a title page.
 
 Design the look once and check it in both layouts.
@@ -287,7 +287,7 @@ its own spacing whatever this token says.
 ## Hierarchy: few signals, used consistently
 
 A reader should be able to tell a section from a subsection without reading
-the words. Use the fewest signals that achieve it: size, weight, case, colour,
+the words. Use the fewest signals that achieve it: size, weight, case, color,
 rules, numbering. Two or three distinct heading levels are enough for almost
 any paper.
 
@@ -295,20 +295,20 @@ any paper.
   to 1.2, `h3` at the body size. Large jumps look like a poster.
 - Change one signal per level where possible. If `h2` is bold, `h3` can be
   bold italic or small capitals at the same size.
-- Do not repeat a signal for two different jobs. If the accent colour marks
-  headings, a link in the same colour reads as a heading fragment.
+- Do not repeat a signal for two different jobs. If the accent color marks
+  headings, a link in the same color reads as a heading fragment.
 
-## Colour: one accent, used sparingly
+## Color: one accent, used sparingly
 
-Most good document designs use near-black text, one grey for secondary
+Most good document designs use near-black text, one gray for secondary
 material, and a single accent. The accent carries meaning only while it is
 rare: put it on the title rule, the section numbers or headings, links, and
 callouts, and nowhere else. A second accent (`color.accent2`) is for data
 graphics that need two series, not for decoration.
 
 Check contrast. Body text needs a contrast ratio of at least 4.5 to 1 against
-the page (WCAG AA), and so does any coloured text a reader must read, such as
-captions in `muted` or links in `accent`. A light grey that looks refined on a
+the page (WCAG AA), and so does any colored text a reader must read, such as
+captions in `muted` or links in `accent`. A light gray that looks refined on a
 screen often fails on paper.
 
 ```{r contrast}
@@ -407,7 +407,7 @@ A markup style answers to different rules from a publication style.
   one printout to the next.
 - **The tags belong to the engine.** `[[V]]`, `[[C]]`, `[[TODO]]` and the rest
   are fixed; the README lists them. A style switches them on with
-  `markup.flags` and colours them with `markup.flag_color`, but cannot add or
+  `markup.flags` and colors them with `markup.flag_color`, but cannot add or
   rename one.
 
 A writer can turn one feature off for one printout without a second style:
@@ -442,7 +442,7 @@ set with the same id as a core style takes precedence, with a warning.
 
 Every token the engine knows, generated from the schema when this page was
 built. **Allowed** gives the legal values: a list of names, a numeric range,
-a colour role, or a hex colour. **Status** says whether the engine renders it
+a color role, or a hex color. **Status** says whether the engine renders it
 today.
 
 ```{r reference, echo = FALSE, results = "asis"}

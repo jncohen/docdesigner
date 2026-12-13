@@ -1,7 +1,7 @@
 # docdesigner style — classic
 # The classic footnoted-journal look of the American Journal of Sociology
 # (Chicago house style): a single wide-measure column of Times-metrics type,
-# centred FULL-CAPS A-heads and centred-italic B-heads, an italic run-in
+# centered FULL-CAPS A-heads and centered-italic B-heads, an italic run-in
 # C-head, a first-line-indented abstract with NO label, bottom-of-page footnote
 # apparatus, and a page + running-title head. Near-monochrome, sober, formal.
 #
@@ -14,8 +14,8 @@
 id: classic
 label: Classic
 description: >
-  Modelled on the American Journal of Sociology: a centred title and
-  headings, a small-caps byline, footnotes and no colour.
+  Modeled on the American Journal of Sociology: a centered title and
+  headings, a small-caps byline, footnotes and no color.
 
 # ---- page (symmetric margins measured from the models) ---------------------
 # firstpage/page padding 76/118/84 px; title 120/118/84 (px / 96 = inches).
@@ -36,23 +36,23 @@ typography.justification: justified
 typography.microtype: true
 # numbers: default lining — correct for a Times-family journal (no override).
 
-# ---- colour (near-monochrome; accent = links/rules only) -------------------
+# ---- color (near-monochrome; accent = links/rules only) -------------------
 color.text: "#1A1A1A"
 color.accent: "#1A1A1A"                # round 2
 color.muted: "#5F5F5F"                 # round 2
 color.rule: "#1A1A1A"                  # round 2
 links.color: accent
 
-# ---- headings (all REGULAR weight; centred caps / centred italic / run-in) --
+# ---- headings (all REGULAR weight; centered caps / centered italic / run-in) --
 headings.number_sections: false      # unnumbered; footnote apparatus instead
 headings.run_in: [h3]                # h3 typeset run-in with the paragraph
-# h1 = # A-head ("INTRODUCTION"): centred FULL CAPS, regular, near-black.
+# h1 = # A-head ("INTRODUCTION"): centered FULL CAPS, regular, near-black.
 headings.h1.scale: 0.95                # round 2
 headings.h1.weight: regular          # models set 400, not bold
 headings.h1.case: upper
 headings.h1.align: center
 headings.h1.color: text
-# h2 = ## B-head ("The Threshold Hypothesis"): centred italic, regular.
+# h2 = ## B-head ("The Threshold Hypothesis"): centered italic, regular.
 headings.h2.scale: 1.0
 headings.h2.weight: regular
 headings.h2.style: italic
@@ -65,10 +65,10 @@ headings.h3.style: italic
 headings.h3.color: text
 headings.h4.color: text              # else falls through to the accent default
 
-# ---- title (journal opener: CENTRED title, unlabelled indented abstract) ----
-# FOLLOW the opener (firstpage), not the centred standalone title page.
+# ---- title (journal opener: CENTERED title, unlabeled indented abstract) ----
+# FOLLOW the opener (firstpage), not the centered standalone title page.
 title.layout: header
-title.align: center                  # the article opener title is centred
+title.align: center                  # the article opener title is centered
 title.scale: 1.5                     # 22px opener title / 15px body
 title.byline.case: smallcaps         # "Joseph N. Cohen" in small caps
 title.byline.color: text             # author name in text ink, not muted

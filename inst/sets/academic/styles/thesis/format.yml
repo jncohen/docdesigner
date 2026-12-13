@@ -77,7 +77,7 @@ table.caption.position: above
 code.highlight: none
 quote.indent: lg
 
-# ---- page numbers: foot centre; front matter i, ii, ... --------------------
+# ---- page numbers: foot center; front matter i, ii, ... --------------------
 header_footer.footer.center: page
 header_footer.footer.right: none
 header_footer.footer.rule: false

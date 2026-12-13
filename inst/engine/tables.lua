@@ -27,7 +27,7 @@
 local columns = 1
 local style = "booktabs"
 local rule_below = true
-local zebra = nil     -- shading colour, when this filter shades rows itself
+local zebra = nil     -- shading color, when this filter shades rows itself
 local may_float = true  -- markup.floats: false keeps every table where it is written
 local MAX_FLOAT_ROWS = 25
 

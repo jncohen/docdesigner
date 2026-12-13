@@ -1,10 +1,10 @@
 # docdesigner style: working-paper
-# The austere, colourless look of an economics working paper in the NBER /
-# SSRN tradition: a plain centred title page carrying the working-paper series
-# line and number, centred authors and affiliation, a centred "Abstract"
+# The austere, colorless look of an economics working paper in the NBER /
+# SSRN tradition: a plain centered title page carrying the working-paper series
+# line and number, centered authors and affiliation, a centered "Abstract"
 # heading over a justified block, JEL codes and keywords, and a first-page
 # acknowledgment footnote below a short rule. Times-family type, wide margins,
-# loose leading, numbered sections, and effectively no colour.
+# loose leading, numbered sections, and effectively no color.
 #
 # Rebuilt 2026-07-18 from the token-faithful model set
 # (the ssrn design models). Original Times substituted
@@ -14,8 +14,8 @@
 id: working-paper
 label: Working paper
 description: >
-  A working paper in the NBER and SSRN tradition: a centred title, numbered
-  sections, spaced paragraphs and no colour.
+  A working paper in the NBER and SSRN tradition: a centered title, numbered
+  sections, spaced paragraphs and no color.
 
 # ---- page (asymmetric margins measured from the models) --------------------
 # body page padding 96/128/84 px; title 108/128/84; firstpage 92/128/84
@@ -37,7 +37,7 @@ typography.line_height: 1.3            # 2026-10 design review
 typography.justification: justified
 typography.microtype: true
 
-# ---- colour (effectively none; accent = links only) -----------------------
+# ---- color (effectively none; accent = links only) -----------------------
 color.text: "#000000"                  # round 2
 color.accent: "#000000"                # round 2
 color.muted: "#4A4A4A"                 # round 2
@@ -63,7 +63,7 @@ headings.h4.color: text             # else falls through to the accent default
 
 # ---- title: targets the compact LEFT opener (ssrn-firstpage model) ---------
 # Flush-left title, run-in abstract, body on the same page. The models ALSO
-# ship a centred standalone title page (ssrn-title); `title.layout: page`
+# ship a centered standalone title page (ssrn-title); `title.layout: page`
 # renders one, or pdf_document(title_layout = "page") per document.
 title.layout: header
 title.align: center                    # round 2
@@ -92,7 +92,7 @@ table.header.weight: bold
 
 # ---- code / running foot ---------------------------------------------------
 code.highlight: none                # working papers set code plain
-# Folio centred in the footer, no rule; suppress the default right-slot folio.
+# Folio centered in the footer, no rule; suppress the default right-slot folio.
 header_footer.footer.center: page
 header_footer.footer.right: none
 header_footer.footer.rule: false
