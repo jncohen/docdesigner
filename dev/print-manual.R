@@ -66,7 +66,11 @@ chapter_body <- function(name) {
   fence <- which(x == "---")
   title <- sub('^title: *"?(.*?)"?$', "\\1", grep("^title:", x[seq_len(fence[2])], value = TRUE))
   title <- sub("^[0-9]+\\. *", "", title)
-  c(paste("#", title), "", protect(shift_headings(x[-seq_len(fence[2])])), "")
+  x <- protect(shift_headings(x[-seq_len(fence[2])]))
+  # A link to another chapter's web page becomes a link within the document.
+  x <- gsub(paste0("\\]\\((", paste(chapters, collapse = "|"), ")\\.html\\)"),
+            "](#chapter-\\1)", x)
+  c(paste0("# ", title, " {#chapter-", name, "}"), "", x, "")
 }
 
 guide <- c(

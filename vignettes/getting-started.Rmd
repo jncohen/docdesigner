@@ -16,12 +16,12 @@ This is the first chapter of the guide. The chapters are:
 
 1. **Getting started** (this chapter): install the package and make a first
    PDF.
-2. **Writing a document**: every header field, and how tables, figures,
+2. [**Writing a document**](writing-documents.html): every header field, and how tables, figures,
    notes, citations and callouts are set.
-3. **Choosing a style**: the styles that ship and what each is for.
-4. **Particular documents**: theses, drafts for review, and web pages.
-5. **Creating a style**: writing a style of your own.
-6. **Troubleshooting**: installation, LaTeX, fonts and header errors.
+3. [**Choosing a style**](choosing-a-style.html): the styles that ship and what each is for.
+4. [**Particular documents**](particular-documents.html): theses, drafts for review, and web pages.
+5. [**Creating a style**](creating-styles.html): writing a style of your own.
+6. [**Troubleshooting**](troubleshooting.html): installation, LaTeX, fonts and header errors.
 
 Most of what you do with docdesigner happens in the document's header, not in
 R code. The functions in the reference index check the installation, list
