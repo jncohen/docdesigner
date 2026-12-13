@@ -11,6 +11,27 @@ vignette: >
 knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
 library(docdesigner)
 tokens <- designer_tokens()
+# A Markdown pipe table with set relative column widths (in dashes), so
+# long cells wrap in their own column instead of crowding the others.
+pipe_table <- function(df, widths, align = rep("l", ncol(df))) {
+  dash <- function(w, a) switch(a, l = paste0(":", strrep("-", w)),
+                                r = paste0(strrep("-", w), ":"),
+                                c = paste0(":", strrep("-", w), ":"))
+  cells <- vapply(df, function(x) gsub("|", "\\|", as.character(x), fixed = TRUE),
+                  character(nrow(df)))
+  cells <- matrix(cells, nrow = nrow(df))
+  c("", paste("|", paste(names(df), collapse = " | "), "|"),
+    paste0("|", paste(mapply(dash, widths, align), collapse = "|"), "|"),
+    apply(cells, 1, function(r) paste("|", paste(r, collapse = " | "), "|")), "")
+}
+# Show a token default as it is written in format.yml.
+yaml_default <- function(d, allowed) {
+  d <- ifelse(is.na(d), "", d)
+  d <- ifelse(d %in% c("TRUE", "FALSE"), tolower(d), d)
+  ifelse(grepl("hex", allowed) & grepl("^[0-9A-Fa-f]{6}$", d), paste0("#", d), d)
+}
+# Set LaTeX command names in notes as code, so they print rather than run.
+code_tex <- function(x) gsub("(\\\\[A-Za-z]+)", "`\\1`", x)
 ```
 
 A docdesigner style is one file, `format.yml`, that lists design decisions
@@ -49,7 +70,8 @@ you, to judge the result; for the assistant, to produce it.
 ```r
 # 1. The context folder, built around the style you will start from.
 #    Name two or three other styles to show the assistant the range.
-designer_ai_context("my-context", from = "policy", examples = c("weekly", "minimal"))
+designer_ai_context("my-context", from = "policy",
+                    examples = c("weekly", "minimal"))
 ```
 
 A first message to the assistant can be as short as this:
@@ -65,13 +87,15 @@ point:
 ```r
 # Copy the nearest shipped style. complete = FALSE copies only the tokens
 # that style declares, so the draft stays short and every line is a choice.
-designer_new_style("my-brief", from = "policy", path = ".", complete = FALSE)
+designer_new_style("my-brief", from = "policy", path = ".",
+                   complete = FALSE)
 
 # Errors must be fixed. Warnings flag risky combinations.
 designer_validate_style("my-brief")
 
 # Render any document with the draft by pointing at its folder.
-rmarkdown::render("paper.Rmd", output_format = docdesigner::pdf_document(style = "my-brief"))
+rmarkdown::render("paper.Rmd",
+  output_format = docdesigner::pdf_document(style = "my-brief"))
 ```
 
 ```sh
@@ -103,7 +127,7 @@ the installed package, so they match the version you render with. Write the
 folder again after updating docdesigner.
 
 | File | Also available as | What it gives the assistant |
-|:--|:--|:--|
+|:------------------------|:----------------------------|:------------------------------------------------|
 | `AI-INSTRUCTIONS.md` | | How to work: what to ask you first, the loop, the validator's cross-token rules, and the mistakes assistants make most. Load it first. |
 | `brief.md` | `designer_design_brief()` | The hard constraints: colour roles, fonts, named steps, the type scale, title layouts, markup styles. |
 | `tokens.csv` | `designer_tokens()` | Every key that exists, with its allowed values, default and status. The commonest failure is an invented key. |
@@ -182,11 +206,11 @@ that line; adding the same key again further down is a YAML error.
 
 The validator also applies cross-token rules:
 
-```{r rules, echo = FALSE}
+```{r rules, echo = FALSE, results = "asis"}
 rules <- yaml::read_yaml(system.file("engine", "schema.yml", package = "docdesigner"))$rules
-knitr::kable(data.frame(Rule = vapply(rules, `[[`, "", "id"),
-                        Meaning = vapply(rules, `[[`, "", "doc")),
-             format = "pipe")
+cat(pipe_table(data.frame(Rule = paste0("`", vapply(rules, `[[`, "", "id"), "`"),
+                          Meaning = vapply(rules, `[[`, "", "doc")),
+               c(26, 74)), sep = "\n")
 ```
 
 ## Structure versus look
@@ -214,7 +238,7 @@ Three elements set text apart from the body, and a style should make them
 distinguishable at a glance.
 
 | Element | Written as | Tokens | Use it for |
-|:--|:--|:--|:--|
+|:----------------|:------------------------------------|:--------------------|:----------------------------|
 | Block quote | `> text` | `quote.*` | Someone else's words |
 | Callout | `::: {.callout title="..."}` | `callout.*` | The author's own key point |
 | Abstract | `abstract:` in the YAML header | `title.abstract.*` | The summary |
@@ -360,12 +384,12 @@ designer_ai_context("my-context", from = "review")
 The `markup.*` tokens make a style a markup style. Each is off by default, so
 no publication style shows them.
 
-```{r markup-tokens, echo = FALSE}
+```{r markup-tokens, echo = FALSE, results = "asis"}
 mk <- tokens[grepl("^markup[.]", tokens$key), ]
-knitr::kable(data.frame(Token = paste0("`", mk$key, "`"),
-                        Default = ifelse(is.na(mk$default), "", mk$default),
-                        Effect = gsub("|", "\\|", mk$doc, fixed = TRUE)),
-             format = "pipe", row.names = FALSE)
+cat(pipe_table(data.frame(Token = paste0("`", mk$key, "`"),
+                          Default = yaml_default(mk$default, mk$allowed),
+                          Effect = code_tex(mk$doc)),
+               c(30, 10, 60)), sep = "\n")
 ```
 
 A markup style answers to different rules from a publication style.
@@ -432,13 +456,14 @@ for (g in order) {
   t <- tokens[tokens$group == g, ]
   if (!nrow(t)) next
   cat("\n## `", g, "`\n\n", sep = "")
-  tab <- data.frame(
-    Token = paste0("`", t$key, "`"),
-    Allowed = gsub("|", "\\|", t$allowed, fixed = TRUE),
-    Default = ifelse(is.na(t$default), "", t$default),
-    Status = t$status,
-    Notes = gsub("|", "\\|", t$doc, fixed = TRUE))
-  print(knitr::kable(tab, format = "pipe", row.names = FALSE))
-  cat("\n")
+  # One entry per token: names are too long, and notes too long, for a
+  # five-column table on a page.
+  def <- yaml_default(t$default, t$allowed)
+  facts <- paste0(
+    ifelse(nzchar(t$allowed), paste0("*Allowed:* ", t$allowed, ". "), ""),
+    ifelse(nzchar(def), paste0("*Default:* `", def, "`. "), ""),
+    "*Status:* ", t$status, ".")
+  notes <- ifelse(nzchar(t$doc), paste0("\n\n    ", code_tex(t$doc)), "")
+  cat(paste0("`", t$key, "`\n:   ", facts, notes, "\n"), sep = "\n")
 }
 ```

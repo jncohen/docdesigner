@@ -51,7 +51,7 @@ output:
 ```
 
 | Field | What it does |
-|---|---|
+|:----------------------|:----------------------------------------------------------------------|
 | `degree` | The degree named in the statement on the title page. `qc-thesis` fills this in. |
 | `institution` | One line, or a list of lines. |
 | `committee` | A list of people, each with a `name` and a `role`. |
@@ -88,8 +88,8 @@ What it gives you:
 - **Room to write.** A 3-inch right margin on every page and space between
   paragraphs. The text is ragged and unhyphenated.
 - **Line and paragraph numbers.** Line numbers (every fifth, restarting on
-  each page) in the right margin and paragraph numbers in the left, so "p. 7,
-  l. 15" or "para. 14" names a spot in this printout and the next.
+  each page) in the right margin and paragraph numbers in the left, so
+  "p. 7, l. 15" or "para. 14" names a spot in this printout and the next.
 - **A map of the argument.** The body opens with every heading to two levels
   and its page. Write headings as claims: a heading of fewer than four words
   is flagged `LABEL?` in the margin.
@@ -123,7 +123,7 @@ A tag written in the text prints in the right margin beside its line, and
 stays there on every printout until you delete it from the source.
 
 | Tag | Short form | Prints | Use it for |
-|---|---|---|---|
+|:--------------------|:--------------|:----------------------|:----------------------------------------|
 | `[[VERIFY]]` | `[[V]]` | VERIFY | a citation not yet checked against its source |
 | `[[CITE]]` | `[[C]]` | CITATION NEEDED | a claim with no citation |
 | `[[FACT]]` | `[[F]]` | FACT CHECK | a fact to confirm |

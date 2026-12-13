@@ -55,11 +55,11 @@ document needs it.
 ### Document fields
 
 | Field | What it does |
-|---|---|
+|:----------------------|:----------------------------------------------------------------------|
 | `title` | The title. |
 | `subtitle` | A second line under the title. |
 | `author` | A name, or a list of people (see below). |
-| `date` | Any text. `` `r format(Sys.Date(), '%B %d, %Y')` `` prints today's date. |
+| `date` | Any text. `` `r knitr::inline_expr("format(Sys.Date(), '%B %d, %Y')")` `` prints today's date. |
 | `abstract` | The abstract. Every style prints it. |
 | `keywords` | A list, printed with the abstract in styles that show keywords. |
 | `kicker` | The small label above the title. Replaces the style's own ("POLICY BRIEF" in `policy`, "WORKING PAPER" in `working-paper` and `weekly`), adds one to a style without, and `kicker: ""` removes it. |
@@ -94,7 +94,7 @@ otherwise the first author who has an `address`, `email` or `web`.
 These go under `docdesigner::pdf_document:`.
 
 | Option | What it does |
-|---|---|
+|:----------------------|:----------------------------------------------------------------------|
 | `style` | A style name from `designer_styles()`, or the path to a style folder. The default is `minimal`. |
 | `title_layout` | `header` sets the title block at the top of page 1. `page` gives the title and abstract a page of their own. `thesis` sets a thesis title page and front matter. Without this option the style decides; every style but the two thesis styles uses `header`. |
 | `doublespace` | `true` double-spaces the body text, as for a manuscript under review. Titles, headings, tables, captions, footnotes and code stay single-spaced. |
@@ -159,7 +159,7 @@ A figure with a caption is numbered and may move to the top of a page, like a
 table. Give a plot a caption with the chunk option `fig.cap`:
 
 ````markdown
-```{r wealth, echo = FALSE, fig.cap = "Median net worth by marital history."}
+`r ''````{r wealth, echo = FALSE, fig.cap = "Median net worth by marital history."}
 plot(pressure)
 ```
 ````

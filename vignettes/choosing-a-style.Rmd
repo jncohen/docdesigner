@@ -47,7 +47,12 @@ for (set in unique(styles$set)) {
       Sections = if (isTRUE(s$headings$number_sections)) "numbered" else "unnumbered",
       check.names = FALSE, stringsAsFactors = FALSE)
   }))
-  cat(paste(knitr::kable(tab, row.names = FALSE), collapse = "\n"), "\n")
+  # Set column widths, so the descriptions wrap in their own column.
+  cat("", paste("|", paste(names(tab), collapse = " | "), "|"),
+      paste0("|:", strrep("-", 15), "|:", strrep("-", 45), "|:", strrep("-", 16),
+             "|:", strrep("-", 9), ":|:", strrep("-", 15), "|"),
+      apply(tab, 1, function(r) paste("|", paste(r, collapse = " | "), "|")),
+      "", sep = "\n")
 }
 ```
 
