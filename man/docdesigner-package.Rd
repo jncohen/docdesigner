@@ -6,10 +6,11 @@
 \alias{docdesigner-package}
 \title{docdesigner: designed PDFs from R Markdown}
 \description{
-docdesigner turns an R Markdown document into a typeset PDF. The document
-names a \emph{style} in its header; the style sets the typefaces, the
-page, the title block, headings, tables and notes. Changing the style
-re-typesets the same document.
+docdesigner provides R Markdown output formats that render attractive
+research papers, theses, and reports in PDF format. The document names a
+\emph{style} in its header; the style sets the typefaces, the page, the
+title block, headings, tables and notes. Changing the style re-typesets
+the same document.
 }
 \section{How it is used}{
 

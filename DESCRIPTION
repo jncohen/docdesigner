@@ -20,8 +20,8 @@ Authors@R: c(
            comment = "STIX fonts, from which XITS derives"),
     person("John", "MacFarlane", role = "cph",
            comment = "Pandoc's LaTeX template, from which docdesigner.tex derives"))
-Description: Output formats for 'R Markdown' that render research papers,
-    theses, reports and briefs to PDF in designed styles. A style is a set of
+Description: Provides 'R Markdown' output formats that render attractive
+    research papers, theses, and reports in PDF format. A style is a set of
     tokens (fonts, colors, spacing, title layout) applied through 'Pandoc'
     and 'XeLaTeX', so a document moves to another style by changing one line
     of its header. Seventeen styles are included, with a validator and tools
