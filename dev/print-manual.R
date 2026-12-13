@@ -1,9 +1,12 @@
-# Build the two printable PDFs of the documentation, for review on paper.
+# Build the printable documentation, for review on paper.
 #
 #   Rscript dev/print-manual.R [output directory]
 #
-# docdesigner-guide.pdf is the guide: the six vignettes joined into one document and set in
-# the `review` style (wide writing margin, line and paragraph numbers).
+# docdesigner-guide.Rmd is the guide: the six vignettes joined into one document and
+# set in the `methods` style, single-spaced. Its R chunks are already run, so
+# it knits on any machine with docdesigner, whatever version is installed.
+# docdesigner-guide.pdf is that file rendered. Set GUIDE_STYLE to use another
+# style (`review` has a wide writing margin and line numbers).
 # docdesigner-reference.pdf is the reference manual R builds from the help
 # pages (R CMD Rd2pdf).
 #
@@ -20,51 +23,74 @@ version <- read.dcf(file.path(root, "DESCRIPTION"))[, "Version"]
 chapters <- c("getting-started", "writing-documents", "choosing-a-style",
               "particular-documents", "creating-styles", "troubleshooting")
 
-# One chapter's body: the YAML header dropped, its title made a level-one
-# heading, and every other heading pushed down a level. Lines inside fenced
-# code are left alone ("# comment" in R code is not a heading).
+work <- file.path(tempdir(), "dd-manual")
+unlink(work, recursive = TRUE); dir.create(work)
+
+# Push a chapter's headings down so its top level is ##, under the chapter
+# title. Lines inside fenced code are left alone ("# comment" in R code is not
+# a heading).
+shift_headings <- function(x) {
+  fence <- ""
+  level <- integer(length(x))
+  for (i in seq_along(x)) {
+    mark <- regmatches(x[i], regexpr("^ {0,3}(`{3,}|~{3,})", x[i]))
+    if (length(mark)) {
+      mark <- trimws(mark)
+      if (!nzchar(fence)) fence <- mark
+      else if (startsWith(mark, fence) && grepl("^ *[`~]+ *$", x[i])) fence <- ""
+    } else if (!nzchar(fence) && grepl("^#{1,6} ", x[i])) {
+      level[i] <- nchar(sub(" .*$", "", x[i]))
+    }
+  }
+  head <- level > 0
+  if (any(head) && min(level[head]) < 2L) x[head] <- paste0("#", x[head])
+  x
+}
+
+# Code the guide shows but does not run: `r ...` in text and a chunk inside a
+# longer fence. Knitting the joined document must print them, not run them.
+protect <- function(x) {
+  x <- sub("^(`{3,}\\{r)", "`r ''`\\1", x)
+  gsub("`` `r ([^`]*)` ``", "`` `r knitr::inline_expr(\"\\1\")` ``", x)
+}
+
+# One chapter, knitted to Markdown: the YAML header dropped and its title made
+# a level-one heading.
 chapter_body <- function(name) {
-  x <- readLines(file.path(root, "vignettes", paste0(name, ".Rmd")),
-                 encoding = "UTF-8", warn = FALSE)
+  md <- file.path(work, paste0(name, ".md"))
+  old <- options(knitr.table.format = "pipe"); on.exit(options(old))
+  knitr::opts_knit$set(base.dir = work)
+  knitr::knit(file.path(root, "vignettes", paste0(name, ".Rmd")), output = md,
+              quiet = TRUE, envir = new.env())
+  x <- readLines(md, encoding = "UTF-8", warn = FALSE)
   fence <- which(x == "---")
   title <- sub('^title: *"?(.*?)"?$', "\\1", grep("^title:", x[seq_len(fence[2])], value = TRUE))
   title <- sub("^[0-9]+\\. *", "", title)
-  x <- x[-seq_len(fence[2])]
-  in_code <- FALSE
-  for (i in seq_along(x)) {
-    if (grepl("^ {0,3}(```|~~~)", x[i])) { in_code <- !in_code; next }
-    if (!in_code && grepl("^#+ ", x[i])) x[i] <- paste0("#", x[i])
-  }
-  # Chunk labels must be unique across the joined document.
-  x <- sub("^```\\{r ([A-Za-z0-9_-]+)", paste0("```{r ", name, "-\\1"), x)
-  c(paste("#", title), "", x, "")
+  c(paste("#", title), "", protect(shift_headings(x[-seq_len(fence[2])])), "")
 }
 
 guide <- c(
   "---",
   'title: "docdesigner: the guide"',
-  paste0('subtitle: "For final review, version ', version, '"'),
+  paste0('subtitle: "For review, version ', version, '"'),
   'author: "Joseph N. Cohen"',
   paste0('date: "', format(Sys.Date(), "%B %d, %Y"), '"'),
+  "toc: true",
   "output:",
   "  docdesigner::pdf_document:",
-  "    style: review",
-  "    version: false",
-  "    markup:",
-  "      changebars: false",
-  "      flags: false",
-  "      claim_check: false",
+  paste0("    style: ", Sys.getenv("GUIDE_STYLE", "methods")),
+  "    doublespace: false",
   "---",
   "",
   unlist(lapply(chapters, chapter_body)))
 
-work <- file.path(tempdir(), "dd-manual")
-unlink(work, recursive = TRUE); dir.create(work)
-guide_rmd <- file.path(work, "docdesigner-guide.Rmd")
+guide_rmd <- file.path(out_dir, "docdesigner-guide.Rmd")
 writeLines(enc2utf8(guide), guide_rmd, useBytes = TRUE)
-guide_pdf <- rmarkdown::render(guide_rmd, output_dir = out_dir, quiet = TRUE,
+message("Guide:     ", guide_rmd)
+guide_pdf <- rmarkdown::render(guide_rmd, output_dir = out_dir,
+                               intermediates_dir = work, quiet = TRUE,
                                envir = new.env())
-message("Guide:     ", guide_pdf)
+message("           ", guide_pdf)
 
 ref_pdf <- file.path(out_dir, "docdesigner-reference.pdf")
 unlink(ref_pdf)
