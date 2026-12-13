@@ -279,6 +279,11 @@ as.data.frame.dd_styles <- function(x, ...) {
 }
 
 #' Inspect one style's resolved tokens
+#'
+#' Every token a style renders with. Where the style does not set a token
+#' itself, the value comes from the style it inherits from, and failing that
+#' from the default.
+#'
 #' @param style Style name or path to a style directory.
 #' @return A nested list of the style's tokens, with schema defaults and
 #'   inherited values filled in.

@@ -26,14 +26,11 @@
 #' cannot answer.
 #'
 #' This produces a starting point, not a finished style. Tokens with no CSS
-#' analogue (above all `title.layout`, the print-page architecture; also
+#' analogue (above all `title.layout`; also
 #' `page.columns`, `page.margin`, `page.twoside`, `header_footer.*`,
 #' and heading/table rule and role choices) are
 #' left at the seed style's value and named in the printed report. Set those
-#' by hand, informed by looking at the design itself.
-#' They are print-page architecture with no analogue in a screen layout, so
-#' they are never guessed; [designer_tokens()] lists the vocabulary to choose
-#' from.
+#' by hand from the design itself; [designer_tokens()] lists the values.
 #'
 #' Run [designer_validate_style()] on the result before rendering with it:
 #' an extracted color, font, or scale can still be malformed or reference a

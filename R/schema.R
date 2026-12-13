@@ -330,6 +330,13 @@ print.docdesigner_validation <- function(x, verbose = FALSE, ...) {
 
 #' The token vocabulary as a data frame
 #'
+#' Every token the engine knows: the complete list of keys a `format.yml` may
+#' use. The columns are `key`; `type`; `allowed` (named values, a numeric
+#' range, a color role or a hex color); `default`; `status` (`impl` renders,
+#' `new` validates but is not yet rendered, `deprecated` still works and names
+#' its replacement); and `doc`, a note on its use. [docdesigner_tokens] lists
+#' the same tokens grouped by element.
+#'
 #' @return One row per token: key, type, allowed values, default, status.
 #' @examples
 #' tokens <- designer_tokens()

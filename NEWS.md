@@ -9,10 +9,14 @@ The first version prepared for CRAN.
   is removed, because `library(docdesigner)` hid R's own `pdf()` graphics
   device and broke code that saved plots with it.
 - **Functions that write files need the folder named.** `designer_use()`,
-  `designer_update_templates()`, `designer_new_style()`,
+  `designer_update_assets()`, `designer_new_style()`,
   `designer_import_html()`, `designer_ai_context()`, `designer_gallery()` and
   `designer_specimens()` no longer have a default location. Write
   `designer_use(".")` for the working directory.
+- **`designer_update_templates()` is now `designer_update_assets()`**, which
+  says what it does: it refreshes a project's own copies of the fonts and
+  style sets. It keeps existing files unless `overwrite = TRUE`, and
+  `source = "github"` downloads the files of the installed version.
 - **Five styles have new names**, so that no style is named for a publication:
   `ajs` is now `classic`, `nature` is `compact`, `economist` is `weekly`,
   `atlantic` is `feature` and `ssrn` is `working-paper`.

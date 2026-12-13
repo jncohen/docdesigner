@@ -44,8 +44,8 @@ color.text: "#1C1913"
 color.accent: "#B2332A"              # kicker, title rule, pull quotes, links
 color.muted: "#6E695F"                 # 2026-10 design review
 color.rule: "#CFC9BD"                # head/foot hairlines, light table rule
-color.background: "#FBFAF6"          # warm off-white paper (status new)
-color.code_bg: "#F2EFE7"             # tinted document-extract block (status new)
+color.background: "#FBFAF6"          # warm off-white paper
+color.code_bg: "#F2EFE7"             # tinted document-extract block
 links.color: accent
 
 # ---- headings (spaced small-caps cross-heads; italic sub-heads) -------------
@@ -90,22 +90,22 @@ title.abstract.show: true              # 2026-10 review
 # ---- paragraphs (first-line indent, no extra spacing; drop-cap opener) -------
 paragraph.indent: lg                 # model text-indent 1.4em -> nearest step (1.5em)
 paragraph.spacing: none
-paragraph.drop_cap.lines: 3          # opening initial spans ~3 lines (status new)
+paragraph.drop_cap.lines: 3          # opening initial spans ~3 lines
 paragraph.drop_cap.color: text       # model drop cap is near-black, not accent
 
 # ---- figures / tables (editorial ruled) ------------------------------------
-figure.caption.position: below       # "caption below" (status new)
-figure.caption.label_style: italic   # "caption ... italic" (status new)
+figure.caption.position: below       # "caption below"
+figure.caption.label_style: italic   # "caption ... italic"
 table.style: booktabs                # heavy top/bottom rules, no verticals
 table.header.weight: bold
 table.caption.position: above        # table title above; source note below (new)
 
 # ---- quotes / code (left-ruled block quote; monospace extract) -------------
-quote.style: italic                  # block quotation set italic (status new)
+quote.style: italic                  # block quotation set italic
 quote.rule: true                     # vertical accent rule at the left (new)
 quote.color: muted
 code.highlight: none                 # editorial extract set plain, unhighlighted
-code.background: code_bg             # tinted extract block (status new)
+code.background: code_bg             # tinted extract block
 
 # ---- running head + folio ---------------------------------------------------
 # Head carries the article running title; the models also show a masthead line

@@ -60,12 +60,12 @@ paragraph.indent: md                 # ~1.25em first-line indent
 paragraph.spacing: none              # indent OR space, not both
 
 # ---- code (light panel with a hairline border) ------------------------------
-code.background: code_bg             # role -> color.code_bg (status new)
-code.border: true                    # 1px panel border (status new)
+code.background: code_bg             # role -> color.code_bg
+code.border: true                    # 1px panel border
 
 # ---- quotes (accent rule at the left, muted text) ---------------------------
-quote.rule: true                     # vertical accent rule (status new)
-quote.color: muted                   # style-sheet blockquote is muted (status new)
+quote.rule: true                     # vertical accent rule
+quote.color: muted                   # style-sheet blockquote is muted
 
 # ---- running head + folio ---------------------------------------------------
 # Continuation pages carry a running head (short title left, surnames right)

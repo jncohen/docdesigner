@@ -22,8 +22,9 @@ This is a new submission.
   skipped when it is absent.
 * Examples, tests and vignettes write only to `tempdir()`. No function has a
   default write location. `designer_install_set()` writes to
-  `tools::R_user_dir("docdesigner", "data")` when the user calls it, and its
-  example is in `\dontrun{}` because it needs git and a network connection.
+  `tools::R_user_dir("docdesigner", "data")` when the user calls it. Its
+  example, and that of `designer_update_sets()`, are in `\dontrun{}` because
+  both need git and a network connection.
 * The package includes four font families under the SIL Open Font License
   1.1 and a LaTeX template derived from Pandoc's, under the BSD 3-clause
   license. Their copyright holders are listed in `Authors@R` and in

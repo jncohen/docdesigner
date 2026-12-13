@@ -67,25 +67,29 @@ designer_use <- function(path,
 
 #' Update local docdesigner assets
 #'
-#' Refreshes editable local copies of the fonts and style sets. Most projects
-#' do not need local assets; use this only when a project deliberately keeps editable or frozen copies.
+#' Refreshes a project's own copies of the fonts and style sets, made with
+#' `designer_use(local_assets = TRUE)`. Most projects use the files inside the
+#' package and do not need it.
 #'
 #' @param path Destination directory, for example `"."` for the working directory.
 #' @param source `"installed"` copies assets from the installed package;
 #'   `"github"` downloads assets from the repository.
-#' @param branch GitHub branch or tag when `source = "github"`.
-#' @param overwrite Whether to replace existing local files.
+#' @param branch GitHub branch or tag to download when `source = "github"`.
+#'   The default is the tag of the installed version, so the files match the
+#'   package.
+#' @param overwrite If `TRUE`, replace existing local files. The default keeps
+#'   them, so that edits are not lost.
 #' @return Invisibly returns `path`.
 #' @examples
 #' dir <- file.path(tempdir(), "local-assets")
-#' designer_update_templates(dir)
+#' designer_update_assets(dir)
 #' list.files(dir)
 #' unlink(dir, recursive = TRUE)
 #' @export
-designer_update_templates <- function(path,
-                                      source = c("installed", "github"),
-                                      branch = "main",
-                                      overwrite = TRUE) {
+designer_update_assets <- function(path,
+                                   source = c("installed", "github"),
+                                   branch = paste0("v", utils::packageVersion("docdesigner")),
+                                   overwrite = FALSE) {
   source <- match.arg(source)
   path <- normalizePath(path, winslash = "/", mustWork = FALSE)
   dir.create(path, recursive = TRUE, showWarnings = FALSE)
@@ -97,7 +101,7 @@ designer_update_templates <- function(path,
   }
 
   message("")
-  message("Updated local docdesigner assets in: ", path)
+  message("Local docdesigner assets are in: ", path)
   message("")
   message("Most documents can keep short YAML and use bundled package assets.")
 
@@ -114,6 +118,10 @@ copy_local_assets <- function(path, overwrite = FALSE) {
       return(invisible(FALSE))
     }
     if (dir.exists(src)) {
+      if (!isTRUE(overwrite) && length(list.files(dst))) {
+        message("Skipped: ", dst, "  (use overwrite = TRUE to replace)")
+        return(invisible(FALSE))
+      }
       dir.create(dst, recursive = TRUE, showWarnings = FALSE)
       entries <- list.files(src, all.files = TRUE, no.. = TRUE,
                             full.names = TRUE)
@@ -144,7 +152,7 @@ copy_local_assets <- function(path, overwrite = FALSE) {
   invisible(path)
 }
 
-download_github_assets <- function(path, branch = "main", overwrite = TRUE) {
+download_github_assets <- function(path, branch, overwrite = FALSE) {
   base <- paste0("https://raw.githubusercontent.com/jncohen/docdesigner/",
                  branch, "/")
   download_one <- function(remote, local) {

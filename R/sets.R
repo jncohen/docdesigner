@@ -6,8 +6,11 @@ dd_user_sets <- function() file.path(tools::R_user_dir("docdesigner", "data"), "
 
 #' List installed style sets
 #'
-#' Built-in sets ship with the package; user sets install under the user data
-#' directory and survive package updates.
+#' A set is a group of styles distributed together: a folder with `set.yml`
+#' and one folder per style. Two sets come with the package (`academic` and
+#' `public`). Sets installed with [designer_install_set()] are kept in the
+#' user data directory, so they survive package updates; a style in one of
+#' them replaces a built-in style of the same id, with a warning.
 #' @return A data frame of sets with the library they live in (`core` or
 #'   `user`), the upstream repo they were installed from, and a style count.
 #' @examples
@@ -119,6 +122,10 @@ designer_install_set <- function(set = NULL, repo = "jncohen/docdesigner", ref =
 }
 
 #' Update installed style sets
+#'
+#' Fetches the current version of each installed set from the repository and
+#' branch it was installed from, and replaces the local copy. Built-in sets
+#' are not touched: they change only when the package is updated.
 #'
 #' @param set Optional set id; defaults to all user sets that record a source.
 #' @return Invisibly `NULL`.

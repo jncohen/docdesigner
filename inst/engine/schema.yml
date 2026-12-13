@@ -387,7 +387,7 @@ rules:
 
   - id: margin-cap
     severity: warning
-    doc: "No margin wider than 1.25in. The thesis title layout is exempt (college binding margins)."
+    doc: "No margin wider than 1.25in. Exempt: every margin under the thesis title layout (college binding margins), and the outer margin of a markup style."
     when: "(page.margins.* > 1.25 || page.margin == wide) && title.layout != thesis"
 
   - id: bar-and-rule

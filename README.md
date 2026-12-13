@@ -4,7 +4,7 @@ Knit attractive, publication-quality documents from R Markdown without deep LaTe
 
 `docdesigner` is a **token-driven rendering engine** plus **distributable style sets**. A style is a small YAML file of design tokens; the engine turns those tokens into LaTeX. Styles are self-contained and independently upgradeable, and sets can be installed from GitHub.
 
-> **Status: 0.11.0, alpha.** `R CMD check` passes on Linux and Windows, all
+> **Status: 0.12.0, being prepared for CRAN.** `R CMD check` passes on Linux and Windows, all
 > seventeen styles render, and 108 checks that each style's tokens reach the page
 > pass. See [Known limitations](#known-limitations). Testers can start with
 > [alpha-testing-instructions.pdf](alpha-testing-instructions.pdf), or
@@ -84,7 +84,7 @@ In R, four help pages cover the same ground for reference: `?docdesigner`,
 
 ## Known limitations
 
-1. **Tables in two-column styles** (`compact`, `weekly`) are floats: they
+1. **Tables in two-column styles** (`compact`, `weekly`, `bulletin`) are floats: they
    move, never split across pages, and lose their column widths. See
    *Writing a document* in the guide.
 2. **The author `orcid` is not printed.**
@@ -92,8 +92,6 @@ In R, four help pages cover the same ground for reference: `?docdesigner`,
    With TinyTeX, add it once: `tinytex::tlmgr_install("tex-gyre")`.
 4. **The last page of a two-column document is not balanced**, so the right
    column can end well above the left.
-5. **The bundled fonts take 3.4 MB.** That is too large for CRAN, which is on
-   hold until they move.
 
 ## Repository layout
 

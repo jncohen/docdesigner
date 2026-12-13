@@ -5,7 +5,7 @@
 #'
 #' @param path Project directory to inspect.
 #' @param engine LaTeX engines to check.
-#' @return A data frame with check results, invisibly printed as a compact report.
+#' @return A data frame of results, invisibly. Printed as a report.
 #' @examples
 #' designer_check(tempdir())
 #' @export
