@@ -44,22 +44,10 @@ in.}
 
 \section{The guide}{
 
-The vignettes are chapters of one guide. List them with
-\code{vignette(package = "docdesigner")}.
-\enumerate{
-\item \code{vignette("getting-started", package = "docdesigner")}:
-install the package and make a first PDF.
-\item \code{vignette("writing-documents", package = "docdesigner")}:
-header fields, tables, figures, notes, citations, callouts.
-\item \code{vignette("choosing-a-style", package = "docdesigner")}:
-what each style is for.
-\item \code{vignette("particular-documents", package = "docdesigner")}:
-theses, drafts for review, web pages.
-\item \code{vignette("creating-styles", package = "docdesigner")}:
-writing a style of your own.
-\item \code{vignette("troubleshooting", package = "docdesigner")}:
-installation, LaTeX, fonts and header errors.
-}
+A user guide accompanies the package, available on the
+\href{https://jncohen.github.io/docdesigner/}{package website} and as
+vignettes. New users should begin with
+\code{vignette("getting-started", package = "docdesigner")}.
 }
 
 \section{Functions}{
