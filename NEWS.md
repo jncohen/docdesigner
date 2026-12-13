@@ -41,6 +41,8 @@ development.
 
 ## Other changes
 
+- **Tables without captions no longer take another table's column widths.**
+  In a document with several, with a recent LaTeX, one could run off the page.
 - `designer_styles()` lists each style under its set with its description
   wrapped beneath it. The value is still a data frame.
 - The installation notes explain the `HTTP error 401 Bad credentials`

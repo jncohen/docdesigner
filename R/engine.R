@@ -1066,7 +1066,12 @@ dd_preamble <- function(s) {
   # rules, after pandoc has decided the document has no tables of its own.
   add("\\usepackage{longtable,array,calc}")
   add("\\newcommand{\\ddtablesetup}{", paste(tsetup, collapse = ""), "}")
-  add("\\AtBeginEnvironment{longtable}{\\ddtablesetup}")
+  # longtable keeps each table's column widths in the .aux file under a number
+  # it does not advance for a table without a caption (an empty \LTcaptype,
+  # which is what pandoc writes). All of them then share one entry, and a table
+  # takes the widths of a later one and can run off the page. Advance it here.
+  add("\\AtBeginEnvironment{longtable}{\\ddtablesetup\\ifx\\LTcaptype\\empty",
+      "\\stepcounter{LT@tables}\\fi}")
   fn <- s$footnotes
   # A footnote stays on one page. LaTeX will otherwise carry the tail of a
   # long note -- the first-page correspondence and acknowledgements note

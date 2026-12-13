@@ -7,19 +7,7 @@ Authors@R: c(
     person("Jacquelyn", "Apostolo", role = "ctb",
            comment = "alpha testing and documentation development"),
     person("Fariha", "Hossain", role = "ctb",
-           comment = "alpha testing and documentation development"),
-    person("Adobe", role = "cph",
-           comment = "Source Serif 4 fonts"),
-    person("The EB Garamond Project Authors", role = "cph",
-           comment = "EB Garamond fonts"),
-    person("The Fira Code Project Authors", role = "cph",
-           comment = "Fira Code fonts"),
-    person("Khaled", "Hosny", role = "cph",
-           comment = "XITS fonts"),
-    person("STI Pub Companies", role = "cph",
-           comment = "STIX fonts, from which XITS derives"),
-    person("John", "MacFarlane", role = "cph",
-           comment = "Pandoc's LaTeX template, from which docdesigner.tex derives"))
+           comment = "alpha testing and documentation development"))
 Description: Provides 'R Markdown' output formats for typeset PDF documents.
     Authors select a style through a single field in the YAML header, and the
     package generates the corresponding 'LaTeX'. It includes seventeen styles
