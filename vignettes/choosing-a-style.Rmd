@@ -90,7 +90,7 @@ statistical bulletin. `weekly` and `feature` follow magazine features.
   column. *Writing a document* gives the details. The last page of a
   two-column document is also not balanced, so its right column can end well
   above the left.
-- **`bulletin` needs the TeX Gyre fonts.** Full LaTeX installations include
+- **`bulletin` and `review` need the TeX Gyre fonts.** Full LaTeX installations include
   them. With TinyTeX, install them once:
   `tinytex::tlmgr_install("tex-gyre")`.
 - **Typefaces are open substitutes.** XITS stands in for Times, EB Garamond

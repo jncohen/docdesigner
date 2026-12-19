@@ -88,7 +88,7 @@ In R, four help pages cover the same ground for reference: `?docdesigner`,
    move, never split across pages, and lose their column widths. See
    *Writing a document* in the guide.
 2. **The author `orcid` is not printed.**
-3. **`bulletin` uses TeX Gyre Heros**, which full TeX installations include.
+3. **`bulletin` and `review` use TeX Gyre Heros**, which full TeX installations include.
    With TinyTeX, add it once: `tinytex::tlmgr_install("tex-gyre")`.
 4. **The last page of a two-column document is not balanced**, so the right
    column can end well above the left.

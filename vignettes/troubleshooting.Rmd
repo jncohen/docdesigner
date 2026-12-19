@@ -84,8 +84,8 @@ TinyTeX fetches further LaTeX packages the first time a document needs them,
 so a first knit can be slow. Do not run `install_tinytex()` when TinyTeX is
 already installed (`tinytex::is_tinytex()` returns `TRUE`).
 
-**A font is missing in the `bulletin` style.** It uses TeX Gyre Heros. With
-TinyTeX, install it once: `tinytex::tlmgr_install("tex-gyre")`.
+**A font is missing in the `bulletin` or `review` style.** Both use TeX Gyre
+Heros. With TinyTeX, install it once: `tinytex::tlmgr_install("tex-gyre")`.
 
 ## Layout
 

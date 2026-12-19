@@ -9,7 +9,7 @@
 docdesigner provides R Markdown output formats for typeset PDF documents.
 Authors select a style through a single field in the YAML header, and the
 package generates the corresponding LaTeX. It includes seventeen styles in
-two collections, academic and public, and supports the creation and
+two sets, academic and public, and supports the creation and
 distribution of custom styles.
 }
 \section{How it is used}{
@@ -55,7 +55,7 @@ vignettes. New users should begin with
 \describe{
 \item{Output formats}{\code{\link{pdf_document}}, \code{\link{html}}.}
 \item{Starting and checking}{\code{\link{designer_use}},
-\code{\link{designer_check}}.}
+\code{\link{designer_check}}, \code{\link{designer_update_assets}}.}
 \item{Looking at styles}{\code{\link{designer_styles}},
 \code{\link{designer_style}}, \code{\link{designer_specimens}},
 \code{\link{designer_gallery}}.}

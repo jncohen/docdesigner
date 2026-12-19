@@ -24,6 +24,8 @@ The first version prepared for CRAN.
   (CC BY-SA) did not fit the package's MIT license. No style used it by
   default, so documents without a `csl:` field are unchanged. To use another
   citation style, name its file in `csl:`.
+- **`weekly` no longer prints "Working Paper" above the title.** Add a label
+  with `kicker:` in the document's header.
 
 ## Documentation
 

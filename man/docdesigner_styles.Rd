@@ -231,7 +231,7 @@ A think-tank policy brief: a large flush-left headline, green accents, a Summary
 
 \section{weekly (public set)}{
 
-Modeled on The Economist: two columns, a red bar across the top of each page, a red kicker and numbered sections.
+Modeled on The Economist: two columns, a red bar across the top of each page and numbered sections.
 \describe{
   \item{Typefaces}{Source Serif 4 text, Fira Code code}
   \item{Type size}{9pt, line height 1.12}

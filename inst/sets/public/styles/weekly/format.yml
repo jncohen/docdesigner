@@ -19,7 +19,7 @@ id: weekly
 label: Weekly
 description: >
   Modeled on The Economist: two columns, a red bar across the top of each
-  page, a red kicker and numbered sections.
+  page and numbered sections.
 
 # ---- page (two-column; A4 per the spec sheet; 1in margins) ------------------
 # The style-sheet Page block declares papersize A4 and margin normal (1in);
@@ -71,7 +71,7 @@ title.layout: header
 title.align: left
 title.scale: 3.0                     # spec: 3.0
 title.color: text                    # headline is black, NOT the red accent
-title.kicker.text: "Working Paper"   # red sans eyebrow above the headline
+# No default kicker text: a document sets its own with `kicker:`.
 title.kicker.color: accent
 title.kicker.case: upper
 title.kicker.scale: 0.85

@@ -11,7 +11,7 @@ Authors@R: c(
 Description: Provides 'R Markdown' output formats for typeset PDF documents.
     Authors select a style through a single field in the YAML header, and the
     package generates the corresponding 'LaTeX'. It includes seventeen styles
-    in two collections, academic and public, and supports the creation and
+    in two sets, academic and public, and supports the creation and
     distribution of custom styles.
 License: MIT + file LICENSE
 Copyright: See the file inst/COPYRIGHTS for the fonts and the LaTeX template

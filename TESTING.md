@@ -29,7 +29,7 @@ RStudio console, run:
 ```r
 install.packages("tinytex")
 tinytex::install_tinytex()        # takes a few minutes
-tinytex::tlmgr_install("tex-gyre") # a font the bulletin style uses
+tinytex::tlmgr_install("tex-gyre") # a font the bulletin and review styles use
 ```
 
 Then restart RStudio. TinyTeX is a small LaTeX installation made for R; it
