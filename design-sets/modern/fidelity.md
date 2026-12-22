@@ -2,7 +2,7 @@
 
 Rebuilt 2026-07-18 from the minimal design models.
 Validates clean against `schema.yml` (0 errors). Categories: **exact** (renders
-as modelled today), **approximated** (right token, coarser than the model),
+as modeled today), **approximated** (right token, coarser than the model),
 **declared-inert** (valid token, but `status: new`/`port` — validates, not yet
 rendered by the engine), **not expressible** (needs new schema vocabulary).
 
@@ -16,12 +16,12 @@ rendered intent measured in px (14px = 10.5pt = base size; ÷96 = inches).
   numbers, links), muted `#6B6B6B`, rule `#C9C9C9`.
 - Letter, single column, symmetric `page.margin: normal` (1.25in).
 - Numbered sections; accent section heads in the body face — h1 1.5 / h2 1.15 /
-  h3 0.95 — bold and accent-coloured (both schema defaults).
+  h3 0.95 — bold and accent-colored (both schema defaults).
 - Flush-left title in accent at scale 2.2, with an accent rule below.
 - Run-in abstract label (`label_style: runin`).
 - First-line paragraph indent, no inter-paragraph space.
 - Continuation running head: short title (left) · author (right) with a
-  hairline separator; centred folio in the foot, no foot rule; page 1 plain.
+  hairline separator; centered folio in the foot, no foot rule; page 1 plain.
 
 ## Approximated
 - **Margins** `page.margin: normal` (symmetric 1.25in) per the style sheet's
@@ -42,7 +42,7 @@ rendered intent measured in px (14px = 10.5pt = base size; ÷96 = inches).
   (21px and 13px on a 14px base); h2 1.15 matches both the specimen (16px) and
   the schema default.
 - **Running-head author** `header.right: surname` renders the full author name
-  (current engine behaviour); the page model shows bare surnames
+  (current engine behavior); the page model shows bare surnames
   ("Vance, Okafor & Menon").
 
 ## Declared-inert (valid, awaiting engine wiring)
@@ -51,7 +51,7 @@ rendered intent measured in px (14px = 10.5pt = base size; ÷96 = inches).
   the default title macros, and the impl tokens (`title.color: accent`,
   `title.rule.position: below`, `title.rule.color: accent`, `title.scale`,
   default left align) render the flush-left accent title + accent rule as
-  modelled — so the visible result is close regardless.
+  modeled — so the visible result is close regardless.
 - `color.code_bg` + `code.background: code_bg` + `code.border: true` —
   `status: new`. The light code panel (`#F6F7F9`) and its hairline border won't
   render yet; code still highlights via the default `tango` theme.
@@ -85,7 +85,7 @@ stale on fidelity, not on schema. Changes made this rebuild:
 
 | Prior | Change | Why |
 |---|---|---|
-| `page.margins.top/bottom/inner/outer` (asymmetric) | → `page.margin: normal` | honour the style sheet's explicit `margin: normal — 1.25in`; asymmetry noted as approximated |
+| `page.margins.top/bottom/inner/outer` (asymmetric) | → `page.margin: normal` | honor the style sheet's explicit `margin: normal — 1.25in`; asymmetry noted as approximated |
 | `header_footer.footer.right` unset (defaults to `page`) | → `footer.right: none` | `footer.center: page` + the default `page` on the right duplicated the folio |
 | (no running head declared) | + `header.left: runningtitle`, `header.right: surname`, `header.rule: true` | the page model shows a continuation running head the stale file omitted |
 | `title.scale: 2.57` | → `2.2` | style-sheet Title spec |

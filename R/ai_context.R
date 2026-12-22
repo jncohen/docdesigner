@@ -30,7 +30,8 @@
 #' Everything is generated from the installed package, so it describes the
 #' version you will render with. Regenerate it after updating docdesigner.
 #'
-#' @param path Folder to write. Created if it does not exist.
+#' @param path Folder to write, for example `"docdesigner-context"`. Created
+#'   if it does not exist.
 #' @param from The shipped style the new style will start from. It is copied
 #'   into `examples/` and named in the instructions as the scaffold.
 #' @param examples Further shipped styles to copy into `examples/`. Two or
@@ -39,8 +40,13 @@
 #' @param overwrite If `FALSE` (default), refuse to write into a folder that
 #'   already holds a context folder.
 #' @return The folder path, invisibly.
+#' @examples
+#' dir <- file.path(tempdir(), "docdesigner-context")
+#' designer_ai_context(dir, from = "minimal", examples = "policy")
+#' list.files(dir)
+#' unlink(dir, recursive = TRUE)
 #' @export
-designer_ai_context <- function(path = "docdesigner-context", from = "minimal",
+designer_ai_context <- function(path, from = "minimal",
                                 examples = NULL, overwrite = FALSE) {
   ids <- unique(c(from, examples))
   dirs <- lapply(ids, dd_style_dir)
@@ -97,7 +103,7 @@ dd_ai_instructions <- function(from, ids) {
     "",
     "| File | What it is for |",
     "|:--|:--|",
-    "| `brief.md` | The engine's hard constraints: colour roles, fonts, named steps, type scale, title layouts, markup styles. Read it before designing anything. |",
+    "| `brief.md` | The engine's hard constraints: color roles, fonts, named steps, type scale, title layouts, markup styles. Read it before designing anything. |",
     "| `tokens.csv` | Every token: key, type, allowed values, default, status, notes. These are the only keys that exist. |",
     paste0("| `examples/*.yml` | Shipped styles, with their authors' comments. `", from,
            ".yml` is the starting point; ",
@@ -149,7 +155,7 @@ dd_ai_instructions <- function(from, ids) {
     "",
     "- Inventing keys or values. `font.body`, `heading.color` and `1.5em` do",
     "  not exist; `typography.body`, `headings.h1.color` and the named steps do.",
-    "- Hex colours outside `color.*`. Everywhere else a token names a colour",
+    "- Hex colors outside `color.*`. Everywhere else a token names a color",
     "  role (`accent`, `muted`, `rule` and so on).",
     "- Restating defaults. It freezes them when the engine's defaults improve.",
     "- Calling a page clean, balanced or readable without having looked at a",

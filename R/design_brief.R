@@ -9,26 +9,26 @@
 # translate. This brief is step 1 of that pipeline; step 2 is
 # designer_import_html() (R/import_html.R).
 
-# Short, hand-written purpose text per colour role. schema.yml declares the
+# Short, hand-written purpose text per color role. schema.yml declares the
 # roles but not what each is *for* -- that's exactly the kind of thing a
 # design brief needs and a machine-readable schema doesn't carry.
 dd_role_doc <- function() {
   c(
-    accent     = "Primary identifying colour. Headings, the title, rules, and links unless overridden. Every style must set this.",
-    accent2    = "Optional secondary accent. Nullable -- most shipped styles leave it unset. Use sparingly if at all; this is not a second primary colour.",
-    text       = "Body text colour. Every style must set this.",
+    accent     = "Primary identifying color. Headings, the title, rules, and links unless overridden. Every style must set this.",
+    accent2    = "Optional secondary accent. Nullable -- most shipped styles leave it unset. Use sparingly if at all; this is not a second primary color.",
+    text       = "Body text color. Every style must set this.",
     muted      = "Secondary text: byline, date, captions, muted labels. Every style must set this.",
-    rule       = "Colour of hairlines and rules (under headings, under the title).",
-    background = "Page background colour. Nullable -- null means the paper's default (effectively white).",
+    rule       = "Color of hairlines and rules (under headings, under the title).",
+    background = "Page background color. Nullable -- null means the paper's default (effectively white).",
     code_bg    = "Fill behind code blocks. Nullable -- null means no fill.",
-    knockout   = "Colour of text drawn on top of an accent-filled bar. Defaults to white-on-accent."
+    knockout   = "Color of text drawn on top of an accent-filled bar. Defaults to white-on-accent."
   )
 }
 
 #' The design constraint brief
 #'
 #' Generates a Markdown document that states docdesigner's token vocabulary
-#' as hard design constraints: the colour roles, the bundled fonts, the named
+#' as hard design constraints: the color roles, the bundled fonts, the named
 #' scale steps (space, rule weight, margin, width), the bounded type scale,
 #' and the `title.layout` structures. Give this to whoever designs a new
 #' style, before they start, so the result is something
@@ -42,6 +42,9 @@ dd_role_doc <- function() {
 #' @param path If given, write the brief to this file. Otherwise return it as
 #'   a character vector of lines.
 #' @return Character vector of Markdown lines, invisibly if `path` is given.
+#' @examples
+#' brief <- designer_design_brief()
+#' head(brief, 12)
 #' @export
 designer_design_brief <- function(path = NULL) {
   schema <- dd_schema()
@@ -55,7 +58,7 @@ designer_design_brief <- function(path = NULL) {
     "",
     "You are designing a print PDF style for **docdesigner**, an R Markdown",
     "rendering engine. The engine only understands a fixed, bounded set of",
-    "design tokens -- it cannot render anything outside them. Treat every",
+    "design tokens; it cannot render anything outside them. Treat every",
     "constraint below as a hard boundary, not a suggestion: a design that",
     "relies on something not listed here (a gradient, a fifth accent hue, an",
     "arbitrary font) will only be partially recoverable when it's imported",
@@ -64,7 +67,7 @@ designer_design_brief <- function(path = NULL) {
     "This is a **print** design, not a responsive web page. Design for a",
     "single fixed page width (see `page.margin` below), not a fluid layout.",
     "",
-    "## Colour",
+    "## Color",
     "",
     "Exactly these roles exist. Do not introduce more distinct hues than",
     "this list allows.",
@@ -102,7 +105,7 @@ designer_design_brief <- function(path = NULL) {
     paste0("- Base body size: one of ", paste0("`", schema$tokens$typography.base_size$values, "`", collapse = ", "), "."),
     "- Line height: 1.0-2.0x (typical: 1.2-1.4).",
     "- Heading sizes are a *multiple of the base size*, not a free value: h1/h2/h3 each between 0.5x and 4.0x body size. A typical scale is h1 around 1.3-1.5x, h2 around 1.1-1.2x, h3 at or near 1.0x.",
-    "- Heading weight: light, regular, or bold -- no in-between.",
+    "- Heading weight: light, regular, or bold. Nothing in between.",
     "- Heading case: none, upper, lower, or smallcaps.",
     "",
     "## Rules and rhythm \u2014 named steps only",
@@ -180,10 +183,10 @@ designer_design_brief <- function(path = NULL) {
     "if quotes carry a left bar, give the callout a fill or a border instead.",
     "",
     paste0("- Quote: indent ", scale_table("indent"), "; style `normal` or `italic`;",
-           " any colour role; optional left accent bar."),
+           " any color role; optional left accent bar."),
     paste0("- Callout (the author's key point, with a short title): ",
            paste0("`", schema$tokens$callout.style$values, "`", collapse = ", "),
-           "; a colour role for the bar, border and title; a fill tint of 0-40% of that colour;",
+           "; a color role for the bar, border and title; a fill tint of 0-40% of that color;",
            " title case none, upper or smallcaps."),
     "- Abstract: label as a heading, run in, or none; optional rule below;",
     "  optional box with a background role.",
@@ -199,14 +202,14 @@ designer_design_brief <- function(path = NULL) {
     "- Declare the palette as custom properties on `:root`: `--accent`,",
     "  `--color-text`, `--color-muted`, `--color-background`.",
     "- The accent is read from `h1 { color }` first and `--accent` only when",
-    "  `h1` sets no colour. If headings are not in the accent colour, let `h1`",
-    "  inherit its colour from `body` and declare `--accent`.",
+    "  `h1` sets no color. If headings are not in the accent color, let `h1`",
+    "  inherit its color from `body` and declare `--accent`.",
     "- Give `body` a `font-size` in px and a unitless `line-height`; give each",
     "  heading a `font-size` in px, a `font-weight` and, if used, `text-transform`.",
     "- Name fonts by family (`font-family: \"Source Serif 4\", serif`).",
     "",
     "The import never reads layout: title layout, margins, columns, running",
-    "heads, rules and colour roles are set by hand from the design. A",
+    "heads, rules and color roles are set by hand from the design. A",
     "stylesheet page listing every token value by name makes that step",
     "mechanical.",
     "",
@@ -233,7 +236,7 @@ designer_design_brief <- function(path = NULL) {
     "  hyphenation keep line breaks, and so line numbers, stable between",
     "  printouts.",
     "- **The tags belong to the engine.** `[[V]]`, `[[C]]`, `[[TODO]]` and the",
-    "  rest are fixed. A style switches them on (`markup.flags`) and colours",
+    "  rest are fixed. A style switches them on (`markup.flags`) and colors",
     "  them (`markup.flag_color`); it cannot add or rename one.",
     "",
     "## Explicitly out of bounds",
@@ -275,8 +278,8 @@ designer_design_brief <- function(path = NULL) {
     "docdesigner::designer_validate_style(\"your-style-id\")",
     "```",
     "",
-    "The import extracts colour, font, and type-scale values mechanically.",
-    "It does not set `title.layout` or any other structural token -- those",
+    "The import extracts color, font, and type-scale values mechanically.",
+    "It does not set `title.layout` or any other structural token; those",
     "are still your call, informed by which archetype you designed toward",
     "above. `?docdesigner::designer_import_html` lists exactly",
     "what is and isn't extracted."

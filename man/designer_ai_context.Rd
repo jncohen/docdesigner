@@ -4,15 +4,11 @@
 \alias{designer_ai_context}
 \title{Write a context folder for designing a style with an AI assistant}
 \usage{
-designer_ai_context(
-  path = "docdesigner-context",
-  from = "minimal",
-  examples = NULL,
-  overwrite = FALSE
-)
+designer_ai_context(path, from = "minimal", examples = NULL, overwrite = FALSE)
 }
 \arguments{
-\item{path}{Folder to write. Created if it does not exist.}
+\item{path}{Folder to write, for example \code{"docdesigner-context"}. Created
+if it does not exist.}
 
 \item{from}{The shipped style the new style will start from. It is copied
 into \verb{examples/} and named in the instructions as the scaffold.}
@@ -49,4 +45,10 @@ the result. Run \verb{Rscript check-style.R path/to/style}.
 
 Everything is generated from the installed package, so it describes the
 version you will render with. Regenerate it after updating docdesigner.
+}
+\examples{
+dir <- file.path(tempdir(), "docdesigner-context")
+designer_ai_context(dir, from = "minimal", examples = "policy")
+list.files(dir)
+unlink(dir, recursive = TRUE)
 }

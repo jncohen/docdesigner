@@ -2,7 +2,7 @@
 
 Rebuilt 2026-07-18 from the policy design models.
 Validates clean against `schema.yml` (0 errors; the prior 13 are resolved — see
-bottom). Categories: **exact** (renders as modelled today), **approximated**
+bottom). Categories: **exact** (renders as modeled today), **approximated**
 (right token, coarser than the model), **declared-inert** (valid token, but
 `status: new`/`port` — validates, not yet rendered by the engine), **not
 expressible** (needs new schema vocabulary). The stylesheet is the explicit
@@ -50,7 +50,7 @@ in = px/96, pt = px*0.75). The style targets the flush-left opener
   title degrades to a plain flush-left headline + subtitle + rule.
 - `title.subtitle.scale`, `title.date.show` — `status: port`; the deck sizing
   and the "July 2026" date line render once those ports land.
-- `title.byline.color` — the byline colour hook is `port` (renders text ink).
+- `title.byline.color` — the byline color hook is `port` (renders text ink).
 - `quote.style` / `quote.rule` / `quote.color` — `status: new`. The stylesheet
   block quote (left accent rule, muted roman text) validates but is not yet
   wired; today it renders as an ordinary indented quote.
@@ -58,23 +58,23 @@ in = px/96, pt = px*0.75). The style targets the flush-left opener
   the figure engine.
 
 ## Not expressible (needs new schema vocabulary)
-- **Full-bleed accent masthead / footer band** — the cover's coloured band runs
+- **Full-bleed accent masthead / footer band** — the cover's colored band runs
   to the trim edge with zero page padding (`padding: 0`, accent footer band).
   The token vocabulary has no bleed or full-width-band concept; ordinary
   `normal` margins are set from the body model instead.
 - **Wordmark / brand line** — "Meridian **Institute**" (two-tone Fira Code
   wordmark) at the top of every page. No brand/wordmark token; `title.layout`
   names an "institution line" but exposes no brand string or styling.
-- **Coloured category kicker** — "Economic Mobility · No. 47" in accent
+- **Colored category kicker** — "Economic Mobility · No. 47" in accent
   small-caps mono above the title. No `kicker` token.
 - **The tinted "By the numbers" stat rail** — the two-column opener region with
   a `#FBF3F1` tint panel and oversized accent figures (40px 3× / 68% / 0.03).
-  No float/sidebar primitive, no panel-tint colour role, and it exceeds
+  No float/sidebar primitive, no panel-tint color role, and it exceeds
   `page.columns: 1`. The most design-forward element; mockup-only.
 - **Recommendation callout** — the left-accent-rule tinted box ("Recommendation
-  …") on the opener. No callout primitive and no panel-tint colour role.
-- **Tint wash colour** `#FBF3F1` — used behind the stat rail and callout. The
-  colour roles are [accent, accent2, text, muted, rule, background, code_bg,
+  …") on the opener. No callout primitive and no panel-tint color role.
+- **Tint wash color** `#FBF3F1` — used behind the stat rail and callout. The
+  color roles are [accent, accent2, text, muted, rule, background, code_bg,
   knockout]; none is a panel tint (`background` would flood the whole page), so
   the wash cannot be declared.
 - **Brand + series running head / footer line** — "Meridian Institute · Policy
@@ -84,17 +84,17 @@ in = px/96, pt = px*0.75). The style targets the flush-left opener
   are left off (an empty header rule would otherwise draw); footer-left dropped.
 - **Byline role line** — "Senior Fellow" precedes the date in the byline row.
   The byline carries no affiliation/role token.
-- **Numbered recommendation list & big centred pull-quote** — the accent
-  circled "1/2/3" list markers (body page) and the 25px centred accent
+- **Numbered recommendation list & big centered pull-quote** — the accent
+  circled "1/2/3" list markers (body page) and the 25px centered accent
   pull-quote are bespoke layout; `quote.*` has no align/scale, and list-marker
   styling has no token.
 
 ## The 13 prior validation errors — resolved
 | Was | Fix |
 |---|---|
-| `color.tint: "#FBF3F1"` (no such colour role) | dropped → tint wash not expressible (no panel-tint role) |
+| `color.tint: "#FBF3F1"` (no such color role) | dropped → tint wash not expressible (no panel-tint role) |
 | `title.brand.show: true` (no such key) | dropped → wordmark/brand line not expressible |
-| `title.kicker.show: true` (no such key) | dropped → coloured kicker not expressible |
+| `title.kicker.show: true` (no such key) | dropped → colored kicker not expressible |
 | `title.kicker.color: accent` (no such key) | dropped → kicker not expressible |
 | `title.subtitle.style: deck` (invalid enum value) | → `title.subtitle.style: normal` (+ `title.subtitle.scale: 1.35`); the deck is a roman muted line |
 | `callout.style: rule` (no such key) | dropped → recommendation callout not expressible |

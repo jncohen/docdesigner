@@ -6,7 +6,7 @@
 \usage{
 designer_specimens(
   styles = NULL,
-  output_dir = "rendered-examples/specimens",
+  output_dir,
   index = TRUE,
   open = interactive(),
   quiet = TRUE
@@ -36,4 +36,12 @@ does not stop the rest, and failures are reported rather than thrown.
 \details{
 Requires a working LaTeX installation (\code{xelatex}) and Pandoc. Run
 \code{\link[=designer_check]{designer_check()}} first if you are unsure.
+}
+\examples{
+\dontshow{if (interactive() && nzchar(Sys.which("xelatex"))) withAutoprint(\{ # examplesIf}
+# Slow: runs XeLaTeX once per style
+res <- designer_specimens("modern", output_dir = tempfile("specimens-"),
+                          open = FALSE)
+res$status
+\dontshow{\}) # examplesIf}
 }

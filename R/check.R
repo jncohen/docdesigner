@@ -5,7 +5,9 @@
 #'
 #' @param path Project directory to inspect.
 #' @param engine LaTeX engines to check.
-#' @return A data frame with check results, invisibly printed as a compact report.
+#' @return A data frame of results, invisibly. Printed as a report.
+#' @examples
+#' designer_check(tempdir())
 #' @export
 designer_check <- function(path = ".",
                            engine = c("xelatex", "pdflatex", "lualatex")) {
@@ -18,7 +20,6 @@ designer_check <- function(path = ".",
   checks <- list(
     check_item("template", file.exists(dd_template()), dd_template()),
     check_item("fonts", dir.exists(dd_fonts_dir()), dd_fonts_dir()),
-    check_item("csl", file.exists(dd_csl()), dd_csl()),
     # The schema is the source of truth for the token vocabulary AND supplies
     # every engine default. Without it nothing resolves.
     check_item("schema", file.exists(schema), schema),
@@ -82,14 +83,5 @@ dd_fonts_dir <- function() {
     file.path(getwd(), "inst", "fonts")
   } else {
     fonts
-  }
-}
-
-dd_csl <- function() {
-  csl <- system.file("csl/default.csl", package = "docdesigner")
-  if (!nzchar(csl)) {
-    file.path(getwd(), "inst", "csl", "default.csl")
-  } else {
-    csl
   }
 }

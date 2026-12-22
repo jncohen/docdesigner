@@ -26,8 +26,8 @@ point one document at a different style and it re-typesets, without your touchin
 a word of the prose.
 
 Seventeen styles ship, in two sets. `academic` holds `minimal`, `modern`,
-`nature`, `methods`, `demography`, `ssrn`, `sociology`, `ajs`, `thesis`,
-`qc-thesis` and `review` (a draft printed to mark up by hand). `public` holds `policy`, `government`, `economist`, `atlantic`, `humanities` and
+`compact`, `methods`, `demography`, `working-paper`, `sociology`, `classic`, `thesis`,
+`qc-thesis` and `review` (a draft printed to mark up by hand). `public` holds `policy`, `government`, `weekly`, `feature`, `humanities` and
 `bulletin`.
 
 This document was itself typeset by docdesigner, in the `methods` style.
@@ -100,7 +100,7 @@ Three tasks, in order. The second is the important one.
 
 The easiest start is the starter document: in RStudio, **File › New File › R
 Markdown… › From Template › docdesigner PDF**, or run
-`docdesigner::designer_use()` to write `pdf.Rmd` into the current folder. Save
+`docdesigner::designer_use(".")` to write `pdf.Rmd` into the current folder. Save
 the new file before you knit it; RStudio will not knit an unsaved document.
 
 Or take any small R Markdown document of yours and replace its header with
@@ -132,7 +132,7 @@ again, three or four times:
 ```yaml
 output:
   docdesigner::pdf_document:
-    style: nature      # then sociology, humanities, ssrn, ...
+    style: compact      # then sociology, humanities, working-paper, ...
 ```
 
 I want to know whether **your content survives the switch**. Tables that
@@ -141,7 +141,7 @@ resolving, headings that collide with the running head, code that runs off the
 edge — that is the failure class I cannot find on my own test documents,
 because my test documents are tidy and yours are real.
 
-Note that `nature` and `economist` are two-column. Wide tables and long code
+Note that `compact` and `weekly` are two-column. Wide tables and long code
 lines are the usual casualty there, and I would like to know how badly.
 
 ## Install a style set
@@ -174,7 +174,7 @@ they look.**
 
 Some things are known and do not need reporting:
 
-**1. Tables in `nature`, `economist` and `bulletin` move.** In a two-column style every
+**1. Tables in `compact`, `weekly` and `bulletin` move.** In a two-column style every
 table is placed by LaTeX, often after the paragraph that follows it, and a
 table wider than a column goes to the top of the next page.
 

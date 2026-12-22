@@ -5,7 +5,7 @@
 \title{Start a docdesigner document}
 \usage{
 designer_use(
-  path = ".",
+  path,
   template = c("pdf", "html"),
   file = NULL,
   overwrite = FALSE,
@@ -13,7 +13,7 @@ designer_use(
 )
 }
 \arguments{
-\item{path}{Destination directory. Defaults to current working directory.}
+\item{path}{Destination directory, for example \code{"."} for the working directory.}
 
 \item{template}{One of \code{"pdf"} or \code{"html"}.}
 
@@ -21,7 +21,7 @@ designer_use(
 
 \item{overwrite}{If \code{TRUE}, replace an existing starter file.}
 
-\item{local_assets}{If \code{TRUE}, also copy the fonts, CSL file and style sets
+\item{local_assets}{If \code{TRUE}, also copy the fonts and style sets
 into the destination directory for local editing.}
 }
 \value{
@@ -29,6 +29,12 @@ Invisibly returns the starter path.
 }
 \description{
 Creates a small starter R Markdown file. Package defaults already know where
-the bundled fonts, CSL and style sets live, so project-local copies are only
+the bundled fonts and style sets live, so project-local copies are only
 needed for users who want to edit those assets.
+}
+\examples{
+dir <- file.path(tempdir(), "my-paper")
+designer_use(dir)
+list.files(dir)
+unlink(dir, recursive = TRUE)
 }

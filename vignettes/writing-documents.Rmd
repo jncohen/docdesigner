@@ -1,0 +1,208 @@
+---
+title: "2. Writing a document"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{2. Writing a document}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+A docdesigner document is an ordinary R Markdown file. This chapter covers
+the two things you write: the **header**, which describes the document, and
+the **body**, where a few elements are set in ways worth knowing about. The
+same material is in the help page `?docdesigner_yaml`.
+
+## The header
+
+Fields are of two kinds. *Document fields* sit at the left margin and say
+what the document is: its title, authors, abstract. *Format options* sit
+under `docdesigner::pdf_document:` and say how this render should be set.
+
+```yaml
+---
+title: "Divorce and Net Worth"
+subtitle: "Evidence from the 2022 Survey of Consumer Finances"
+author:
+  - name: "First Author"
+    dept: "Department of Sociology"
+    inst: "Queens College, CUNY"
+    address: "65-30 Kissena Blvd, Queens, NY 11367"
+    email: "first.author@example.edu"
+    web: "example.edu/~first"
+  - name: "Second Author"
+date: "December 2026"
+abstract: |
+  One paragraph that states the question, the data and the finding.
+keywords:
+  - household finance
+  - divorce
+kicker: "Research Brief"
+warning: "DRAFT IN PROGRESS: DO NOT CIRCULATE"
+acknowledgements: |
+  I thank the department's workshop for comments.
+bibliography: references.bib
+output:
+  docdesigner::pdf_document:
+    style: methods
+    title_layout: page
+    doublespace: true
+---
+```
+
+Only `title` and the `output:` block are needed. Add a field when the
+document needs it.
+
+### Document fields
+
+| Field | What it does |
+|:----------------------|:----------------------------------------------------------------------|
+| `title` | The title. |
+| `subtitle` | A second line under the title. |
+| `author` | A name, or a list of people (see below). |
+| `date` | Any text. `` `r knitr::inline_expr("format(Sys.Date(), '%B %d, %Y')")` `` prints today's date. |
+| `abstract` | The abstract. Every style prints it. |
+| `keywords` | A list, printed with the abstract in styles that show keywords. |
+| `kicker` | The small label above the title. Replaces the style's own (such as "Policy Brief" in `policy` or "Research Article" in `sociology`), adds one to a style without, and `kicker: ""` removes it. |
+| `warning` | A line set between two rules, such as "DRAFT IN PROGRESS: DO NOT CIRCULATE". `warning: auto` prints a "Review draft" line with the git version and date. |
+| `acknowledgements` | A paragraph or more of thanks. `acknowledgments` also works. |
+| `bibliography` | A `.bib` file of references. |
+| `csl` | A citation style file. Without one, pandoc's default author-date style is used. |
+| `toc` | `true` adds a table of contents. |
+
+The thesis fields (`degree`, `institution`, `committee`, `signatures`,
+`copyright`) are described in *Particular documents*.
+
+### Authors
+
+`author` is a plain string, or a list of people. Each person may have:
+
+| Key | Meaning |
+|---|---|
+| `name` | Printed in the byline. Several authors are stacked. |
+| `dept`, `inst` | Department and institution. |
+| `address` | Postal address. |
+| `email`, `web` | Printed as links. |
+| `corresponding` | `true` marks the corresponding author. |
+| `orcid` | Accepted, but not printed yet. |
+
+One author gets a **contact block**: name, department and institution,
+address, email and web. It is the author marked `corresponding: true`, or
+otherwise the first author who has an `address`, `email` or `web`.
+
+### Format options
+
+These go under `docdesigner::pdf_document:`.
+
+| Option | What it does |
+|:----------------------|:----------------------------------------------------------------------|
+| `style` | A style name from `designer_styles()`, or the path to a style folder. The default is `minimal`. |
+| `title_layout` | `header` sets the title block at the top of page 1. `page` gives the title and abstract a page of their own. `thesis` sets a thesis title page and front matter. Without this option the style decides; every style but the two thesis styles uses `header`. |
+| `doublespace` | `true` double-spaces the body text, as for a manuscript under review. Titles, headings, tables, captions, footnotes and code stay single-spaced. |
+| `markup` | Turns the draft markup of the `review` style on or off for one render. See *Particular documents*. |
+| `version` | The version printed in the page stamp of the `review` style. |
+| `changes_since` | The version that changebars compare against in the `review` style. |
+
+Options of `rmarkdown::pdf_document()`, such as `keep_tex: true`, are passed
+through. Two are set by docdesigner and cannot be changed in the header: the
+LaTeX engine is always `xelatex`, and section numbering comes from the style.
+
+### Where the title-page material goes
+
+With `title_layout: page`, the contact block, the warning and the
+acknowledgements stack at the foot of the title page, in that order.
+
+With `title_layout: header`, the warning sits above the title, and the
+contact details and acknowledgements become an unnumbered note at the foot of
+page 1.
+
+## The body
+
+Write the body in Markdown, with R code chunks where you need them. The style
+sets headings, paragraphs, quotations, lists, code and notes; there is
+nothing to configure. A few elements behave in ways you should know.
+
+### Headings
+
+`#` is a section, `##` a subsection, `###` a sub-subsection. Whether sections
+are numbered is the style's decision. In the thesis styles each `#` is a
+chapter and starts a new page.
+
+### Tables
+
+Write tables in Markdown, or produce them from R with `knitr::kable()`.
+
+- **A short, simple table is kept whole.** It sits where it falls if it fits
+  on the page; otherwise it moves to the top of the next page while the text
+  carries on, as in a journal.
+- **A long table, or one whose cells hold wrapped text, breaks across
+  pages** where it has to.
+- Rules, shading and the caption are set by the style.
+
+Because a table can move, refer to it by number ("Table 2"), not as "the
+table below".
+
+**In two-column styles (`compact`, `weekly`, `bulletin`) every table is
+placed by LaTeX**, and the limits are tighter:
+
+- A table that fits one column stays in the column. A wider one spans both
+  columns and moves to the top of the next page that has room.
+- A table is never split. One taller than a page runs off the bottom. Keep
+  tables short, or split them yourself.
+- Column widths are not kept. Text in cells does not wrap, so a long cell
+  widens the whole table. Keep cell text short.
+
+For long or wide tables, use a single-column style.
+
+### Figures
+
+A figure with a caption is numbered and may move to the top of a page, like a
+table. Give a plot a caption with the chunk option `fig.cap`:
+
+````markdown
+`r ''````{r wealth, echo = FALSE, fig.cap = "Median net worth by marital history."}
+plot(pressure)
+```
+````
+
+A plot with no caption is not a figure: it stays exactly where it is written.
+If it does not fit in the space left on the page, it goes to the next page
+and leaves the rest of this one blank. Give a plot a caption, or make it
+smaller with `fig.height`, to avoid that.
+
+### Notes and citations
+
+`^[A note.]` writes a footnote. Cite with `[@key]` or `@key` from the file
+named in `bibliography:`; the reference list is set at the end of the
+document, or under a heading you place last, such as `# References`.
+
+### Callouts
+
+A callout is a boxed or ruled passage with an optional title:
+
+```markdown
+::: {.callout title="Key finding"}
+Divorced households hold less than half the median net worth of married
+ones.
+:::
+```
+
+Every style sets callouts; how they look is the style's choice.
+
+### Margin tags
+
+In the `review` style, a tag such as `[[VERIFY]]` or `[[TODO: add the 2019
+wave]]` prints in the margin beside its line. In every other style a tag
+prints in the text as typed, so remove tags before the final render. *Particular
+documents* lists them.
+
+### Code
+
+Code chunks and their output are set in the style's monospace face, with
+syntax highlighting. Long code lines do not wrap; in a two-column style they
+can run past the column, so keep them short or hide the code with
+`echo = FALSE`.
+
+## Web output
+
+`docdesigner::html` writes plain HTML for pasting into WordPress or another
+content system. Styles do not apply to it. See *Particular documents*.

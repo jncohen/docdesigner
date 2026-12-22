@@ -2,8 +2,8 @@
 # The structured, authoritative ASA-tradition look (American Sociological
 # Review / American Journal of Social Research family): a single wide-measure
 # column of Times-family serif, a strict three-level heading hierarchy
-# (centred bold caps -> flush-left bold italic -> run-in bold italic with a
-# trailing period), a small-caps run-in labelled abstract, ASA table
+# (centered bold caps -> flush-left bold italic -> run-in bold italic with a
+# trailing period), a small-caps run-in labeled abstract, ASA table
 # conventions (title above, notes below), hanging-indent references, and a
 # near-monochrome palette.
 #
@@ -15,8 +15,8 @@
 id: sociology
 label: Sociology
 description: >
-  Modelled on ASA journals: a flush-left title, capital section headings, a
-  small-caps abstract label and no colour.
+  Modeled on ASA journals: a flush-left title, capital section headings, a
+  small-caps abstract label and no color.
 
 # ---- page (asymmetric margins measured from the models) --------------------
 # firstpage padding 92/108/84 px; body 84/108/84; title 128/108/84 (px/96 = in).
@@ -38,7 +38,7 @@ typography.justification: justified
 typography.microtype: true
 typography.label: Arial                # round 2
 
-# ---- colour (essentially monochrome; accent = links/rules only) -----------
+# ---- color (essentially monochrome; accent = links/rules only) -----------
 color.text: "#1C1A19"                  # round 2
 color.accent: "#1C1A19"                # 2026-10 review
 color.muted: "#5E5A58"                 # round 2
@@ -49,7 +49,7 @@ links.color: accent
 headings.number_sections: false
 headings.run_in: [h3]                  # h3 typeset run-in with the paragraph
 # h1 = # Level-1 heads ("INTRODUCTION", "Results", "References"):
-#      centred, bold, ALL CAPS, near-black.
+#      centered, bold, ALL CAPS, near-black.
 headings.h1.scale: 0.95                # round 2
 headings.h1.weight: bold
 headings.h1.align: left                # round 2
@@ -73,7 +73,7 @@ headings.h1.rule.position: above       # round 2
 headings.h1.rule.weight: hairline      # round 2
 headings.h1.rule.color: rule           # round 2
 
-# ---- title (centred caps head, centred small-caps byline, run-in abstract) -
+# ---- title (centered caps head, centered small-caps byline, run-in abstract) -
 title.layout: header
 title.align: left                      # round 2
 title.scale: 2                         # round 2
@@ -106,7 +106,7 @@ table.row_stretch: 1.1
 table.caption.position: above          # table titles above (notes below: content)
 
 # ---- quotes / code ---------------------------------------------------------
-quote.style: normal                    # block quotations indented, not italicised
+quote.style: normal                    # block quotations indented, not italicized
 quote.indent: md
 code.highlight: none
 

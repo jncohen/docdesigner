@@ -11,19 +11,19 @@ back into docdesigner.
 This is a **print** design, not a responsive web page. Design for a
 single fixed page width (see `page.margin` below), not a fluid layout.
 
-## Colour
+## Color
 
 Exactly these roles exist. Do not introduce more distinct hues than
 this list allows.
 
-- **accent**: Primary identifying colour. Headings, the title, rules, and links unless overridden. Every style must set this.
-- **accent2**: Optional secondary accent. Nullable -- most shipped styles leave it unset. Use sparingly if at all; this is not a second primary colour.
-- **text**: Body text colour. Every style must set this.
+- **accent**: Primary identifying color. Headings, the title, rules, and links unless overridden. Every style must set this.
+- **accent2**: Optional secondary accent. Nullable -- most shipped styles leave it unset. Use sparingly if at all; this is not a second primary color.
+- **text**: Body text color. Every style must set this.
 - **muted**: Secondary text: byline, date, captions, muted labels. Every style must set this.
-- **rule**: Colour of hairlines and rules (under headings, under the title).
-- **background**: Page background colour. Nullable -- null means the paper's default (effectively white).
+- **rule**: Color of hairlines and rules (under headings, under the title).
+- **background**: Page background color. Nullable -- null means the paper's default (effectively white).
 - **code_bg**: Fill behind code blocks. Nullable -- null means no fill.
-- **knockout**: Colour of text drawn on top of an accent-filled bar. Defaults to white-on-accent.
+- **knockout**: Color of text drawn on top of an accent-filled bar. Defaults to white-on-accent.
 
 ## Fonts
 
@@ -113,8 +113,8 @@ by hand.
 Three block elements set text apart. Make them distinguishable at a glance:
 if quotes carry a left bar, give the callout a fill or a border instead.
 
-- Quote: indent `none` = 0pt, `sm` = 0.75em, `md` = 1em, `lg` = 1.5em; style `normal` or `italic`; any colour role; optional left accent bar.
-- Callout (the author's key point, with a short title): `filled`, `ruled`, `boxed`, `plain`; a colour role for the bar, border and title; a fill tint of 0-40% of that colour; title case none, upper or smallcaps.
+- Quote: indent `none` = 0pt, `sm` = 0.75em, `md` = 1em, `lg` = 1.5em; style `normal` or `italic`; any color role; optional left accent bar.
+- Callout (the author's key point, with a short title): `filled`, `ruled`, `boxed`, `plain`; a color role for the bar, border and title; a fill tint of 0-40% of that color; title case none, upper or smallcaps.
 - Abstract: label as a heading, run in, or none; optional rule below;
   optional box with a background role.
 
@@ -129,14 +129,14 @@ conventions or the values will not be found:
 - Declare the palette as custom properties on `:root`: `--accent`,
   `--color-text`, `--color-muted`, `--color-background`.
 - The accent is read from `h1 { color }` first and `--accent` only when
-  `h1` sets no colour. If headings are not in the accent colour, let `h1`
-  inherit its colour from `body` and declare `--accent`.
+  `h1` sets no color. If headings are not in the accent color, let `h1`
+  inherit its color from `body` and declare `--accent`.
 - Give `body` a `font-size` in px and a unitless `line-height`; give each
   heading a `font-size` in px, a `font-weight` and, if used, `text-transform`.
 - Name fonts by family (`font-family: "Source Serif 4", serif`).
 
 The import never reads layout: title layout, margins, columns, running
-heads, rules and colour roles are set by hand from the design. A
+heads, rules and color roles are set by hand from the design. A
 stylesheet page listing every token value by name makes that step
 mechanical.
 
@@ -151,7 +151,7 @@ a style a markup style. Each is off by default.
 - `markup.line_numbers`: Number every nth line in the outer margin, restarting on each page. 0: off.
 - `markup.paragraph_numbers`: Number body paragraphs continuously in the inner margin (¶n), so a note made on one printout finds its paragraph in the next.
 - `markup.flags`: [[TODO]], [[CITE]], [[WEAK]], [[CUT]], [[CHECK]], [[FIX]], [[VERIFY]], [[FACT]], [[RECOMPUTE]] and [[QUESTION]] in the text print as margin tags, with [[V]], [[C]], [[F]], [[N]] and [[Q]] as short forms; [[TAG: words]] also keeps the words inline in markup.flag_color.
-- `markup.flag_color`: Colour role for margin tags and the words a tag keeps inline.
+- `markup.flag_color`: Color role for margin tags and the words a tag keeps inline.
 - `markup.cite_keys`: Print each citation's bibliography key in small muted type after it.
 - `markup.map`: Open the body with a map of the argument: each heading to this depth, with its words and starting page. 0: off.
 - `markup.claim_check`: Flag [[LABEL?]] beside a heading of fewer than four words: a label where a claim belongs. Advisory.
@@ -171,7 +171,7 @@ A markup style follows different rules from a publication style:
   hyphenation keep line breaks, and so line numbers, stable between
   printouts.
 - **The tags belong to the engine.** `[[V]]`, `[[C]]`, `[[TODO]]` and the
-  rest are fixed. A style switches them on (`markup.flags`) and colours
+  rest are fixed. A style switches them on (`markup.flags`) and colors
   them (`markup.flag_color`); it cannot add or rename one.
 
 ## Explicitly out of bounds
@@ -213,7 +213,7 @@ docdesigner::designer_import_html(
 docdesigner::designer_validate_style("your-style-id")
 ```
 
-The import extracts colour, font, and type-scale values mechanically.
+The import extracts color, font, and type-scale values mechanically.
 It does not set `title.layout` or any other structural token -- those
 are still your call, informed by which archetype you designed toward
 above. `?docdesigner::designer_import_html` lists exactly

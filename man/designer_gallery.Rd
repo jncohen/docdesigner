@@ -4,11 +4,7 @@
 \alias{designer_gallery}
 \title{Write a local style gallery}
 \usage{
-designer_gallery(
-  output_dir = "rendered-examples/gallery",
-  file = "style-gallery.html",
-  open = interactive()
-)
+designer_gallery(output_dir, file = "style-gallery.html", open = interactive())
 }
 \arguments{
 \item{output_dir}{Directory where the gallery HTML should be written.}
@@ -24,4 +20,8 @@ The gallery path, invisibly.
 Creates a small HTML page that lists the installed PDF styles with color
 swatches and style metadata. This is a local browsing aid; it does not
 require a website.
+}
+\examples{
+out <- designer_gallery(tempfile("gallery-"), open = FALSE)
+basename(out)
 }

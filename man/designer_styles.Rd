@@ -15,3 +15,9 @@ Prints each style under its set, with its description wrapped to the
 console width. The value is an ordinary data frame (columns \code{style},
 \code{label}, \code{description}, \code{set}); \code{as.data.frame()} drops the printing.
 }
+\examples{
+designer_styles()
+
+# The same information as an ordinary data frame
+head(as.data.frame(designer_styles())[, c("style", "set")])
+}

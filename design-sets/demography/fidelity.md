@@ -2,7 +2,7 @@
 
 Rebuilt 2026-07-17 from the demography design models.
 Validates clean against `schema.yml` (0 errors; the prior 6 are resolved —
-see bottom). Categories: **exact** (renders as modelled today), **approximated**
+see bottom). Categories: **exact** (renders as modeled today), **approximated**
 (right token, coarser than the model), **declared-inert** (valid token, but
 `status: new`/`port` — validates, not yet rendered by the engine), **not
 expressible** (needs new schema vocabulary).
@@ -13,7 +13,7 @@ expressible** (needs new schema vocabulary).
 - Palette: text `#1B1B18`, accent `#2A4B6E` (links + rules only), muted
   `#6A6862`, rule `#C9C6BC`.
 - Asymmetric margins (top 1.0 / bottom 0.875 / sides 1.375 in), single column.
-- Centred small-caps section heads (h1/h2), near-black not accent; italic h3.
+- Centered small-caps section heads (h1/h2), near-black not accent; italic h3.
 - Title layout journal, flush-left title at scale 1.9, italic subtitle,
   author byline in text ink.
 - Booktabs table, row stretch 1.15, bold header; plain (unhighlighted) code.
@@ -23,7 +23,7 @@ expressible** (needs new schema vocabulary).
 - **Paragraph indent** `lg` (1.5em) for the model's 1.4em first-line indent —
   nearest scale step.
 - **Abstract inset** `indent: md` for a ~0.42in inset from both margins — the
-  indent scale tops out below the modelled inset.
+  indent scale tops out below the modeled inset.
 - **Table/figure caption** `label_style: italic` + `caption.position: above`
   for the model's small-caps label + italic caption text (see declared-inert).
 
@@ -36,7 +36,7 @@ expressible** (needs new schema vocabulary).
 - `figure.caption.*`, `table.caption.position` — `status: new`.
 
 Note: `headings.h*.case: smallcaps` and `headings.h*.align: center` are
-`status: impl` (wired in 1.0.3), so the centred small-caps section heads are
+`status: impl` (wired in 1.0.3), so the centered small-caps section heads are
 expected to render — confirm by eye, since `verify-tokens.R` checks margins,
 fonts, and columns but not heading case.
 
@@ -48,7 +48,7 @@ fonts, and columns but not heading case.
   `status: new`). Same class of gap as `planning/PACKAGE-CHANGES.md`'s Economist
   running-header band. The continuation-page head (page · surname) is applied
   throughout as the approximation.
-- **True drop-folio** (folio bottom-centre on the opener, migrating to the top
+- **True drop-folio** (folio bottom-center on the opener, migrating to the top
   running head on later pages) — the engine applies one running-head scheme to
   all pages.
 - **Author affiliation styling** ("Meridian University", italic muted, under the

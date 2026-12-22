@@ -1,8 +1,8 @@
 ---
-title: "Creating a style"
+title: "5. Creating a style"
 output: rmarkdown::html_vignette
 vignette: >
-  %\VignetteIndexEntry{Creating a style}
+  %\VignetteIndexEntry{5. Creating a style}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 ---
@@ -11,6 +11,27 @@ vignette: >
 knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
 library(docdesigner)
 tokens <- designer_tokens()
+# A Markdown pipe table with set relative column widths (in dashes), so
+# long cells wrap in their own column instead of crowding the others.
+pipe_table <- function(df, widths, align = rep("l", ncol(df))) {
+  dash <- function(w, a) switch(a, l = paste0(":", strrep("-", w)),
+                                r = paste0(strrep("-", w), ":"),
+                                c = paste0(":", strrep("-", w), ":"))
+  cells <- vapply(df, function(x) gsub("|", "\\|", as.character(x), fixed = TRUE),
+                  character(nrow(df)))
+  cells <- matrix(cells, nrow = nrow(df))
+  c("", paste("|", paste(names(df), collapse = " | "), "|"),
+    paste0("|", paste(mapply(dash, widths, align), collapse = "|"), "|"),
+    apply(cells, 1, function(r) paste("|", paste(r, collapse = " | "), "|")), "")
+}
+# Show a token default as it is written in format.yml.
+yaml_default <- function(d, allowed) {
+  d <- ifelse(is.na(d), "", d)
+  d <- ifelse(d %in% c("TRUE", "FALSE"), tolower(d), d)
+  ifelse(grepl("hex", allowed) & grepl("^[0-9A-Fa-f]{6}$", d), paste0("#", d), d)
+}
+# Set LaTeX command names in notes as code, so they print rather than run.
+code_tex <- function(x) gsub("(\\\\[A-Za-z]+)", "`\\1`", x)
 ```
 
 A docdesigner style is one file, `format.yml`, that lists design decisions
@@ -19,13 +40,13 @@ so on. The engine turns those tokens into LaTeX. You never write LaTeX, and a
 style cannot break a document: every token is checked against a schema with
 fixed types, bounds and named steps.
 
-This guide assumes you design a style with an AI assistant. You decide what
+This chapter assumes you design a style with an AI assistant. You decide what
 the style is for and judge every page. The assistant writes the file, checks
 it and renders it. The split plays to each side: an assistant writes valid
 tokens quickly once it has the vocabulary, and a person sees at a glance
 whether a page works.
 
-The guide covers the workflow, the context to give the assistant, the rules
+The chapter covers the workflow, the context to give the assistant, the rules
 for setting tokens, the principles that separate a good style from a merely
 valid one, and markup styles for drafts. It closes with the full token
 reference. Everything after the workflow is background for both of you: for
@@ -49,7 +70,8 @@ you, to judge the result; for the assistant, to produce it.
 ```r
 # 1. The context folder, built around the style you will start from.
 #    Name two or three other styles to show the assistant the range.
-designer_ai_context("my-context", from = "policy", examples = c("economist", "minimal"))
+designer_ai_context("my-context", from = "policy",
+                    examples = c("weekly", "minimal"))
 ```
 
 A first message to the assistant can be as short as this:
@@ -65,13 +87,15 @@ point:
 ```r
 # Copy the nearest shipped style. complete = FALSE copies only the tokens
 # that style declares, so the draft stays short and every line is a choice.
-designer_new_style("my-brief", from = "policy", path = ".", complete = FALSE)
+designer_new_style("my-brief", from = "policy", path = ".",
+                   complete = FALSE)
 
 # Errors must be fixed. Warnings flag risky combinations.
 designer_validate_style("my-brief")
 
 # Render any document with the draft by pointing at its folder.
-rmarkdown::render("paper.Rmd", output_format = docdesigner::pdf_document(style = "my-brief"))
+rmarkdown::render("paper.Rmd",
+  output_format = docdesigner::pdf_document(style = "my-brief"))
 ```
 
 ```sh
@@ -103,14 +127,14 @@ the installed package, so they match the version you render with. Write the
 folder again after updating docdesigner.
 
 | File | Also available as | What it gives the assistant |
-|:--|:--|:--|
+|:------------------------|:----------------------------|:------------------------------------------------|
 | `AI-INSTRUCTIONS.md` | | How to work: what to ask you first, the loop, the validator's cross-token rules, and the mistakes assistants make most. Load it first. |
-| `brief.md` | `designer_design_brief()` | The hard constraints: colour roles, fonts, named steps, the type scale, title layouts, markup styles. |
+| `brief.md` | `designer_design_brief()` | The hard constraints: color roles, fonts, named steps, the type scale, title layouts, markup styles. |
 | `tokens.csv` | `designer_tokens()` | Every key that exists, with its allowed values, default and status. The commonest failure is an invented key. |
 | `examples/*.yml` | `designer_new_style()` | Shipped styles with their authors' comments. An assistant imitates what it sees, so show it reasoned files. |
 | `specimen.md` | | A test document with every element a style sets. |
 | `check-style.R` | | The loop as one script: validate, render, write each page as a PNG. Needs the pdftools package for the images. |
-| This article | [the website](https://jncohen.github.io/docdesigner/articles/creating-styles.html) | What makes a style good, not just valid. The brief says what is allowed; this says what works. |
+| This chapter | [the website](https://jncohen.github.io/docdesigner/articles/creating-styles.html) | What makes a style good, not just valid. The brief says what is allowed; this says what works. |
 | Your model pages | | Screenshots or PDF pages of what the style should resemble. The single most useful input when imitating a publication. |
 
 How you hand these over depends on the assistant.
@@ -159,8 +183,8 @@ that line; adding the same key again further down is a YAML error.
 1. **Declare only what differs.** Every token has a default. A style that
    restates defaults freezes them: when the engine's default improves, your
    style will not follow.
-2. **Hex colours live only under `color.*`.** Everywhere else a token names a
-   colour *role*: `accent`, `accent2`, `text`, `muted`, `rule`, `background`,
+2. **Hex colors live only under `color.*`.** Everywhere else a token names a
+   color *role*: `accent`, `accent2`, `text`, `muted`, `rule`, `background`,
    `code_bg` or `knockout`. Change the palette in one place and every element
    that uses a role follows. Quote hex values (`"#0B5E55"`); unquoted, YAML can
    read some of them as numbers.
@@ -182,11 +206,11 @@ that line; adding the same key again further down is a YAML error.
 
 The validator also applies cross-token rules:
 
-```{r rules, echo = FALSE}
+```{r rules, echo = FALSE, results = "asis"}
 rules <- yaml::read_yaml(system.file("engine", "schema.yml", package = "docdesigner"))$rules
-knitr::kable(data.frame(Rule = vapply(rules, `[[`, "", "id"),
-                        Meaning = vapply(rules, `[[`, "", "doc")),
-             format = "pipe")
+cat(pipe_table(data.frame(Rule = paste0("`", vapply(rules, `[[`, "", "id"), "`"),
+                          Meaning = vapply(rules, `[[`, "", "doc")),
+               c(26, 74)), sep = "\n")
 ```
 
 ## Structure versus look
@@ -194,19 +218,22 @@ knitr::kable(data.frame(Rule = vapply(rules, `[[`, "", "id"),
 Two kinds of decision go into a page, and docdesigner keeps them apart.
 
 **Structure** is what goes where. `title.layout` is the main structural
-token: `header` sets the title block at the head of the first page, and `page`
-gives the title and abstract a page of their own. `page.columns` (one or two)
-is the other. Because structure varies by occasion as much as by style, the
+token: `header` sets the title block at the head of the first page, `page`
+gives the title and abstract a page of their own, and `thesis` sets a thesis
+title page and front matter. `page.columns` (one or two) is the other. Because structure varies by occasion as much as by style, the
 title layout can also be chosen per document with
 `pdf_document(title_layout = "page")`.
 
-**Look** is everything else: faces, sizes, colours, rules, spacing, and how
+The validator warns about margins wider than 1.25in, except under the
+`thesis` layout, where colleges set the binding margin.
+
+**Look** is everything else: faces, sizes, colors, rules, spacing, and how
 each element (title, abstract, headings, quotes, callouts, tables, captions,
-running heads) is treated. Look tokens apply in every layout. A centred
-small-caps title with a short rule is centred, small-caps and ruled whether it
+running heads) is treated. Look tokens apply in every layout. A centered
+small-caps title with a short rule is centered, small-caps and ruled whether it
 opens page 1 or stands on a title page.
 
-Design the look once and check it in both layouts.
+Design the look once and check it in the `header` and `page` layouts.
 
 ## Block elements
 
@@ -214,7 +241,7 @@ Three elements set text apart from the body, and a style should make them
 distinguishable at a glance.
 
 | Element | Written as | Tokens | Use it for |
-|:--|:--|:--|:--|
+|:----------------|:------------------------------------|:--------------------|:----------------------------|
 | Block quote | `> text` | `quote.*` | Someone else's words |
 | Callout | `::: {.callout title="..."}` | `callout.*` | The author's own key point |
 | Abstract | `abstract:` in the YAML header | `title.abstract.*` | The summary |
@@ -223,8 +250,8 @@ distinguishable at a glance.
 `boxed` (a border round a tint) or `plain` (indented text under a title). If
 the style's quotes already carry a left bar, do not give callouts one too:
 readers will take the two for the same thing. The shipped styles show the
-pattern. atlantic, economist, modern and nature rule their quotes and fill
-their callouts; methods, which boxes its abstract, boxes its callouts to
+pattern. `feature`, `weekly`, `modern` and `compact` rule their quotes and fill
+their callouts; `methods`, which boxes its abstract, boxes its callouts to
 match.
 
 # Principles of good style
@@ -263,7 +290,7 @@ its own spacing whatever this token says.
 ## Hierarchy: few signals, used consistently
 
 A reader should be able to tell a section from a subsection without reading
-the words. Use the fewest signals that achieve it: size, weight, case, colour,
+the words. Use the fewest signals that achieve it: size, weight, case, color,
 rules, numbering. Two or three distinct heading levels are enough for almost
 any paper.
 
@@ -271,20 +298,20 @@ any paper.
   to 1.2, `h3` at the body size. Large jumps look like a poster.
 - Change one signal per level where possible. If `h2` is bold, `h3` can be
   bold italic or small capitals at the same size.
-- Do not repeat a signal for two different jobs. If the accent colour marks
-  headings, a link in the same colour reads as a heading fragment.
+- Do not repeat a signal for two different jobs. If the accent color marks
+  headings, a link in the same color reads as a heading fragment.
 
-## Colour: one accent, used sparingly
+## Color: one accent, used sparingly
 
-Most good document designs use near-black text, one grey for secondary
+Most good document designs use near-black text, one gray for secondary
 material, and a single accent. The accent carries meaning only while it is
 rare: put it on the title rule, the section numbers or headings, links, and
 callouts, and nowhere else. A second accent (`color.accent2`) is for data
 graphics that need two series, not for decoration.
 
 Check contrast. Body text needs a contrast ratio of at least 4.5 to 1 against
-the page (WCAG AA), and so does any coloured text a reader must read, such as
-captions in `muted` or links in `accent`. A light grey that looks refined on a
+the page (WCAG AA), and so does any colored text a reader must read, such as
+captions in `muted` or links in `accent`. A light gray that looks refined on a
 screen often fails on paper.
 
 ```{r contrast}
@@ -338,8 +365,8 @@ who reads the document and how, then choose.
 ## Only the page is evidence
 
 A token can be correct in `format.yml`, correct in the resolved spec, and
-still wrong on the page. Look at every page of a realistic render, in both
-title layouts, before you share a style. In particular check:
+still wrong on the page. Look at every page of a realistic render, in the
+`header` and `page` layouts, before you share a style. In particular check:
 
 - a two-line title, and a long author line;
 - a table wider than half the measure, in a two-column style;
@@ -360,21 +387,22 @@ designer_ai_context("my-context", from = "review")
 The `markup.*` tokens make a style a markup style. Each is off by default, so
 no publication style shows them.
 
-```{r markup-tokens, echo = FALSE}
+```{r markup-tokens, echo = FALSE, results = "asis"}
 mk <- tokens[grepl("^markup[.]", tokens$key), ]
-knitr::kable(data.frame(Token = paste0("`", mk$key, "`"),
-                        Default = ifelse(is.na(mk$default), "", mk$default),
-                        Effect = gsub("|", "\\|", mk$doc, fixed = TRUE)),
-             format = "pipe", row.names = FALSE)
+cat(pipe_table(data.frame(Token = paste0("`", mk$key, "`"),
+                          Default = yaml_default(mk$default, mk$allowed),
+                          Effect = code_tex(mk$doc)),
+               c(30, 10, 60)), sep = "\n")
 ```
 
 A markup style answers to different rules from a publication style.
 
 - **One column.** Line numbers, paragraph numbers, tags and changebars live in
   the margins. The validator warns when a markup style sets two columns.
-- **A wide outer margin.** It is where the reader writes. Any `markup.*`
-  token lifts the 1.25in margin cap, and `page.margins.outer` may go to 3.5in;
-  `review` uses 3in. One-sided pages (`page.twoside: false`) keep it on the
+- **A wide outer margin.** It is where the reader writes. Once a style turns
+  on a markup feature, the validator's 1.25in limit no longer applies to
+  `page.margins.outer`, which may go to 3.5in; `review` uses 3in. The limit
+  still applies to the other three margins. One-sided pages (`page.twoside: false`) keep it on the
   right of every page.
 - **Nothing floats.** With `markup.floats: false` a table or figure stays
   beside the text that discusses it, so a note about one finds the other.
@@ -382,8 +410,8 @@ A markup style answers to different rules from a publication style.
   hyphenation keep each line break, and so each line number, the same from
   one printout to the next.
 - **The tags belong to the engine.** `[[V]]`, `[[C]]`, `[[TODO]]` and the rest
-  are fixed; the README lists them. A style switches them on with
-  `markup.flags` and colours them with `markup.flag_color`, but cannot add or
+  are fixed; *Particular documents* lists them. A style switches them on with
+  `markup.flags` and colors them with `markup.flag_color`, but cannot add or
   rename one.
 
 A writer can turn one feature off for one printout without a second style:
@@ -398,8 +426,8 @@ numbers on a page that opens with a figure.
 The simplest way to share a style is the folder: anyone can render with
 `pdf_document(style = "path/to/folder")`. To ship several styles together, put them in
 a set: a folder holding `set.yml` and `styles/<id>/format.yml` for each style.
-Fonts a style needs go in `styles/<id>/assets/fonts/` or the set's own
-`assets/fonts/`.
+Fonts go in an `assets/fonts/` folder, either inside the style's own folder
+or at the top of the set.
 
 ```yaml
 # set.yml
@@ -418,7 +446,7 @@ set with the same id as a core style takes precedence, with a warning.
 
 Every token the engine knows, generated from the schema when this page was
 built. **Allowed** gives the legal values: a list of names, a numeric range,
-a colour role, or a hex colour. **Status** says whether the engine renders it
+a color role, or a hex color. **Status** says whether the engine renders it
 today.
 
 ```{r reference, echo = FALSE, results = "asis"}
@@ -432,13 +460,14 @@ for (g in order) {
   t <- tokens[tokens$group == g, ]
   if (!nrow(t)) next
   cat("\n## `", g, "`\n\n", sep = "")
-  tab <- data.frame(
-    Token = paste0("`", t$key, "`"),
-    Allowed = gsub("|", "\\|", t$allowed, fixed = TRUE),
-    Default = ifelse(is.na(t$default), "", t$default),
-    Status = t$status,
-    Notes = gsub("|", "\\|", t$doc, fixed = TRUE))
-  print(knitr::kable(tab, format = "pipe", row.names = FALSE))
-  cat("\n")
+  # One entry per token: names are too long, and notes too long, for a
+  # five-column table on a page.
+  def <- yaml_default(t$default, t$allowed)
+  facts <- paste0(
+    ifelse(nzchar(t$allowed), paste0("*Allowed:* ", t$allowed, ". "), ""),
+    ifelse(nzchar(def), paste0("*Default:* `", def, "`. "), ""),
+    "*Status:* ", t$status, ".")
+  notes <- ifelse(nzchar(t$doc), paste0("\n\n    ", code_tex(t$doc)), "")
+  cat(paste0("`", t$key, "`\n:   ", facts, notes, "\n"), sep = "\n")
 }
 ```

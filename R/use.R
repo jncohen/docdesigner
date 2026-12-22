@@ -1,18 +1,23 @@
 #' Start a docdesigner document
 #'
 #' Creates a small starter R Markdown file. Package defaults already know where
-#' the bundled fonts, CSL and style sets live, so project-local copies are only
+#' the bundled fonts and style sets live, so project-local copies are only
 #' needed for users who want to edit those assets.
 #'
-#' @param path Destination directory. Defaults to current working directory.
+#' @param path Destination directory, for example `"."` for the working directory.
 #' @param template One of `"pdf"` or `"html"`.
 #' @param file Optional output filename. Defaults to `<template>.Rmd`.
 #' @param overwrite If `TRUE`, replace an existing starter file.
-#' @param local_assets If `TRUE`, also copy the fonts, CSL file and style sets
+#' @param local_assets If `TRUE`, also copy the fonts and style sets
 #'   into the destination directory for local editing.
 #' @return Invisibly returns the starter path.
+#' @examples
+#' dir <- file.path(tempdir(), "my-paper")
+#' designer_use(dir)
+#' list.files(dir)
+#' unlink(dir, recursive = TRUE)
 #' @export
-designer_use <- function(path = ".",
+designer_use <- function(path,
                          template = c("pdf", "html"),
                          file = NULL,
                          overwrite = FALSE,
@@ -62,20 +67,29 @@ designer_use <- function(path = ".",
 
 #' Update local docdesigner assets
 #'
-#' Refreshes editable local copies of the fonts, CSL file and style sets. Most projects do not need local assets; use this only when a
-#' project deliberately keeps editable or frozen copies.
+#' Refreshes a project's own copies of the fonts and style sets, made with
+#' `designer_use(local_assets = TRUE)`. Most projects use the files inside the
+#' package and do not need it.
 #'
-#' @param path Destination directory.
+#' @param path Destination directory, for example `"."` for the working directory.
 #' @param source `"installed"` copies assets from the installed package;
 #'   `"github"` downloads assets from the repository.
-#' @param branch GitHub branch or tag when `source = "github"`.
-#' @param overwrite Whether to replace existing local files.
+#' @param branch GitHub branch or tag to download when `source = "github"`.
+#'   The default is the tag of the installed version, so the files match the
+#'   package.
+#' @param overwrite If `TRUE`, replace existing local files. The default keeps
+#'   them, so that edits are not lost.
 #' @return Invisibly returns `path`.
+#' @examples
+#' dir <- file.path(tempdir(), "local-assets")
+#' designer_update_assets(dir)
+#' list.files(dir)
+#' unlink(dir, recursive = TRUE)
 #' @export
-designer_update_templates <- function(path = ".",
-                                      source = c("installed", "github"),
-                                      branch = "main",
-                                      overwrite = TRUE) {
+designer_update_assets <- function(path,
+                                   source = c("installed", "github"),
+                                   branch = paste0("v", utils::packageVersion("docdesigner")),
+                                   overwrite = FALSE) {
   source <- match.arg(source)
   path <- normalizePath(path, winslash = "/", mustWork = FALSE)
   dir.create(path, recursive = TRUE, showWarnings = FALSE)
@@ -87,18 +101,15 @@ designer_update_templates <- function(path = ".",
   }
 
   message("")
-  message("Updated local docdesigner assets in: ", path)
+  message("Local docdesigner assets are in: ", path)
   message("")
   message("Most documents can keep short YAML and use bundled package assets.")
-  message("To use the local citation style, add to the YAML:")
-  message("  csl: default.csl")
 
   invisible(path)
 }
 
 copy_local_assets <- function(path, overwrite = FALSE) {
   fonts_src <- dd_fonts_dir()
-  csl_src <- dd_csl()
   sets_src <- dd_pkg_file("sets")
 
   copy_one <- function(src, dst) {
@@ -107,6 +118,10 @@ copy_local_assets <- function(path, overwrite = FALSE) {
       return(invisible(FALSE))
     }
     if (dir.exists(src)) {
+      if (!isTRUE(overwrite) && length(list.files(dst))) {
+        message("Skipped: ", dst, "  (use overwrite = TRUE to replace)")
+        return(invisible(FALSE))
+      }
       dir.create(dst, recursive = TRUE, showWarnings = FALSE)
       entries <- list.files(src, all.files = TRUE, no.. = TRUE,
                             full.names = TRUE)
@@ -132,13 +147,12 @@ copy_local_assets <- function(path, overwrite = FALSE) {
   }
 
   copy_one(fonts_src, file.path(path, "fonts"))
-  copy_one(csl_src, file.path(path, "default.csl"))
   copy_one(sets_src, file.path(path, "sets"))
 
   invisible(path)
 }
 
-download_github_assets <- function(path, branch = "main", overwrite = TRUE) {
+download_github_assets <- function(path, branch, overwrite = FALSE) {
   base <- paste0("https://raw.githubusercontent.com/jncohen/docdesigner/",
                  branch, "/")
   download_one <- function(remote, local) {
@@ -153,7 +167,6 @@ download_github_assets <- function(path, branch = "main", overwrite = TRUE) {
     invisible(TRUE)
   }
 
-  download_one("inst/csl/default.csl", file.path(path, "default.csl"))
   # Engine defaults are derived from schema.yml; there has been no
   # defaults.yml since the token engine landed, and requesting it 404'd and
   # aborted the whole refresh before any font or style was fetched.

@@ -9,6 +9,9 @@
 #' @param checklist If `TRUE`, write a short publishing checklist.
 #' @param body_only If `TRUE`, keep only the HTML body content.
 #' @return An R Markdown output format.
+#' @examplesIf rmarkdown::pandoc_available()
+#' fmt <- html()
+#' class(fmt)
 #' @export
 html <- function(...,
                  assets = TRUE,

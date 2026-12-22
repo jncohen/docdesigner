@@ -1,10 +1,10 @@
-# docdesigner style — humanities
+# docdesigner style: humanities
 # The unhurried look of a university-press humanities essay (Critical Inquiry /
 # a scholarly book chapter): a single narrow column of oldstyle EB Garamond set
-# with generous leading, a centred small-caps display title over a short
+# with generous leading, a centered small-caps display title over a short
 # ornamental rule, an italic subtitle, a small-caps incipit on the opening
 # paragraph, real footnotes below a short separator rule, block quotations
-# without quote marks, and no abstract. Colour is nearly absent — a single deep
+# without quote marks, and no abstract. Color is nearly absent: a single deep
 # sepia accent for footnote markers and links.
 #
 # Rebuilt 2026-07-18 from the token-faithful model set
@@ -15,8 +15,8 @@
 id: humanities
 label: Humanities
 description: >
-  Modelled on university-press essays: EB Garamond with oldstyle figures, a
-  centred small-caps title and generous leading.
+  Modeled on university-press essays: EB Garamond with oldstyle figures, a
+  centered small-caps title and generous leading.
 
 # ---- page (asymmetric margins measured from the models) --------------------
 # firstpage padding 108/150/84 px; body 84/150/84; title 150/150/96 (÷96 = in).
@@ -39,24 +39,24 @@ typography.justification: justified
 typography.numbers: oldstyle          # oldstyle figures in running prose
 typography.microtype: true
 
-# ---- colour (near-absent; single deep sepia accent) -----------------------
+# ---- color (near-absent; single deep sepia accent) -----------------------
 color.text: "#211E18"                 # warm near-black on a faintly warm page
-color.accent: "#5A3A2E"               # deep sepia-brown — footnote marks + links
+color.accent: "#5A3A2E"               # deep sepia-brown: footnote marks + links
 color.muted: "#6E6553"                 # 2026-10 design review
-color.rule: "#B7AE97"                 # warm grey ornamental / separator rules
+color.rule: "#B7AE97"                 # warm gray ornamental / separator rules
 links.color: accent
 
-# ---- headings (centred small-caps section; italic sub-heads) --------------
+# ---- headings (centered small-caps section; italic sub-heads) --------------
 headings.number_sections: false
 headings.run_in: [h3]                 # h3 typeset run-in with the paragraph
-# h1 = # sections: centred small-caps, near-black, body-sized.
+# h1 = # sections: centered small-caps, near-black, body-sized.
 headings.h1.scale: 1.1                 # 2026-10 design review
 headings.h1.weight: bold              # model is 500; bundled EB Garamond ships
                                       # Regular/Bold only, medium -> bold
 headings.h1.case: smallcaps
 headings.h1.align: center
 headings.h1.color: text
-# h2 = ## subsections: centred italic, near-black.
+# h2 = ## subsections: centered italic, near-black.
 headings.h2.scale: 1.0
 headings.h2.weight: bold
 headings.h2.style: italic
@@ -69,7 +69,7 @@ headings.h3.style: italic
 headings.h3.color: text
 headings.h4.color: text               # else falls through to the accent default
 
-# ---- title (ESSAY archetype: centred small-caps display, short rule) ------
+# ---- title (ESSAY archetype: centered small-caps display, short rule) ------
 title.layout: header
 title.align: center
 title.case: smallcaps
@@ -78,7 +78,7 @@ title.color: text
 title.subtitle.style: italic
 title.rule.position: below
 title.rule.weight: hairline
-title.rule.length: 0.5625             # 54px centred rule on the opener
+title.rule.length: 0.5625             # 54px centered rule on the opener
 title.rule.color: rule
 title.byline.color: text              # author name in text ink, not muted
 title.abstract.show: true              # 2026-10 review
@@ -102,8 +102,8 @@ table.style: booktabs
 code.highlight: none
 
 # ---- running head / folio -------------------------------------------------
-# Running title top-centred (small-caps) on continuation pages; folio
-# bottom-centred. Suppress the default right-slot folio and the footer rule.
+# Running title top-centered (small-caps) on continuation pages; folio
+# bottom-centered. Suppress the default right-slot folio and the footer rule.
 header_footer.header.center: runningtitle
 header_footer.header.rule: false
 header_footer.footer.center: page

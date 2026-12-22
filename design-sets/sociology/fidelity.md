@@ -2,7 +2,7 @@
 
 Rebuilt 2026-07-18 from the sociology design models.
 Validates clean against `schema.yml` (0 errors; the prior 6 are resolved — see
-bottom). Categories: **exact** (renders as modelled today), **approximated**
+bottom). Categories: **exact** (renders as modeled today), **approximated**
 (right token, coarser than the model), **declared-inert** (valid token, but
 `status: new`/`port` — validates, not yet rendered by the engine), **not
 expressible** (needs new schema vocabulary). The stylesheet is the explicit
@@ -13,18 +13,18 @@ in = px/96, pt = px*0.75).
 - Typeface XITS body/heading (bundled Times-metrics serif), Fira Code mono;
   base 11pt; line-height 1.6 (loose); justified; microtype on.
 - Palette: text `#1A1A1A`, accent `#333333` (links only), muted `#555555`,
-  rule `#111111`. Effectively colourless — the identity is its restraint.
+  rule `#111111`. Effectively colorless — the identity is its restraint.
 - Asymmetric margins (top 0.958 / bottom 0.875 / sides 1.125 in), single column.
-- Heading hierarchy (all `status: impl`, wired 1.0.3): h1 centred bold ALL CAPS
+- Heading hierarchy (all `status: impl`, wired 1.0.3): h1 centered bold ALL CAPS
   near-black; h2 flush-left bold italic; h3 bold italic (run-in — see inert).
   Unnumbered (`number_sections: false`).
-- Title: centred (`title.align: center`), byline in small caps and text ink,
-  abstract run-in labelled (`label_style: runin`) at 0.9× — the small-caps
+- Title: centered (`title.align: center`), byline in small caps and text ink,
+  abstract run-in labeled (`label_style: runin`) at 0.9× — the small-caps
   "Abstract" runs in with the first line exactly as the opener shows.
 - Booktabs tables with a **regular** (non-bold) header — the ASA column-head
   convention (model `th` weight 400); code unhighlighted (`none`).
 - Block quotations set roman and indented (`quote.style: normal`), not
-  italicised — matches the body-page blockquote.
+  italicized — matches the body-page blockquote.
 
 ## Approximated
 - **Paragraph indent** `lg` (1.5em) for the models' `text-indent: 1.5em`
@@ -37,11 +37,11 @@ in = px/96, pt = px*0.75).
   inset (~2.3em at 15px); the scale tops out at `lg` = 1.5em, so any step
   under-insets. `md` chosen to match the demography cousin.
 - **Quote inset** `quote.indent: md` for the body-page blockquote's 38px
-  each-side margin (~2.5em) — coarser than modelled, same scale ceiling.
+  each-side margin (~2.5em) — coarser than modeled, same scale ceiling.
 - **Heading / title scales** all set at the models' measured ratios (heads
   ~15px on ~15px body → 1.0; title 22px → 1.5). The standalone title-page model
   sets the title one step larger (24px); the opener's 22px governs here.
-- **Title colour** left at the `text` default (models render `#111`, i.e.
+- **Title color** left at the `text` default (models render `#111`, i.e.
   near-black — indistinguishable from text ink at this contrast).
 
 ## Declared-inert (valid, awaiting engine wiring)
@@ -49,10 +49,10 @@ in = px/96, pt = px*0.75).
   run-in with the paragraph ("Data and sample. text follows…"); until run-in is
   wired it renders as a standalone bold-italic h3.
 - `title.layout: journal`, `title.case: upper`, `title.byline.case: smallcaps`
-  — `status: port`. The centred journal front matter, the ALL-CAPS title, and
+  — `status: port`. The centered journal front matter, the ALL-CAPS title, and
   the small-caps byline degrade until those ports land; `title.align`,
   `.byline.color`, `.abstract.label_style`, `.abstract.size` are `impl` and
-  render today, so the centred run-in-abstract opener is largely faithful now.
+  render today, so the centered run-in-abstract opener is largely faithful now.
 - `header_footer.first_page: header` — carries the opener's page-1 running head
   (the firstpage model shows a top running head). `status: new`.
 - `figure.caption.position: above`, `figure.caption.color: text`,
@@ -71,7 +71,7 @@ in = px/96, pt = px*0.75).
   opener pattern (`header.left: runningtitle`, `header.right: page`) and the
   verso alternate is lost. Were the verso pattern used, `header.right: surname`
   renders the **full** author name, whereas the model shows a bare surname.
-- **Duplicate footer folio** — every model page also prints a centred folio in
+- **Duplicate footer folio** — every model page also prints a centered folio in
   the footer. With the folio already in the head, the default footer folio is
   suppressed (`footer.right: none`, `footer.rule: false`) to avoid a second one.
 - **Masthead / issue line** — the title page's "…· 61(3) · 2026" volume/issue
@@ -91,7 +91,7 @@ in = px/96, pt = px*0.75).
 | Was | Fix |
 |---|---|
 | `headings.h3.run_in: true` (no per-level `run_in` key) | → `headings.run_in: [h3]` (top-level list) |
-| `title.byline.align: center` (no such key) | dropped → global `title.align: center` centres the byline |
+| `title.byline.align: center` (no such key) | dropped → global `title.align: center` centers the byline |
 | `table.notes.position: below` (no such key) | dropped → table notes-below not expressible (content) |
 | `references.style: hanging` (no `references.*` namespace) | dropped → hanging references not expressible (CSL) |
 | `quote.style: roman` (enum is normal/italic) | → `quote.style: normal` |

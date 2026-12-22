@@ -1,8 +1,8 @@
-# docdesigner style — modern (until 2026-10 named minimal)
+# docdesigner style: modern (until 2026-10 named minimal)
 # The clean, modern preprint of the arXiv tradition: a single wide-measure
 # column of Source Serif 4, numbered accent section heads in the same face, a
 # flush-left accent title over a heavy accent rule, a run-in abstract, and a
-# near-monochrome palette whose one colour — a muted ink-blue — carries the
+# near-monochrome palette whose one color, a muted ink-blue, carries the
 # title rule, section numbers, headings, and links.
 #
 # Rebuilt 2026-07-18 from the token-faithful model set
@@ -32,19 +32,19 @@ typography.base_size: 10.5pt         # style sheet; body specimen renders 14px
 typography.line_height: 1.15         # tight arXiv leading
 typography.mono_scale: 0.9           # firstpage code note: Fira Code at 0.9
 
-# ---- colour (near-monochrome + one muted ink-blue accent) -------------------
+# ---- color (near-monochrome + one muted ink-blue accent) -------------------
 color.text:    "#1A1A1A"             # near-black body ink
-color.accent:  "#244A7A"            # muted ink-blue — title, heads, numbers, links
+color.accent:  "#244A7A"            # muted ink-blue: title, heads, numbers, links
 color.muted:   "#6B6B6B"            # bylines, captions, running head
 color.rule:    "#C9C9C9"            # hairline rules / head separator
 color.code_bg: "#F6F7F9"            # light code panel (see declared-inert)
 
-# ---- headings (numbered; accent is the default heading colour) --------------
+# ---- headings (numbered; accent is the default heading color) --------------
 headings.number_sections: true       # "1  Introduction", numbers in accent
 headings.h1.scale: 1.5               # section: 21px on 14px base
 headings.h2.scale: 1.15              # subsection: 16px
 headings.h3.scale: 0.95              # sub-subsection: 13px
-# weight bold and colour accent are the schema defaults — inherited.
+# weight bold and color accent are the schema defaults.
 
 # ---- title (flush-left accent title over a heavy accent rule) ---------------
 title.layout: header
@@ -60,21 +60,21 @@ paragraph.indent: md                 # ~1.25em first-line indent
 paragraph.spacing: none              # indent OR space, not both
 
 # ---- code (light panel with a hairline border) ------------------------------
-code.background: code_bg             # role -> color.code_bg (status new)
-code.border: true                    # 1px panel border (status new)
+code.background: code_bg             # role -> color.code_bg
+code.border: true                    # 1px panel border
 
 # ---- quotes (accent rule at the left, muted text) ---------------------------
-quote.rule: true                     # vertical accent rule (status new)
-quote.color: muted                   # style-sheet blockquote is muted (status new)
+quote.rule: true                     # vertical accent rule
+quote.color: muted                   # style-sheet blockquote is muted
 
 # ---- running head + folio ---------------------------------------------------
 # Continuation pages carry a running head (short title left, surnames right)
-# with a hairline separator; the folio sits bottom-centre on every page. Page 1
+# with a hairline separator; the folio sits bottom-center on every page. Page 1
 # stays plain (no head) via the default first_page.
 header_footer.header.left:   runningtitle
 header_footer.header.right:  surname     # renders full author name; model shows surnames
 header_footer.header.rule:   true
-header_footer.footer.center: page        # centred folio
+header_footer.footer.center: page        # centered folio
 header_footer.footer.right:  none        # else the default `page` duplicates the folio
 header_footer.footer.rule:   false
 header_footer.first_page: none         # 2026-10 review

@@ -15,7 +15,7 @@ Character vector of Markdown lines, invisibly if \code{path} is given.
 }
 \description{
 Generates a Markdown document that states docdesigner's token vocabulary
-as hard design constraints: the colour roles, the bundled fonts, the named
+as hard design constraints: the color roles, the bundled fonts, the named
 scale steps (space, rule weight, margin, width), the bounded type scale,
 and the \code{title.layout} structures. Give this to whoever designs a new
 style, before they start, so the result is something
@@ -26,4 +26,8 @@ merely resembles one.
 This is generated from \code{inst/engine/schema.yml}, not hand-maintained, so
 it cannot drift from what the engine actually accepts the way a
 hand-written brief would as the schema evolves.
+}
+\examples{
+brief <- designer_design_brief()
+head(brief, 12)
 }

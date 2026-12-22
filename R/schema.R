@@ -59,7 +59,7 @@ dd_assign_path <- function(l, path, value) {
 }
 
 #' Expand a flat dotted-key style file into a nested token list
-#' @keywords internal
+#' @noRd
 dd_expand_dotted <- function(x) {
   out <- list()
   for (k in names(x)) {
@@ -110,14 +110,14 @@ dd_check_value <- function(key, value, spec, schema, known_fonts) {
       bad(paste0("must be one of: ", paste(spec$values, collapse = ", "),
                  " (got '", value, "')")),
     role = if (!as.character(value) %in% schema$roles)
-      bad(paste0("must name a colour role: ", paste(schema$roles, collapse = ", "),
+      bad(paste0("must name a color role: ", paste(schema$roles, collapse = ", "),
                  " (got '", value, "'). Hex values belong under color.*")),
     # Defer to dd_hex(), the engine's own coercion, so the validator accepts
     # exactly what renders -- an unquoted 333333 included -- and gives the
-    # same "quote it" advice for a colour YAML mangled into a number.
+    # same "quote it" advice for a color YAML mangled into a number.
     hex = tryCatch({ dd_hex(value); NULL },
                    error = function(e) bad(if (is.numeric(value)) conditionMessage(e) else
-                     paste0("must be a 6-digit hex colour (got '", value, "')"))),
+                     paste0("must be a 6-digit hex color (got '", value, "')"))),
     bool = if (!is.logical(value) || length(value) != 1L)
       bad("must be true or false"),
     int = {
@@ -162,6 +162,8 @@ dd_check_value <- function(key, value, spec, schema, known_fonts) {
 #'
 #' @param style A style id, a style directory, or a path to a `format.yml`.
 #' @return A data frame of issues, invisibly. Printed as a report.
+#' @examples
+#' designer_validate_style("modern")
 #' @export
 designer_validate_style <- function(style) {
   schema <- dd_schema()
@@ -287,7 +289,7 @@ designer_validate_style <- function(style) {
 }
 
 #' @param x A `docdesigner_validation` object from `designer_validate_style()`.
-#' @param verbose List every not-yet-implemented token instead of summarising.
+#' @param verbose List every not-yet-implemented token instead of summarizing.
 #' @param ... Unused; present for S3 `print` compatibility.
 #' @rdname designer_validate_style
 #' @export
@@ -299,7 +301,7 @@ print.docdesigner_validation <- function(x, verbose = FALSE, ...) {
   }
   # Errors and warnings are per-token and actionable. `info` is a bulk
   # statement about the engine's maturity, not about this style -- a complete
-  # scaffold generates ~90 of them. Summarise unless asked.
+  # scaffold generates ~90 of them. Summarize unless asked.
   for (sev in c("error", "warning")) {
     rows <- x[x$severity == sev, , drop = FALSE]
     if (!nrow(rows)) next
@@ -328,7 +330,18 @@ print.docdesigner_validation <- function(x, verbose = FALSE, ...) {
 
 #' The token vocabulary as a data frame
 #'
+#' Every token the engine knows: the complete list of keys a `format.yml` may
+#' use. The columns are `key`; `type`; `allowed` (named values, a numeric
+#' range, a color role or a hex color); `default`; `status` (`impl` renders,
+#' `new` validates but is not yet rendered, `deprecated` still works and names
+#' its replacement); and `doc`, a note on its use. [docdesigner_tokens] lists
+#' the same tokens grouped by element.
+#'
 #' @return One row per token: key, type, allowed values, default, status.
+#' @examples
+#' tokens <- designer_tokens()
+#' nrow(tokens)
+#' head(tokens)
 #' @export
 designer_tokens <- function() {
   schema <- dd_schema()
