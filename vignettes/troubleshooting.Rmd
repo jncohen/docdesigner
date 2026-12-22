@@ -65,10 +65,6 @@ Check that:
 lost their indentation, usually after pasting from a PDF, so R Markdown used
 its default format. Restore the indentation shown in *Getting started*.
 
-**`'pdf' is not an exported object from 'namespace:docdesigner'`.** The format
-was renamed in 0.12.0. Change `docdesigner::pdf:` to
-`docdesigner::pdf_document:` in the header.
-
 **`pdf_document() needs pandoc 3.1.8 or newer`.** Update RStudio, which
 brings a newer pandoc, or install pandoc from <https://pandoc.org>.
 
