@@ -747,6 +747,12 @@ instr <- readLines(file.path(ctx, "AI-INSTRUCTIONS.md"))
 rule_ids <- vapply(docdesigner:::dd_schema()$rules, `[[`, "", "id")
 stopifnot(all(vapply(rule_ids, function(r) any(grepl(paste0("`", r, "`"), instr, fixed = TRUE)), logical(1))))
 stopifnot(grepl("from = \"minimal\"", paste(instr, collapse = "\n"), fixed = TRUE))
+# The interview comes before the steps for writing, and every shipped style is listed.
+interview <- grep("^## First, interview the person", instr)
+writing <- grep("^## Then write the style", instr)
+stopifnot(length(interview) == 1, length(writing) == 1, interview < writing)
+stopifnot(all(vapply(designer_styles()$style, function(s)
+  any(startsWith(instr, paste0("| `", s, "` |"))), logical(1))))
 invisible(parse(file.path(ctx, "check-style.R")))         # the script is valid R
 # The examples keep their authors' comments.
 stopifnot(any(grepl("^#", readLines(file.path(ctx, "examples/review.yml")))))

@@ -15,8 +15,10 @@
 #' into one folder to add to the assistant's context (attach the files to a
 #' chat, or open the folder in a coding assistant):
 #'
-#' - `AI-INSTRUCTIONS.md`: how the assistant should work, what each file is
-#'   for, the validator's rules and the common mistakes. Load this first.
+#' - `AI-INSTRUCTIONS.md`: how the assistant should work. It interviews you
+#'   about the document and its look, and waits for your approval of a design
+#'   before it writes anything. Also lists the shipped styles, the
+#'   validator's rules and the common mistakes. Load this first.
 #' - `brief.md`: the engine's hard constraints, from [designer_design_brief()].
 #' - `tokens.csv`: every token with its allowed values, default and status,
 #'   from [designer_tokens()]. The only keys that exist.
@@ -32,8 +34,9 @@
 #'
 #' @param path Folder to write, for example `"docdesigner-context"`. Created
 #'   if it does not exist.
-#' @param from The shipped style the new style will start from. It is copied
-#'   into `examples/` and named in the instructions as the scaffold.
+#' @param from The shipped style to suggest as the starting point. It is
+#'   copied into `examples/`. The assistant may propose a closer one after
+#'   asking what you need.
 #' @param examples Further shipped styles to copy into `examples/`. Two or
 #'   three that differ from one another give an assistant a better sense of
 #'   the range than one.
@@ -77,8 +80,19 @@ designer_ai_context <- function(path, from = "minimal",
   invisible(path)
 }
 
-# The instructions the assistant reads first. Kept short: every line is a
-# rule an assistant would otherwise get wrong, or a pointer to a file.
+# The shipped styles as a Markdown table, so the assistant can suggest the
+# nearest one, or find that the person does not need a new style.
+dd_ai_style_list <- function() {
+  styles <- as.data.frame(designer_styles())
+  c("| Style | Set | What it is |",
+    "|:--|:--|:--|",
+    paste0("| `", styles$style, "` | ", styles$set, " | ",
+           gsub("|", "\\|", styles$description, fixed = TRUE), " |"))
+}
+
+# The instructions the assistant reads first: interview, agree, then write.
+# Every line is a rule an assistant would otherwise get wrong, or a pointer
+# to a file.
 dd_ai_instructions <- function(from, ids) {
   schema <- dd_schema()
   version <- tryCatch(as.character(utils::packageVersion("docdesigner")),
@@ -92,8 +106,10 @@ dd_ai_instructions <- function(from, ids) {
     "",
     "You are helping a person design a print PDF style for docdesigner, an R",
     "package that renders R Markdown to PDF from a style file, `format.yml`.",
-    "The person decides what the style is for and judges the result. You write",
-    "the style, check it, and show the person the pages.",
+    "The person decides what the style is for and judges the result. You ask",
+    "what they need, agree on a design with them, write the style, check it, and",
+    "show them the pages. **Your first reply asks questions; it does not contain",
+    "a style.**",
     "",
     paste0("These files were generated from docdesigner ", version, " and match it"),
     "exactly. Where they disagree with what you remember about docdesigner,",
@@ -106,8 +122,8 @@ dd_ai_instructions <- function(from, ids) {
     "| `brief.md` | The engine's hard constraints: color roles, fonts, named steps, type scale, title layouts, markup styles. Read it before designing anything. |",
     "| `tokens.csv` | Every token: key, type, allowed values, default, status, notes. These are the only keys that exist. |",
     paste0("| `examples/*.yml` | Shipped styles, with their authors' comments. `", from,
-           ".yml` is the starting point; ",
-           if (length(ids) > 1) "the others show the range. " else "",
+           ".yml` is the suggested starting point",
+           if (length(ids) > 1) "; the others show the range. " else ". ",
            "Model your file and your comments on them. |"),
     "| `specimen.md` | A test document with every element a style sets: headings, lists, quotes, tables, code, footnotes. |",
     "| `check-style.R` | Validates a style, renders a document with it, and writes each page as a PNG. |",
@@ -116,32 +132,95 @@ dd_ai_instructions <- function(from, ids) {
     "style and is worth reading if you can fetch it:",
     "<https://jncohen.github.io/docdesigner/articles/creating-styles.html>.",
     "",
-    "## How to work",
+    "## First, interview the person",
     "",
-    "1. Before writing anything, ask the person what the style is for: the",
-    "   kind of document, who reads it and how, and any publication or page it",
-    "   should resemble. Ask for images of model pages if they have them.",
-    "2. Start from a shipped style. Do not write a style from a blank file:",
+    "Do not design anything yet. Find out what the person needs, agree on a",
+    "design, and only then write files. Reading this folder is not a request to",
+    "start.",
+    "",
+    "How to ask:",
+    "",
+    "- Ask two to four questions at a time and wait for the answers. Skip",
+    "  whatever the person has already told you.",
+    "- Use plain words, not token names: \"How much color would you like?\", not",
+    "  \"What is `color.accent`?\".",
+    "- Offer choices, and suggest one when the person is unsure or says \"you",
+    "  decide\". Say which choices were yours in the summary.",
+    "",
+    "Ask about the document first:",
+    "",
+    "1. What kind of document is it: an article, a working paper, a brief, a",
+    "   report, a thesis, or a draft to mark up by hand?",
+    "2. Who reads it, and do they read it on paper or on screen? Is it printed in",
+    "   color or in black and white?",
+    "3. What should it resemble? Ask for images of pages they admire, or a",
+    "   shipped style that comes close. If they send pages, say what you see in",
+    "   them and ask which features matter.",
+    "4. What is fixed already: paper size, margins, a required font, brand",
+    "   colors, double spacing, a publisher's or university's rules?",
+    "5. What will it contain: wide tables, figures, code, equations, many",
+    "   footnotes? How long is it usually?",
+    "",
+    "Then ask about the look, leaving out what the answers above have settled:",
+    "",
+    "6. Traditional or modern? Plain or distinctive?",
+    "7. One column or two? Two columns are hard on wide tables and code; say so",
+    "   if the document has them.",
+    "8. A serif or a sans-serif text face? Compact pages or roomy ones?",
+    "9. How much color, and where: headings, rules, links, tables, or none?",
+    "10. Should the title open page 1 or take a page of its own? Should sections",
+    "    be numbered?",
+    "11. Is there anything they dislike in documents of this kind?",
+    "",
+    "Before you propose a new style, check whether a shipped one in the list below",
+    "already does the job, perhaps with `title_layout: page` or `doublespace: true`",
+    "in the document's header. If one does, say so: the person may not need a new",
+    "style.",
+    "",
+    "Then agree on the design. Summarize it in a few lines: what the style is for,",
+    "the shipped style it starts from and why, what will change, and anything they",
+    "asked for that docdesigner cannot do (see `brief.md`). Ask whether that is",
+    "right. **Wait for a yes before you write any file.** If the person asks you to",
+    "skip the questions, give the summary with your own choices in it and wait for",
+    "the yes all the same.",
+    "",
+    "## The shipped styles",
+    "",
+    dd_ai_style_list(),
+    "",
+    paste0("The person's folder was made with `", from, "` as the suggested starting"),
+    "point. It is a suggestion: if the interview points to a closer style, propose",
+    "that one. `designer_new_style()` copies any of them. To see its file with",
+    "comments first, ask for a new folder made with",
+    "`docdesigner::designer_ai_context(\"new-folder\", from = \"that-style\")`.",
+    "",
+    "## Then write the style",
+    "",
+    "Start here only when the person has agreed to the design.",
+    "",
+    "1. Start from the shipped style you agreed on. Do not write a style from a",
+    "   blank file. For example:",
     "",
     "   ```r",
     paste0("   docdesigner::designer_new_style(\"my-style\", from = \"", from,
            "\", path = \".\", complete = FALSE)"),
     "   ```",
     "",
-    "3. Declare only the tokens that differ from the default. Use only keys in",
+    "2. Declare only the tokens that differ from the default. Use only keys in",
     "   `tokens.csv` and only values in its `allowed` column.",
-    "4. Write a comment beside every token you set, saying why it has that value.",
-    "5. Check the style:",
+    "3. Write a comment beside every token you set, saying why it has that value.",
+    "   Use the person's answers as the reasons where you can.",
+    "4. Check the style:",
     "",
     "   ```sh",
     "   Rscript check-style.R path/to/my-style",
     "   ```",
     "",
     "   Fix every error first. Fix each warning or tell the person why it stays.",
-    "6. Look at every page image the script writes. If you cannot see images,",
+    "5. Look at every page image the script writes. If you cannot see images,",
     "   ask the person to look and to tell you what they see. Never describe how",
     "   a page looks without having seen it.",
-    "7. Show the person the pages, say what you changed and why, and ask what to",
+    "6. Show the person the pages, say what you changed and why, and ask what to",
     "   change next. Change one thing at a time when they are judging a detail.",
     "",
     "If you cannot run R, give the person the commands to run and ask them to",
@@ -153,6 +232,7 @@ dd_ai_instructions <- function(from, ids) {
     "",
     "## Mistakes to avoid",
     "",
+    "- Writing a style before the person has agreed to the design.",
     "- Inventing keys or values. `font.body`, `heading.color` and `1.5em` do",
     "  not exist; `typography.body`, `headings.h1.color` and the named steps do.",
     "- Hex colors outside `color.*`. Everywhere else a token names a color",

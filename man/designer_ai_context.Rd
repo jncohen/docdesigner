@@ -10,8 +10,9 @@ designer_ai_context(path, from = "minimal", examples = NULL, overwrite = FALSE)
 \item{path}{Folder to write, for example \code{"docdesigner-context"}. Created
 if it does not exist.}
 
-\item{from}{The shipped style the new style will start from. It is copied
-into \verb{examples/} and named in the instructions as the scaffold.}
+\item{from}{The shipped style to suggest as the starting point. It is
+copied into \verb{examples/}. The assistant may propose a closer one after
+asking what you need.}
 
 \item{examples}{Further shipped styles to copy into \verb{examples/}. Two or
 three that differ from one another give an assistant a better sense of
@@ -30,8 +31,10 @@ chat, or open the folder in a coding assistant):
 }
 \details{
 \itemize{
-\item \code{AI-INSTRUCTIONS.md}: how the assistant should work, what each file is
-for, the validator's rules and the common mistakes. Load this first.
+\item \code{AI-INSTRUCTIONS.md}: how the assistant should work. It interviews you
+about the document and its look, and waits for your approval of a design
+before it writes anything. Also lists the shipped styles, the
+validator's rules and the common mistakes. Load this first.
 \item \code{brief.md}: the engine's hard constraints, from \code{\link[=designer_design_brief]{designer_design_brief()}}.
 \item \code{tokens.csv}: every token with its allowed values, default and status,
 from \code{\link[=designer_tokens]{designer_tokens()}}. The only keys that exist.

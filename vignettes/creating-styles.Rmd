@@ -41,8 +41,8 @@ style cannot break a document: every token is checked against a schema with
 fixed types, bounds and named steps.
 
 This chapter assumes you design a style with an AI assistant. You decide what
-the style is for and judge every page. The assistant writes the file, checks
-it and renders it. The split plays to each side: an assistant writes valid
+the style is for and judge every page. The assistant asks what you need,
+writes the file, checks it and renders it. The split plays to each side: an assistant writes valid
 tokens quickly once it has the vocabulary, and a person sees at a glance
 whether a page works.
 
@@ -57,19 +57,22 @@ you, to judge the result; for the assistant, to produce it.
 1. **Write a context folder** with `designer_ai_context()`. It gathers the
    files that make an assistant accurate; the next section lists them.
 2. **Give the folder to the assistant**, `AI-INSTRUCTIONS.md` first.
-3. **Say what the style is for**: the kind of document, who reads it and
-   how, and anything it should resemble. Pictures of pages you admire do
-   more than adjectives.
-4. **The assistant drafts.** It copies the nearest shipped style, changes
+3. **Answer its questions.** The assistant interviews you before it designs
+   anything; the questions are below. Pictures of pages you admire do more
+   than adjectives.
+4. **Approve the design.** The assistant summarizes what it will make and
+   which shipped style it starts from, and waits for your yes. It may find
+   that a shipped style already does the job.
+5. **The assistant drafts.** It copies the style you agreed on, changes
    only the tokens that differ, writes a reason beside each, then validates
    and renders with the folder's `check-style.R`.
-5. **You look at the pages** and say what is wrong. Repeat 4 and 5.
-6. **Read the finished `format.yml`.** Every token should carry a reason
+6. **You look at the pages** and say what is wrong. Repeat 5 and 6.
+7. **Read the finished `format.yml`.** Every token should carry a reason
    you agree with. Then share it, as a folder or inside a set.
 
 ```r
-# 1. The context folder, built around the style you will start from.
-#    Name two or three other styles to show the assistant the range.
+# 1. The context folder. `from` suggests a style to start from; leave it out
+#    if you have none in mind. Name two or three others to show the range.
 designer_ai_context("my-context", from = "policy",
                     examples = c("weekly", "minimal"))
 ```
@@ -77,9 +80,42 @@ designer_ai_context("my-context", from = "policy",
 A first message to the assistant can be as short as this:
 
 > Read `AI-INSTRUCTIONS.md` and the files beside it. I want a style for
-> two-page briefs on housing policy, read by city officials on paper and on
-> screen. It should feel authoritative but not academic. I've attached three
-> pages from briefs I like. Start from `policy`.
+> two-page briefs on housing policy.
+
+If you already know more, say it, and the assistant skips those questions:
+
+> The readers are city officials, on paper and on screen. It should feel
+> authoritative but not academic. I've attached three pages from briefs I
+> like. Start from `policy`.
+
+If an assistant starts writing a style without asking anything, tell it to
+follow the interview in `AI-INSTRUCTIONS.md`.
+
+## What the assistant will ask
+
+You need not have an answer to everything. Where you are unsure, the
+assistant suggests one. It helps to think about these beforehand.
+
+About the document:
+
+- What kind of document it is, and how long it usually runs.
+- Who reads it, on paper or on screen, in color or in black and white.
+- What it should resemble: sample pages, or a shipped style that comes close.
+- What is fixed: paper size, margins, a required font, brand colors, double
+  spacing, a publisher's or university's rules.
+- What it contains: wide tables, figures, code, equations, many footnotes.
+
+About the look:
+
+- Traditional or modern, plain or distinctive.
+- One column or two. Two are hard on wide tables and code.
+- A serif or a sans-serif text face; compact pages or roomy ones.
+- How much color, and where.
+- The title at the head of page 1 or on a page of its own; sections numbered
+  or not.
+- Anything you dislike in documents of this kind.
+
+## The commands behind it
 
 The assistant's loop runs four commands. You can run them yourself at any
 point:
@@ -128,7 +164,7 @@ folder again after updating docdesigner.
 
 | File | Also available as | What it gives the assistant |
 |:------------------------|:----------------------------|:------------------------------------------------|
-| `AI-INSTRUCTIONS.md` | | How to work: what to ask you first, the loop, the validator's cross-token rules, and the mistakes assistants make most. Load it first. |
+| `AI-INSTRUCTIONS.md` | | How to work: the questions to ask you and the approval to wait for, the shipped styles, the loop, the validator's cross-token rules, and the mistakes assistants make most. Load it first. |
 | `brief.md` | `designer_design_brief()` | The hard constraints: color roles, fonts, named steps, the type scale, title layouts, markup styles. |
 | `tokens.csv` | `designer_tokens()` | Every key that exists, with its allowed values, default and status. The commonest failure is an invented key. |
 | `examples/*.yml` | `designer_new_style()` | Shipped styles with their authors' comments. An assistant imitates what it sees, so show it reasoned files. |

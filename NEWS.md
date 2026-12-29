@@ -48,7 +48,13 @@ development.
 - `designer_styles()` lists each style under its set with its description
   wrapped beneath it. The value is still a data frame.
 - The installation notes explain the `HTTP error 401 Bad credentials`
-  failure, and the starter document explains YAML indentation.
+  failure.
+- The starter document's header has more fields: subtitle, the author's
+  department, institution and email, date and keywords.
+- **The AI instructions begin with an interview.** The folder written by
+  `designer_ai_context()` now has the assistant ask what the document is for
+  and how it should look, consider the shipped styles, and wait for approval
+  of a design before it writes a style.
 
 ## Styles and markup
 
