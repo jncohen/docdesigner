@@ -1,10 +1,18 @@
 ---
 title: "Document Title"
-author: "Your Name"
+subtitle: "Document Subtitle"
+author:
+  - name: "Your Name"
+    dept: "Your Department"
+    inst: "Your Institution"
+    email: "you@example.edu"
 date: "`r format(Sys.Date(), '%B %d, %Y')`"
 abstract: |
   A short summary of the document. It can continue on a second line,
   indented exactly like the first.
+keywords:
+  - first keyword
+  - second keyword
 output:
   docdesigner::pdf_document:
     style: policy

@@ -51,6 +51,8 @@ shift_headings <- function(x) {
 # longer fence. Knitting the joined document must print them, not run them.
 protect <- function(x) {
   x <- sub("^(`{3,}\\{r)", "`r ''`\\1", x)
+  # The date line of the starter document's header, in Getting started.
+  x <- sub("^date: \"`r ([^`]*)`\"$", "date: \"`r knitr::inline_expr(\"\\1\")`\"", x)
   gsub("`` `r ([^`]*)` ``", "`` `r knitr::inline_expr(\"\\1\")` ``", x)
 }
 

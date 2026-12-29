@@ -92,9 +92,19 @@ The starter's header looks like this:
 ```yaml
 ---
 title: "Document Title"
-author: "Your Name"
+subtitle: "Document Subtitle"
+author:
+  - name: "Your Name"
+    dept: "Your Department"
+    inst: "Your Institution"
+    email: "you@example.edu"
+date: "`r knitr::inline_expr("format(Sys.Date(), '%B %d, %Y')")`"
 abstract: |
-  A short summary of the document.
+  A short summary of the document. It can continue on a second line,
+  indented exactly like the first.
+keywords:
+  - first keyword
+  - second keyword
 output:
   docdesigner::pdf_document:
     style: policy
@@ -111,6 +121,7 @@ meaning:
 
 - `docdesigner::pdf_document:` is indented two spaces under `output:`.
 - `style:` is indented four spaces.
+- Under `author:`, `dept:`, `inst:` and `email:` line up with `name:`.
 - Every line of a multi-line `abstract:` is indented by the same two spaces.
 
 A knit that fails with `Parser error` or `did not find expected key` almost
