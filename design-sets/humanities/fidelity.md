@@ -2,41 +2,41 @@
 
 Rebuilt 2026-07-18 from the humanities design models.
 Validates clean against `schema.yml` (0 errors; the prior 4 are resolved — see
-bottom). Categories: **exact** (renders as modelled today), **approximated**
+bottom). Categories: **exact** (renders as modeled today), **approximated**
 (right token, coarser than the model), **declared-inert** (valid token, but
 `status: new`/`port` — validates, not yet rendered by the engine), **not
 expressible** (needs new schema vocabulary). The stylesheet is the explicit
 token spec sheet; title/firstpage/page are rendered intent (measured in px,
 in = px/96, pt = px*0.75). This style follows the OPENER (`humanities-firstpage`):
-centred small-caps title, italic subtitle, short centred rule, centred byline,
+centered small-caps title, italic subtitle, short centered rule, centered byline,
 no abstract.
 
 ## Exact
 - Typeface EB Garamond body/heading (bundled oldstyle serif), Fira Code mono;
   base 11.5pt; line-height 1.62 (generous); justified; microtype on.
 - Palette: text `#211E18` (warm near-black), accent `#5A3A2E` (deep sepia —
-  footnote markers + links only), muted `#8A7F6B`, rule `#B7AE97` (warm grey).
+  footnote markers + links only), muted `#8A7F6B`, rule `#B7AE97` (warm gray).
   Near-monochrome; the identity is its restraint.
 - Margins top 1.125 / bottom 0.875 / sides 1.25 in (models: sides 1.5625 in;
   capped by the house rule of no margin over 1.25in), single column.
-- Title: centred (`title.align: center`), small-caps (`title.case: smallcaps`),
+- Title: centered (`title.align: center`), small-caps (`title.case: smallcaps`),
   near-black (`title.color: text`) with a hairline rule below
   (`title.rule.position: below`, `weight: hairline`, `length: 0.5625in` = the
-  54px opener rule). Italic subtitle (`title.subtitle.style: italic`). Centred
+  54px opener rule). Italic subtitle (`title.subtitle.style: italic`). Centered
   byline in text ink (`title.byline.color: text`). No abstract
   (`title.abstract.show: false`). `title.case`/`title.align` are impl (1.0.3).
-- Headings: h1 centred small-caps near-black; h2 centred italic; h3 italic
-  lead-in — all body-sized (`scale: 1.0`), colour `text` not accent.
+- Headings: h1 centered small-caps near-black; h2 centered italic; h3 italic
+  lead-in — all body-sized (`scale: 1.0`), color `text` not accent.
   `headings.<h>.case`/`.align`/`.style`/`.color` are impl (1.0.3), so the
-  centred small-caps h1 and centred italic h2 render today.
+  centered small-caps h1 and centered italic h2 render today.
 - Unnumbered sections (`headings.number_sections: false`).
 - Paragraphs separated by first-line indent, no vertical space
   (`paragraph.spacing: none`). Block quotations roman and indented, no quote
   marks (`quote.style: normal`, no `quote.rule`). Booktabs tables; code
   unhighlighted (`none`).
-- Folio bottom-centred (`footer.center: page`), no second folio
+- Folio bottom-centered (`footer.center: page`), no second folio
   (`footer.right: none`), no footer rule (`footer.rule: false`). Running title
-  top-centred on continuation pages (`header.center: runningtitle`), no header
+  top-centered on continuation pages (`header.center: runningtitle`), no header
   rule; the opener carries no running head (default `first_page: plain`).
 
 ## Approximated
@@ -51,8 +51,8 @@ no abstract.
   ships Regular/Bold only; `weight` enum is light/regular/bold, so 500 → bold
   (schema convention; the delicate small-caps/italic heads render heavier than
   the model's medium).
-- **Subtitle colour** left at the `muted` default; the model subtitle is a
-  darker warm grey (`#55503F`) with no matching colour role.
+- **Subtitle color** left at the `muted` default; the model subtitle is a
+  darker warm gray (`#55503F`) with no matching color role.
 - **Quote indent** `md` (1em), matching the stylesheet specimen's 16px inset;
   the body-page block quote is set wider (~44px each side, beyond the `lg`
   ceiling of 1.5em). The stylesheet specimen also shows an alternative
@@ -60,10 +60,10 @@ no abstract.
   plain roman with no rule.
 
 ## Declared-inert (valid, awaiting engine wiring)
-- `title.layout: essay` — `status: port`. The centred book-like essay opener
-  (small-caps title, short rule, italic subtitle, centred byline) is the
-  intended archetype; until the layout port lands it degrades to plain centred
-  front matter, though `title.align`/`case`/`rule.*` already render the centred
+- `title.layout: essay` — `status: port`. The centered book-like essay opener
+  (small-caps title, short rule, italic subtitle, centered byline) is the
+  intended archetype; until the layout port lands it degrades to plain centered
+  front matter, though `title.align`/`case`/`rule.*` already render the centered
   small-caps + rule treatment.
 - `title.case: smallcaps`, `title.byline.color`, `title.abstract.show: false`
   route through `title.layout`/byline ports; `title.case` validates and the
@@ -89,14 +89,14 @@ no abstract.
   models show a plain initial, so `paragraph.drop_cap.lines` is left unset).
 - **Flush opening paragraph** — the first paragraph is set flush (no indent),
   subsequent paragraphs indented; this is LaTeX's default first-paragraph
-  behaviour, not a declarable token.
+  behavior, not a declarable token.
 - **Footnote separator rule** — the short 120px hairline above the note block is
   the default footnote rule; there is no token for its width/position.
-- **Institution / colophon line** — "Meridian University · MMXXVI" centred at
+- **Institution / colophon line** — "Meridian University · MMXXVI" centered at
   the foot of the title page and the small-caps "Meridian University" closing
   the body pages. No institution/colophon token; `title.date` exposes only
   `show`/`color`.
-- **Running-head small caps** — the top-centred running title is small-caps in
+- **Running-head small caps** — the top-centered running title is small-caps in
   the model; `runningtitle` renders it, but its case is not separately
   controllable.
 - **Warm page tint** — the models sit on a faintly warm `#fbfaf6` stock;
@@ -107,6 +107,6 @@ no abstract.
 | Was | Fix |
 |---|---|
 | `title.weight: medium` (no such key; and `medium` not a valid weight) | dropped → title weight (model 500) not expressible; no `title.weight` token |
-| `title.byline.align: center` (no such key) | dropped → global `title.align: center` governs the centred byline; added `title.byline.color: text` |
+| `title.byline.align: center` (no such key) | dropped → global `title.align: center` governs the centered byline; added `title.byline.color: text` |
 | `figure.caption.style: italic` (no such key) | → `figure.caption.label_style: italic` |
 | `quote.marks: none` (no such key) | dropped → no-quote-marks is the default; block quotes carry no marks (`quote.style: normal`) |

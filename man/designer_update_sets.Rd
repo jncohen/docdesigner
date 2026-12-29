@@ -13,5 +13,13 @@ designer_update_sets(set = NULL)
 Invisibly \code{NULL}.
 }
 \description{
-Update installed style sets
+Fetches the current version of each installed set from the repository and
+branch it was installed from, and replaces the local copy. Built-in sets
+are not touched: they change only when the package is updated.
+}
+\examples{
+\dontrun{
+# Needs git and a network connection
+designer_update_sets()
+}
 }

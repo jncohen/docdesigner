@@ -16,7 +16,7 @@ Driven by metadata pdf_document() sets from the markup.* tokens:
 Paragraphs are compared and numbered BEFORE anything is added to them. Only
 paragraphs in the body's own flow are numbered: top-level ones and those in
 divs (callouts), not list items, quotations or table cells, which are part of
-a numbered paragraph's neighbourhood rather than paragraphs of the argument.
+a numbered paragraph's neighborhood rather than paragraphs of the argument.
 The macros are defined by dd_markup_preamble() in R/markup.R.
 --]=]
 

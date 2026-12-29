@@ -14,7 +14,7 @@ designer_validate_style(style)
 
 \item{x}{A \code{docdesigner_validation} object from \code{designer_validate_style()}.}
 
-\item{verbose}{List every not-yet-implemented token instead of summarising.}
+\item{verbose}{List every not-yet-implemented token instead of summarizing.}
 
 \item{...}{Unused; present for S3 \code{print} compatibility.}
 }
@@ -25,4 +25,7 @@ A data frame of issues, invisibly. Printed as a report.
 Reads a flat dotted-key \code{format.yml} and reports unknown keys, bad values,
 and tokens the current engine does not yet implement. Cross-token rules
 (declared in \code{schema.yml} under \verb{rules:}) are reported as warnings.
+}
+\examples{
+designer_validate_style("modern")
 }

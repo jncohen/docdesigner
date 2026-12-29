@@ -42,7 +42,7 @@ headings.h4.scale: 1.0
 headings.h4.weight: bold
 headings.h4.color: text
 
-# Title block: article's centred \LARGE title, not bold; \large byline and date.
+# Title block: article's centered \LARGE title, not bold; \large byline and date.
 title.layout: header
 title.align: center
 title.scale: 1.728
@@ -55,7 +55,7 @@ title.byline.color: text
 title.date.show: true
 title.date.color: text
 title.abstract.label: Abstract
-title.abstract.label_style: heading  # centred bold label over the block
+title.abstract.label_style: heading  # centered bold label over the block
 title.abstract.indent: lg
 title.abstract.size: 0.9             # article's \small
 title.keywords.show: false
@@ -77,7 +77,7 @@ table.caption.position: above
 footnotes.size: 0.8
 code.highlight: tango
 
-# A centred folio at the foot, none on page 1.
+# A centered folio at the foot, none on page 1.
 header_footer.footer.center: page
 header_footer.footer.right: none
 header_footer.footer.rule: false

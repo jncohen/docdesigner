@@ -49,7 +49,7 @@ An ordered list:
 3. Choose the accent.
 
 > A block quotation. It should be distinguishable from body text by indentation,
-> size, or colour, and it should not be confused with a code block.
+> size, or color, and it should not be confused with a code block.
 
 ## Tables
 
@@ -84,7 +84,7 @@ $$
 
 ## Links and long prose
 
-A [link](https://example.org) should take the accent colour. The remainder of
+A [link](https://example.org) should take the accent color. The remainder of
 this section is filler set at length, so that the specimen runs past a single
 page and exposes the running header, the footer, and the page number treatment.
 
@@ -94,7 +94,7 @@ seven of every ten dollars of household net worth, a share that has grown even
 as median wealth has recovered from its post-crisis trough. Decomposing the
 change reveals that most of the gain accrued through asset appreciation rather
 than saving, which implies that the distribution of wealth is now more sensitive
-to asset prices than to household behaviour.
+to asset prices than to household behavior.
 
 This has an uncomfortable corollary. Policies aimed at raising the saving rate
 of households in the bottom half of the distribution operate on a margin that

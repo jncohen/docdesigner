@@ -40,7 +40,7 @@ fetch "$BASE/inst/csl/default.csl"            "$DEST/default.csl"
 
 # --- Style manifests ---
 echo "Fetching styles..."
-for s in atlantic demography economist government humanities methods minimal nature policy ssrn; do
+for s in feature demography weekly government humanities methods minimal compact policy working-paper; do
   mkdir -p "$DEST/styles/$s"
   fetch "$BASE/inst/styles/$s/style.yml" "$DEST/styles/$s/style.yml"
 done

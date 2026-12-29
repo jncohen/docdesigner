@@ -4,18 +4,15 @@
 \alias{designer_ai_context}
 \title{Write a context folder for designing a style with an AI assistant}
 \usage{
-designer_ai_context(
-  path = "docdesigner-context",
-  from = "minimal",
-  examples = NULL,
-  overwrite = FALSE
-)
+designer_ai_context(path, from = "minimal", examples = NULL, overwrite = FALSE)
 }
 \arguments{
-\item{path}{Folder to write. Created if it does not exist.}
+\item{path}{Folder to write, for example \code{"docdesigner-context"}. Created
+if it does not exist.}
 
-\item{from}{The shipped style the new style will start from. It is copied
-into \verb{examples/} and named in the instructions as the scaffold.}
+\item{from}{The shipped style to suggest as the starting point. It is
+copied into \verb{examples/}. The assistant may propose a closer one after
+asking what you need.}
 
 \item{examples}{Further shipped styles to copy into \verb{examples/}. Two or
 three that differ from one another give an assistant a better sense of
@@ -34,8 +31,10 @@ chat, or open the folder in a coding assistant):
 }
 \details{
 \itemize{
-\item \code{AI-INSTRUCTIONS.md}: how the assistant should work, what each file is
-for, the validator's rules and the common mistakes. Load this first.
+\item \code{AI-INSTRUCTIONS.md}: how the assistant should work. It interviews you
+about the document and its look, and waits for your approval of a design
+before it writes anything. Also lists the shipped styles, the
+validator's rules and the common mistakes. Load this first.
 \item \code{brief.md}: the engine's hard constraints, from \code{\link[=designer_design_brief]{designer_design_brief()}}.
 \item \code{tokens.csv}: every token with its allowed values, default and status,
 from \code{\link[=designer_tokens]{designer_tokens()}}. The only keys that exist.
@@ -47,6 +46,14 @@ it and writes each page as a PNG, so the assistant (or you) can look at
 the result. Run \verb{Rscript check-style.R path/to/style}.
 }
 
+When it finishes, it prints a prompt to start the session with.
+
 Everything is generated from the installed package, so it describes the
 version you will render with. Regenerate it after updating docdesigner.
+}
+\examples{
+dir <- file.path(tempdir(), "docdesigner-context")
+designer_ai_context(dir, from = "minimal", examples = "policy")
+list.files(dir)
+unlink(dir, recursive = TRUE)
 }

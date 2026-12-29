@@ -2,7 +2,7 @@
 
 Rebuilt 2026-07-18 from the government design models.
 Validates clean against `schema.yml` (0 errors; the prior 18 are resolved — see
-bottom). Categories: **exact** (renders as modelled today), **approximated**
+bottom). Categories: **exact** (renders as modeled today), **approximated**
 (right token, coarser than the model), **declared-inert** (valid token, but
 `status: new`/`port` — validates, not yet rendered by the engine), **not
 expressible** (needs new schema vocabulary). The stylesheet is the explicit
@@ -17,7 +17,7 @@ in = px/96, pt = px*0.75).
 - Single column, US Letter; margins 1in top/bottom, 1.25in sides (the house
   cap: no margin over 1.25in).
 - Numbered sections (`1.`, `2.`); navy bold h1/h2, near-black bold h3.
-- Flush-left title (`title.align: left`), title colour left at the `text`
+- Flush-left title (`title.align: left`), title color left at the `text`
   default (opener title is near-black `#14181C`), with a navy rule below it
   (`title.rule.position: below`, `.color: accent`, `.weight: thick` — all impl).
 - Roman (non-italic) subtitle deck (`title.subtitle.style: normal`).
@@ -44,7 +44,7 @@ in = px/96, pt = px*0.75).
 - **Zebra stripe** `table.zebra_color: code_bg`, with the `#F2F5F7` tint
   re-homed into the otherwise-unused `color.code_bg` role (code is unhighlighted
   and no code blocks appear, so there is no side effect). No dedicated
-  stripe-colour token exists.
+  stripe-color token exists.
 - **Running head** `header_footer.header.left: runningtitle` structurally
   reproduces the ruled top running line, but renders the document's short title,
   not the model's fixed "Statistical Bulletin" series label (below).
@@ -62,8 +62,8 @@ in = px/96, pt = px*0.75).
   spec sheet lists "caption above"; the body page renders the figure caption
   below. Either way the token is inert until figure captions are wired.
 - `table.zebra_color: code_bg` — `status: new`. The grid borders and bold header
-  render; the zebra body-row tint does not until zebra colour is wired.
-- `color.accent2` (gold) and `color.code_bg` — `status: new` colour roles.
+  render; the zebra body-row tint does not until zebra color is wired.
+- `color.accent2` (gold) and `color.code_bg` — `status: new` color roles.
   They validate; `accent2` has no renderable hook of its own (the gold stripe is
   not expressible), and `code_bg` only feeds the inert `table.zebra_color`.
 
@@ -73,18 +73,18 @@ in = px/96, pt = px*0.75).
   concept and no masthead/agency token; margins are set from the body page and
   the band is dropped. This is the largest single gap.
 - **Gold accent stripe** under the masthead and under the running head.
-  `color.accent2` records the colour, but no token draws a secondary-colour
+  `color.accent2` records the color, but no token draws a secondary-color
   bleed stripe.
 - **Navy table-header fill + white (knockout) header text** — `table.header`
   exposes only `weight`, `case`, `rule_below`; there is no header background or
-  header text-colour token. The header renders as bold text on the grid, not
+  header text-color token. The header renders as bold text on the grid, not
   white-on-navy.
 - **Table source note** — the "Source: …" line below each table. `table` has no
   notes token (`table.caption.position` governs the title, not a footnote).
 - **Tabular / lining figures** in the money columns — `typography.numbers` is
   `lining`/`oldstyle` only; there is no tabular-figures control.
 - **Boxed "Highlights" panel** — the border + tint + navy label-bar around the
-  bulleted highlights. The abstract renders as a plain labelled block; no
+  bulleted highlights. The abstract renders as a plain labeled block; no
   panel/box token exists.
 - **Report-series line** — "Statistical Bulletin · Report 2026-14 · Issued
   July 2026" and the report number. No series / report-number token.
@@ -97,7 +97,7 @@ in = px/96, pt = px*0.75).
   model; the byline uses the body/heading face and there is no per-byline font
   token. (`title.byline.color` muted matches by default.)
 - **Technical-note callout** — the gold-ruled, tinted blockquote on the body
-  page. `quote.rule`/`quote.color` can add a left accent rule and colour, but
+  page. `quote.rule`/`quote.color` can add a left accent rule and color, but
   the gold tint-panel treatment isn't expressible; it degrades to a plain quote.
 
 ## The 18 prior validation errors — resolved

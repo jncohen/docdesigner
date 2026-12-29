@@ -10,5 +10,15 @@ designer_tokens()
 One row per token: key, type, allowed values, default, status.
 }
 \description{
-The token vocabulary as a data frame
+Every token the engine knows: the complete list of keys a \code{format.yml} may
+use. The columns are \code{key}; \code{type}; \code{allowed} (named values, a numeric
+range, a color role or a hex color); \code{default}; \code{status} (\code{impl} renders,
+\code{new} validates but is not yet rendered, \code{deprecated} still works and names
+its replacement); and \code{doc}, a note on its use. \link{docdesigner_tokens} lists
+the same tokens grouped by element.
+}
+\examples{
+tokens <- designer_tokens()
+nrow(tokens)
+head(tokens)
 }

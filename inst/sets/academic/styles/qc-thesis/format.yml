@@ -1,11 +1,11 @@
-# docdesigner style — qc-thesis
+# docdesigner style: qc-thesis
 # The thesis style with the Queens College title page for the MA in Data
 # Analytics and Applied Social Research: the degree and the college filled
 # in, the title in capitals, and a signature block for the committee, which a
 # document can switch off with `signatures: false`.
 #
 # College rules it follows (Graduate Division and College Library): 12pt,
-# double-spaced, a 1.5in left margin, page numbers at the bottom centre, the
+# double-spaced, a 1.5in left margin, page numbers at the bottom center, the
 # title page unnumbered.
 
 id: qc-thesis

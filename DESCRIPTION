@@ -1,29 +1,33 @@
 Package: docdesigner
-Title: Publication-Inspired Templates for Research PDFs and Slides
-Version: 0.11.0
+Title: Designed PDF Styles for 'R Markdown' Documents
+Version: 0.12.0
 Authors@R: c(
-    person("Joseph N.", "Cohen", role = c("aut", "cre"),
+    person("Joseph N.", "Cohen", role = c("aut", "cre", "cph"),
            email = "joseph.cohen@qc.cuny.edu"),
     person("Jacquelyn", "Apostolo", role = "ctb",
-           comment = "alpha testing"),
+           comment = "alpha testing and documentation development"),
     person("Fariha", "Hossain", role = "ctb",
-           comment = "alpha testing"))
-Description: Pandoc/R Markdown templates for research papers, book chapters,
-    reports and briefs. Provides publication-inspired, token-driven
-    style sets so researchers can produce polished, audience-aware PDF output
-    from R and reproduce the look of well-known publications.
+           comment = "alpha testing and documentation development"))
+Description: Provides 'R Markdown' output formats for typeset PDF documents.
+    Authors select a style through a single field in the YAML header, and the
+    package generates the corresponding 'LaTeX'. It includes seventeen styles
+    in two sets, academic and public, and supports the creation and
+    distribution of custom styles.
 License: MIT + file LICENSE
+Copyright: See the file inst/COPYRIGHTS for the fonts and the LaTeX template
+    included with the package.
 URL: https://jncohen.github.io/docdesigner/, https://github.com/jncohen/docdesigner
 BugReports: https://github.com/jncohen/docdesigner/issues
+Depends:
+    R (>= 4.0.0)
 Imports:
     rmarkdown,
     yaml
 Suggests:
     knitr,
-    pkgdown,
     xml2
 VignetteBuilder: knitr
-SystemRequirements: pandoc (>= 3.1.8), XeLaTeX
+SystemRequirements: Pandoc (>= 3.1.8), XeLaTeX
 Encoding: UTF-8
 Config/Needs/website: pkgdown
 Roxygen: list(markdown = TRUE)

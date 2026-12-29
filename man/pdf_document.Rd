@@ -2,7 +2,6 @@
 % Please edit documentation in R/engine.R
 \name{pdf_document}
 \alias{pdf_document}
-\alias{pdf}
 \title{Designed PDF output format}
 \usage{
 pdf_document(
@@ -14,8 +13,6 @@ pdf_document(
   version = NULL,
   changes_since = NULL
 )
-
-pdf(...)
 }
 \arguments{
 \item{...}{Passed to \code{\link[rmarkdown:pdf_document]{rmarkdown::pdf_document()}}.}
@@ -55,11 +52,22 @@ style. Name it in the document's YAML:
 \details{
 \if{html}{\out{<div class="sourceCode yaml">}}\preformatted{output:
   docdesigner::pdf_document:
-    style: nature
+    style: compact
 }\if{html}{\out{</div>}}
+}
+\examples{
+\dontshow{if (rmarkdown::pandoc_available("3.1.8")) withAutoprint(\{ # examplesIf}
+# Building the format needs pandoc but not LaTeX
+fmt <- pdf_document(style = "modern")
+class(fmt)
 
-\code{pdf()} is the format's name before 0.12.0 and still works, with a
-deprecation warning once per session. It will be removed in a later
-release: while it is exported, \code{library(docdesigner)} masks
-\code{\link[grDevices:pdf]{grDevices::pdf()}}, the graphics device that saves plots.
+# Rendering needs XeLaTeX
+if (interactive() && nzchar(Sys.which("xelatex"))) {
+  rmd <- file.path(tempdir(), "example.Rmd")
+  writeLines(c("---", "title: An example", "output:",
+               "  docdesigner::pdf_document:", "    style: modern",
+               "---", "", "Some text."), rmd)
+  rmarkdown::render(rmd)
+}
+\dontshow{\}) # examplesIf}
 }

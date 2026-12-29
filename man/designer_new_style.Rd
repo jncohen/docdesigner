@@ -4,14 +4,15 @@
 \alias{designer_new_style}
 \title{Scaffold a new style}
 \usage{
-designer_new_style(id, from = "minimal", path = ".", complete = TRUE)
+designer_new_style(id, from = "minimal", path, complete = TRUE)
 }
 \arguments{
 \item{id}{New style id.}
 
 \item{from}{Existing style to copy tokens from.}
 
-\item{path}{Destination directory (a style bundle folder is created inside).}
+\item{path}{Destination directory, for example \code{"."} for the working
+directory. A folder named for the style is created inside it.}
 
 \item{complete}{If \code{TRUE} (default), scaffold every token in the schema, one
 flat dotted key per line, as an editable reference. If \code{FALSE}, seed only
@@ -23,4 +24,11 @@ The new style directory, invisibly.
 \description{
 Writes a commented \code{format.yml} starter, seeded from an existing style so you
 change only what differs.
+}
+\examples{
+dir <- tempfile("styles-")
+style <- designer_new_style("my-style", from = "modern", path = dir)
+list.files(style)
+designer_validate_style(style)
+unlink(dir, recursive = TRUE)
 }

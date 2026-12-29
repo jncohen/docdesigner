@@ -1,4 +1,4 @@
-# docdesigner style — thesis
+# docdesigner style: thesis
 # A plain, conservative thesis or dissertation: Times-like type at 12pt,
 # double-spaced, a 1.5in binding margin, numbered chapters that each start a
 # new page, page numbers at the foot, and the thesis title layout (title page,
@@ -77,7 +77,7 @@ table.caption.position: above
 code.highlight: none
 quote.indent: lg
 
-# ---- page numbers: foot centre; front matter i, ii, ... --------------------
+# ---- page numbers: foot center; front matter i, ii, ... --------------------
 header_footer.footer.center: page
 header_footer.footer.right: none
 header_footer.footer.rule: false

@@ -32,9 +32,14 @@ dd_error_digest <- function(msg, n = 3L) {
 #' @param quiet Passed to [rmarkdown::render()].
 #' @return A data frame of results, invisibly: one row per style with its
 #'   status, output path, render time, and any error digest.
+#' @examplesIf interactive() && nzchar(Sys.which("xelatex"))
+#' # Slow: runs XeLaTeX once per style
+#' res <- designer_specimens("modern", output_dir = tempfile("specimens-"),
+#'                           open = FALSE)
+#' res$status
 #' @export
 designer_specimens <- function(styles = NULL,
-                               output_dir = "rendered-examples/specimens",
+                               output_dir,
                                index = TRUE,
                                open = interactive(),
                                quiet = TRUE) {

@@ -9,7 +9,7 @@
 #
 # Usage (renders the INSTALLED package, so install the current source first):
 #   Rscript render-gallery.R
-#   Rscript render-gallery.R nature economist       # a subset of styles
+#   Rscript render-gallery.R compact weekly       # a subset of styles
 #   Rscript render-gallery.R design-sets/policy      # a draft style folder
 #
 # Output: rendered-examples/gallery/docdesigner-specimens.pdf, plus each

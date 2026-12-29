@@ -235,6 +235,11 @@ dd_style_dir <- function(style, prefer_set = NULL) {
 #'
 #' @return A data frame of styles with the set they come from, classed
 #'   `dd_styles` for printing.
+#' @examples
+#' designer_styles()
+#'
+#' # The same information as an ordinary data frame
+#' head(as.data.frame(designer_styles())[, c("style", "set")])
 #' @export
 designer_styles <- function() {
   idx <- dd_style_index()
@@ -274,7 +279,18 @@ as.data.frame.dd_styles <- function(x, ...) {
 }
 
 #' Inspect one style's resolved tokens
+#'
+#' Every token a style renders with. Where the style does not set a token
+#' itself, the value comes from the style it inherits from, and failing that
+#' from the default.
+#'
 #' @param style Style name or path to a style directory.
+#' @return A nested list of the style's tokens, with schema defaults and
+#'   inherited values filled in.
+#' @examples
+#' spec <- designer_style("modern")
+#' spec$typography$body
+#' spec$color$accent
 #' @export
 designer_style <- function(style = "minimal") dd_resolve_style(style)
 
@@ -320,7 +336,7 @@ dd_preamble <- function(s) {
 
   # rmarkdown's pdf_document appends its own `geometry:margin=1in` AFTER our
   # pandoc -V args. geometry lets later options win and `margin` sets all four
-  # sides at once, so that default silently clobbered every per-side value —
+  # sides at once, so that default silently clobbered every per-side value,
   # and page.margin too, which is why every style rendered at 1in regardless of
   # its tokens. This preamble is injected via header-includes, i.e. after
   # \usepackage{geometry}, so \geometry{} here is the last word. The -V args in
@@ -351,7 +367,7 @@ dd_preamble <- function(s) {
   # Label/furniture face (kickers, callout titles, table headers). Loaded by
   # NAME so a style can point at a system grotesque (Arial, Archivo, ...)
   # without bundling it. \IfFontExistsTF guards a missing font, so \ddlabelfont
-  # is always defined and safe to use — it degrades to the body face. A family
+  # is always defined and safe to use; it degrades to the body face. A family
   # the registry knows (TeX Gyre Heros, a bundled face) is loaded by its files.
   if (!is.null(ty$label) && !is.null(reg[[ty$label]])) {
     add(dd_fontspec("\\newfontfamily\\ddlabelfont", ty$label, reg, dirs))
@@ -490,7 +506,7 @@ dd_preamble <- function(s) {
   align_env <- if (identical(ti$align, "center")) "center" else "flushleft"
 
   # pandoc's LaTeX template appends the subtitle to \@title at a fixed \large,
-  # inheriting the title's face and colour -- which is why every title.subtitle.*
+  # inheriting the title's face and color -- which is why every title.subtitle.*
   # token sat at status: port. It defines \subtitle with \providecommand, i.e.
   # only if undefined, and rmarkdown injects this preamble BEFORE that line. So
   # defining \subtitle here pre-empts pandoc's and is what makes the subtitle
@@ -514,7 +530,7 @@ dd_preamble <- function(s) {
 
   # Kicker: a short eyebrow label emitted ABOVE the title, inside \pretitle's
   # alignment environment. Defaults to the sans label face so it reads as
-  # furniture against the serif headline (the economist/government/policy move).
+  # furniture against the serif headline (the weekly/government/policy move).
   #
   # The text is \ddkickertext: the style's title.kicker.text by default, which
   # a document replaces with its own `kicker:` field, or removes with
@@ -532,7 +548,7 @@ dd_preamble <- function(s) {
   kicker_inner <- paste0("{", kfont, dd_size(ksize, round(ksize * 1.2, 1)),
     "\\bfseries\\color{", kick$color %||% "accent", "}", kcased, "\\par}\\vskip0.35em ")
   kicker_tex <- paste0("\\ifx\\ddkickertext\\empty\\else", kicker_inner, "\\fi")
-  # title.rule.position: above sets the rule over the kicker and title (nature's
+  # title.rule.position: above sets the rule over the kicker and title (compact's
   # heavy black rule), below under the title block, both in both places.
   # \titlerule takes [weight]; \rule takes {width}{height}. Build inline rather
   # than reuse dd_rule_tex(), whose output suits titlesec's after-code only.
@@ -540,12 +556,12 @@ dd_preamble <- function(s) {
   rule_tex <- ""
   if (!identical(rpos, "none")) {
     w <- dd_len("rule_weight", ti$rule$weight, "thick")
-    # A short centred rule is a distinct design move from a full-measure one
-    # (atlantic's masthead uses 64px), so title.rule.length overrides \linewidth.
+    # A short centered rule is a distinct design move from a full-measure one
+    # (feature's masthead uses 64px), so title.rule.length overrides \linewidth.
     len <- if (!is.null(ti$rule$length)) paste0(ti$rule$length, "in") else "\\linewidth"
     rule_tex <- paste0("{\\color{", ti$rule$color %||% "rule", "}\\rule{", len, "}{", w, "}}")
   }
-  # Above: inside the alignment environment, so a short rule centres with the
+  # Above: inside the alignment environment, so a short rule centers with the
   # title, then a gap to the kicker or title.
   above_tex <- if (rpos %in% c("above", "both")) paste0(rule_tex, "\\par\\vskip0.6em") else ""
   # With the byline above the title, the kicker moves up with it (below).
@@ -557,7 +573,7 @@ dd_preamble <- function(s) {
       "\\color{", ti$color %||% "text", "}}")
   if (rpos %in% c("below", "both")) {
     # The rule is emitted after \end{center}, i.e. back in ordinary flush-left
-    # mode. A full-measure rule fills the line so it looks centred either way,
+    # mode. A full-measure rule fills the line so it looks centered either way,
     # but a short one would sit at the left margin without this.
     below_tex <- if (identical(align_env, "center")) paste0("\\centerline{", rule_tex, "}") else rule_tex
     add("\\posttitle{\\par\\end{", align_env, "}\\vskip0.3em", below_tex, "\\vskip0.4em}")
@@ -569,15 +585,15 @@ dd_preamble <- function(s) {
   # \subtitle above, and why every title.abstract.* token could sit at
   # status: port. A trivlist gives symmetric margins without pulling in
   # changepage. Three label treatments, because the mockups want three:
-  # demography a run-in small-caps label, nature none at all (a bold
-  # standfirst), atlantic none (it has a deck instead).
+  # demography a run-in small-caps label, compact none at all (a bold
+  # standfirst), feature none (it has a deck instead).
   ab <- ti$abstract
   if (identical(ab$show %||% TRUE, FALSE)) {
     add("\\renewenvironment{abstract}{\\setbox0\\vbox\\bgroup}{\\egroup}")
   } else {
     asize <- round(base * as.numeric(ab$size %||% 0.95), 1)
     aind <- dd_len("indent", ab$indent, "none")
-    # title.abstract.width narrows the block to a width, centred: the same
+    # title.abstract.width narrows the block to a width, centered: the same
     # list margins, computed from the measure instead of an indent step.
     if (!is.null(ab$width)) {
       aind <- paste0("\\dimexpr(\\linewidth-", dd_len("width", ab$width, "text"), ")/2\\relax")
@@ -585,7 +601,7 @@ dd_preamble <- function(s) {
     awt <- if (identical(ab$weight %||% "regular", "bold")) "\\bfseries" else ""
     lab <- ab$label %||% "Abstract"
     lstyle <- ab$label_style %||% "heading"
-    # The heading label honours label_align / label_case / label_color, so it
+    # The heading label honors label_align / label_case / label_color, so it
     # works both plain and as the title of a boxed abstract (methods wants a
     # right-justified, all-caps, accent label inside the panel).
     lalign <- switch(ab$label_align %||% "center",
@@ -634,7 +650,7 @@ dd_preamble <- function(s) {
     add("\\newcommand{\\ddkwline}{}\\newcommand{\\ddkeywords}[1]{}")
   } else {
     add("\\newcommand{\\ddkwline}{\\ifx\\ddkwtext\\empty\\else\\par\\vspace{0.45em}\\noindent",
-        # \textmd around the keywords themselves: in a bold standfirst (nature)
+        # \textmd around the keywords themselves: in a bold standfirst (compact)
         # a bare \mdseries before the label did not survive to the keywords,
         # which came out bold.
         "{\\mdseries\\upshape\\color{text}{\\itshape ", kw$label %||% "Keywords", ":}\\hspace{0.5em}",
@@ -774,8 +790,8 @@ dd_preamble <- function(s) {
   # and \\author commands, rather than by rewriting \\\\title afterwards. That is
   # not a stylistic choice -- rewriting \\\\title uppercases the SUBTITLE too,
   # because pandoc appends the subtitle to \\\\title (see the \\subtitle block
-  # above) and the engine colours it \\color{muted}. Uppercasing that block asks
-  # xcolor for a colour named MUTED and the build dies at \\maketitle. Wrapping
+  # above) and the engine colors it \\color{muted}. Uppercasing that block asks
+  # xcolor for a color named MUTED and the build dies at \\maketitle. Wrapping
   # the setter sees only the clean title text. The engine already had to solve
   # this once, which is what \\ddrtitle upstream is for.
   #
@@ -790,7 +806,7 @@ dd_preamble <- function(s) {
       # "Joseph N. Cohen \\\\ \\emph{Meridian University}" -- and lowercasing the
       # lot rendered the affiliation as "meridian university", which reads as
       # a typo. Small caps over the text as written keeps proper nouns
-      # capitalised, which is the conventional byline look anyway.
+      # capitalized, which is the conventional byline look anyway.
       smallcaps = "\\textsc{#1}",
       NULL)
     if (is.null(inner)) return(invisible(NULL))
@@ -816,10 +832,10 @@ dd_preamble <- function(s) {
   # Float placement. LaTeX's defaults (a float may take at most 70% of a page
   # top, and a page under 50% floats becomes a float-only page) were set for
   # 1980s figures. With short tables and figures both floating, they left
-  # pages holding a table and a figure centred in white space while the text
+  # pages holding a table and a figure centered in white space while the text
   # resumed overleaf. These are the usual journal-class values.
   # A page of floats alone starts at the top, as journals set it; LaTeX's
-  # default centres them, leaving a table adrift mid-page.
+  # default centers them, leaving a table adrift mid-page.
   add("\\makeatletter\\setlength{\\@fptop}{0pt}\\setlength{\\@fpbot}{0pt plus 1fil}",
       "\\setlength{\\@dblfptop}{0pt}\\setlength{\\@dblfpbot}{0pt plus 1fil}\\makeatother")
   add("\\renewcommand{\\topfraction}{0.85}\\renewcommand{\\bottomfraction}{0.6}",
@@ -843,7 +859,7 @@ dd_preamble <- function(s) {
   # The template's CSLReferences sets \itemsep to the CSL style's entry
   # spacing -- usually a whole line -- INSIDE the list's own setup, after any
   # hook at the start of the environment has run, so an earlier
-  # \AtBeginEnvironment fix silently stopped working when pdf() moved to the
+  # \AtBeginEnvironment fix silently stopped working when pdf_document() moved to the
   # package template. Redefining the environment at begin-document, after the
   # template's definition, is the only reliable place.
   add("\\AtBeginDocument{\\ifcsname CSLReferences\\endcsname\\renewenvironment{CSLReferences}[2]",
@@ -853,16 +869,16 @@ dd_preamble <- function(s) {
       "\\setlength{\\itemsep}{0.35\\baselineskip}\\setlength{\\parskip}{0pt}}}{\\end{list}}\\fi}")
 
   # Wrap long code lines so listings never overflow the measure (especially the
-  # narrow two-column body in nature). fvextra augments pandoc's fancyvrb.
+  # narrow two-column body in compact). fvextra augments pandoc's fancyvrb.
   add("\\usepackage{fvextra}")
   add("\\fvset{breaklines=true,breakanywhere=true,breaksymbolleft={}",
       if (isTRUE(s$code$line_numbers)) ",numbers=left,numbersep=6pt" else "", "}")
   # \\fvset governs FANCYVRB environments only. With code.highlight: none pandoc
   # emits LaTeX's built-in `verbatim`, which is not one of them and ignores
   # breaklines entirely -- so long code lines simply ran off the measure. Ten of
-  # the twelve styles set highlight: none, but it was invisible until economist,
+  # the twelve styles set highlight: none, but it was invisible until weekly,
   # whose two columns are narrow enough that the overflow landed on top of the
-  # neighbouring column instead of quietly in the margin.
+  # neighboring column instead of quietly in the margin.
   #
   # Recasting `verbatim` as a fancyvrb Verbatim brings it under \\fvset. Options
   # are left empty on purpose so it inherits whatever \\fvset just set, rather
@@ -932,9 +948,9 @@ dd_preamble <- function(s) {
     if (identical(fc$align, "center")) opts <- c(opts, "justification=centering")
     if (identical(fc$align, "left"))   opts <- c(opts, "justification=raggedright")
     if (length(opts)) add("\\captionsetup[figure]{", paste(opts, collapse = ","), "}")
-    # Table captions take the same label style, size and colour, so a style's
+    # Table captions take the same label style, size and color, so a style's
     # two kinds of caption agree. They are also held to a readable width,
-    # centred over the table: at the full measure, a long caption ran far
+    # centered over the table: at the full measure, a long caption ran far
     # wider than a narrow table and wrapped awkwardly.
     topts <- setdiff(opts, c("justification=raggedright", "justification=centering"))
     add("\\captionsetup[table]{", paste(c(topts, "width=0.85\\linewidth", "justification=centering"),
@@ -945,9 +961,9 @@ dd_preamble <- function(s) {
     #
     # floatrow is the one package here with a real interaction risk -- it and
     # two-column floats do not get along. That risk is closed by construction
-    # rather than by hope: every style asking for "above" (ajs, demography,
+    # rather than by hope: every style asking for "above" (classic, demography,
     # sociology, government) is single-column, and both two-column styles
-    # (nature, economist) want "below" or say nothing. Gating on "above"
+    # (compact, weekly) want "below" or say nothing. Gating on "above"
     # means floatrow is never loaded where a table* float can meet it.
     if (identical(fc$position, "above")) {
       add("\\usepackage{floatrow}")
@@ -981,8 +997,8 @@ dd_preamble <- function(s) {
   # Two-column furniture: the gap between columns and a hairline in it.
   if (!is.null(s$page$gutter)) add("\\setlength{\\columnsep}{", dd_len("gutter", s$page$gutter, "md"), "}")
   if (isTRUE(s$page$column_rule)) {
-    # Recent LaTeX colours the column rule through \columnseprulecolor; older
-    # kernels have no such hook, so the rule is coloured by patching the
+    # Recent LaTeX colors the column rule through \columnseprulecolor; older
+    # kernels have no such hook, so the rule is colored by patching the
     # two-column output routine instead.
     add("\\setlength{\\columnseprule}{0.4pt}\\makeatletter\\ifdefined\\columnseprulecolor",
         "\\renewcommand{\\columnseprulecolor}{\\color{rule}}\\else",
@@ -1026,7 +1042,7 @@ dd_preamble <- function(s) {
   # Table setup lives in one macro, \ddtablesetup, rather than in a longtable
   # hook alone: two-column styles never emit a longtable (tables.lua
   # rewrites every table as a float), so a longtable-only hook left
-  # nature and economist setting tables at full body size. The filter calls
+  # compact and weekly setting tables at full body size. The filter calls
   # \ddtablesetup inside each table* it writes.
   tb <- s$table
   tsetup <- character()
@@ -1035,10 +1051,10 @@ dd_preamble <- function(s) {
     tsetup <- c(tsetup, dd_size(tsz, round(tsz * 1.2, 1)))
   }
   # table.style: zebra shades alternate body rows, in table.zebra_color or a
-  # light wash of the rule colour; grid draws its rules in the rule colour.
+  # light wash of the rule color; grid draws its rules in the rule color.
   zebra <- tb$zebra_color %||% (if (identical(tstyle, "zebra")) "rule!15" else NULL)
   # A style with its own rules has every table written by tables.lua, which
-  # shades rows itself, in groups (dd-table-zebra, set by pdf()). Only a
+  # shades rows itself, in groups (dd-table-zebra, set by pdf_document()). Only a
   # booktabs style, whose long tables pandoc writes, shades with \rowcolors.
   if (!is.null(zebra) && identical(tstyle, "booktabs")) {
     # rowcolors starts shading at the first BODY row: the header sits between
@@ -1050,7 +1066,12 @@ dd_preamble <- function(s) {
   # rules, after pandoc has decided the document has no tables of its own.
   add("\\usepackage{longtable,array,calc}")
   add("\\newcommand{\\ddtablesetup}{", paste(tsetup, collapse = ""), "}")
-  add("\\AtBeginEnvironment{longtable}{\\ddtablesetup}")
+  # longtable keeps each table's column widths in the .aux file under a number
+  # it does not advance for a table without a caption (an empty \LTcaptype,
+  # which is what pandoc writes). All of them then share one entry, and a table
+  # takes the widths of a later one and can run off the page. Advance it here.
+  add("\\AtBeginEnvironment{longtable}{\\ddtablesetup\\ifx\\LTcaptype\\empty",
+      "\\stepcounter{LT@tables}\\fi}")
   fn <- s$footnotes
   # A footnote stays on one page. LaTeX will otherwise carry the tail of a
   # long note -- the first-page correspondence and acknowledgements note
@@ -1147,10 +1168,10 @@ dd_preamble <- function(s) {
   hf_vals <- unlist(lapply(c("header", "footer"), function(w)
     lapply(c("left", "center", "right"), function(p) s$header_footer[[w]][[p]] %||% "none")))
   if ("folio" %in% hf_vals) add("\\usepackage{lastpage}")
-  # \\ddversion is filled in per render by pdf()'s pre-processor (git short
+  # \\ddversion is filled in per render by pdf_document()'s pre-processor (git short
   # hash); \\ddstampdate likewise. Both default to something printable.
   add("\\providecommand{\\ddversion}{}\\providecommand{\\ddstampdate}{\\today}")
-  # The title in the stamp is the shortened title pdf()'s pre-processor
+  # The title in the stamp is the shortened title pdf_document()'s pre-processor
   # defines (\\ddstamptitle), else the running title: a full long title wraps
   # in the foot and runs into the folio.
   add("\\newcommand{\\ddstamp}{{\\def\\\\{ }\\ifcsname ddstamptitle\\endcsname\\ddstamptitle",
@@ -1239,7 +1260,7 @@ dd_preamble <- function(s) {
   # once: into the fancy style here, and into the plain style that page 1 uses
   # when first_page is header or folio. Built separately, the page-1 copy
   # drifted -- it rebuilt plain text heads and so dropped the masthead band
-  # economist and government ask for on page 1.
+  # weekly and government ask for on page 1.
   #
   # folio_only keeps just the slots that hold the page number: page 1 under
   # first_page: folio carries its folio (and its band) but no running title,
@@ -1265,7 +1286,7 @@ dd_preamble <- function(s) {
   }
 
   # --- Full-bleed masthead band ---------------------------------------------
-  # header.fill turns the running head into a colour band spanning the whole
+  # header.fill turns the running head into a color band spanning the whole
   # PAPER width, not the text block -- the Economist flag, a government
   # masthead. fancyhdr can only lay type inside the text measure, so the band
   # is drawn by one \\fancyhead[L] box that starts at the paper edge:
@@ -1324,7 +1345,7 @@ dd_preamble <- function(s) {
   add("\\renewcommand{\\footrulewidth}{", frule_w, "}")
   # article's \maketitle forces \thispagestyle{plain} on the opening page, so
   # page 1 is governed by redefining the plain style:
-  #   plain  -- fancyhdr's plain: a centred folio at the foot, nothing else.
+  #   plain  -- fancyhdr's plain: a centered folio at the foot, nothing else.
   #   none   -- nothing at all on page 1.
   #   header -- the full running head and foot, band included.
   #   folio  -- the band and the folio slots only, no running title.
@@ -1346,7 +1367,7 @@ dd_preamble <- function(s) {
 }
 
 # page.margin is a 3-step scale (0.75/1/1.35in), but real page designs are
-# asymmetric — a wider head than foot, wider sides than top. page.margins.*
+# asymmetric: a wider head than foot, wider sides than top. page.margins.*
 # (inches) overrides it per side; any side left unset falls back to the
 # page.margin shorthand, so a style can adjust one edge without restating all
 # four. geometry's inner/outer are binding edges only under twoside; otherwise
@@ -1384,7 +1405,7 @@ dd_geometry <- function(s) {
   args
 }
 
-# The title layout for a render: the pdf() argument wins, then the style's
+# The title layout for a render: the pdf_document() argument wins, then the style's
 # title.layout. The retired title.page_break_after still means "page", and the
 # pre-port archetype names (plain, essay, journal, report) and the retired
 # masthead mean "header", so an unmigrated user style renders as it did before
@@ -1410,13 +1431,8 @@ dd_title_layout <- function(s, override = NULL) {
 #' ```yaml
 #' output:
 #'   docdesigner::pdf_document:
-#'     style: nature
+#'     style: compact
 #' ```
-#'
-#' `pdf()` is the format's name before 0.12.0 and still works, with a
-#' deprecation warning once per session. It will be removed in a later
-#' release: while it is exported, `library(docdesigner)` masks
-#' [grDevices::pdf()], the graphics device that saves plots.
 #'
 #' @param ... Passed to [rmarkdown::pdf_document()].
 #' @param style A style from [designer_styles()] or a style directory path.
@@ -1439,6 +1455,19 @@ dd_title_layout <- function(s, override = NULL) {
 #'   against. A git tag, branch or commit, or a path to an earlier copy of the
 #'   source. `NULL` (default): the latest git tag.
 #' @return An R Markdown output format.
+#' @examplesIf rmarkdown::pandoc_available("3.1.8")
+#' # Building the format needs pandoc but not LaTeX
+#' fmt <- pdf_document(style = "modern")
+#' class(fmt)
+#'
+#' # Rendering needs XeLaTeX
+#' if (interactive() && nzchar(Sys.which("xelatex"))) {
+#'   rmd <- file.path(tempdir(), "example.Rmd")
+#'   writeLines(c("---", "title: An example", "output:",
+#'                "  docdesigner::pdf_document:", "    style: modern",
+#'                "---", "", "Some text."), rmd)
+#'   rmarkdown::render(rmd)
+#' }
 #' @export
 pdf_document <- function(..., style = "minimal", doublespace = FALSE, title_layout = NULL,
                          markup = NULL, version = NULL, changes_since = NULL) {
@@ -1591,16 +1620,4 @@ pdf_document <- function(..., style = "minimal", doublespace = FALSE, title_layo
     pre_processor = dd_pre_processor(s, version, changes_since),
     post_processor = post,
     base_format = base)
-}
-
-#' @rdname pdf_document
-#' @export
-pdf <- function(...) {
-  if (!isTRUE(dd_cache$pdf_alias_warned)) {
-    dd_cache$pdf_alias_warned <- TRUE
-    warning("docdesigner::pdf() is now docdesigner::pdf_document(). ",
-            "In the YAML, write `docdesigner::pdf_document:`. ",
-            "pdf() will be removed in a later release.", call. = FALSE)
-  }
-  pdf_document(...)
 }

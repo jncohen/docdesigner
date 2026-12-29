@@ -3,7 +3,7 @@
 # page for the gallery.
 #
 #   source("dev/render-specimens.R")              # from the repository
-#   Rscript dev/render-specimens.R nature ssrn    # a subset of styles
+#   Rscript dev/render-specimens.R compact working-paper    # a subset of styles
 #
 # Renders the INSTALLED package, in a fresh R process, so install first
 # (dev/run.R does). Output, under dev/out/specimens/ (not tracked):

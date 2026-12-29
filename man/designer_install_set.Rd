@@ -29,10 +29,9 @@ The install path, invisibly.
 \description{
 The canonical library is one repo (default \code{"jncohen/docdesigner"})
 holding every set under \verb{inst/sets/<set>/}, the same layout the package
-ships internally -- installing \code{"academic"} or \code{"public"} pulls the
-current GitHub state of a set that may already be bundled with your
-installed package version, which is exactly the point: it lets a set get
-updates between package releases. A single-set repo (\code{set.yml} at the
+ships internally. Installing \code{"academic"} or \code{"public"} fetches the
+current GitHub version of a set that came with the package, so a set can
+be updated between package releases. A single-set repo (\code{set.yml} at the
 repo root) still works unchanged, for anyone publishing their own set
 outside the canonical library.
 }
@@ -41,4 +40,11 @@ Resolution order for \code{set.yml}, first match wins: \verb{<set>/set.yml} (a
 subdirectory named for the set), \verb{inst/sets/<set>/set.yml} (docdesigner's
 own repo layout), then \code{set.yml} at the repo root (a dedicated single-set
 repo).
+}
+\examples{
+\dontrun{
+# Needs git and a network connection, and installs into the user data
+# directory, tools::R_user_dir("docdesigner", "data")
+designer_install_set("my-set", repo = "owner/my-style-sets")
+}
 }

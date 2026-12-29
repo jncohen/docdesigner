@@ -24,7 +24,7 @@ Choose a style with `docdesigner::designer_styles()`. Styles apply only to gener
 If a project uses local editable assets, refresh them with:
 
 ```r
-docdesigner::designer_update_templates()
+docdesigner::designer_update_templates(".")
 ```
 
 ## Plain HTML

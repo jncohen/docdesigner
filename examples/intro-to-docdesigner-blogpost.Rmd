@@ -54,7 +54,7 @@ The important point is that your writing still happens in R Markdown. You write 
 Most users will follow this pattern:
 
 1. Install the package.
-2. Run `docdesigner::designer_use()` in a project folder.
+2. Run `docdesigner::designer_use(".")` in a project folder.
 3. Write an R Markdown file.
 4. Choose one output in the YAML header.
 5. Click **Knit** in RStudio.
@@ -62,7 +62,7 @@ Most users will follow this pattern:
 The helper function creates a small starter file:
 
 ```r
-docdesigner::designer_use(template = "pdf")
+docdesigner::designer_use(".", template = "pdf")
 ```
 
 The package already knows where its bundled template, fonts, citation style file, and style bundles live.

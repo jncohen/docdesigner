@@ -1,15 +1,20 @@
 # docdesigner style sets: list / install / scaffold (Phase B)
 
 #' User set library location
-#' @keywords internal
+#' @noRd
 dd_user_sets <- function() file.path(tools::R_user_dir("docdesigner", "data"), "sets")
 
 #' List installed style sets
 #'
-#' Built-in sets ship with the package; user sets install under the user data
-#' directory and survive package updates.
+#' A set is a group of styles distributed together: a folder with `set.yml`
+#' and one folder per style. Two sets come with the package (`academic` and
+#' `public`). Sets installed with [designer_install_set()] are kept in the
+#' user data directory, so they survive package updates; a style in one of
+#' them replaces a built-in style of the same id, with a warning.
 #' @return A data frame of sets with the library they live in (`core` or
 #'   `user`), the upstream repo they were installed from, and a style count.
+#' @examples
+#' designer_sets()
 #' @export
 designer_sets <- function() {
   rows <- list()
@@ -37,10 +42,9 @@ designer_sets <- function() {
 #'
 #' The canonical library is one repo (default `"jncohen/docdesigner"`)
 #' holding every set under `inst/sets/<set>/`, the same layout the package
-#' ships internally -- installing `"academic"` or `"public"` pulls the
-#' current GitHub state of a set that may already be bundled with your
-#' installed package version, which is exactly the point: it lets a set get
-#' updates between package releases. A single-set repo (`set.yml` at the
+#' ships internally. Installing `"academic"` or `"public"` fetches the
+#' current GitHub version of a set that came with the package, so a set can
+#' be updated between package releases. A single-set repo (`set.yml` at the
 #' repo root) still works unchanged, for anyone publishing their own set
 #' outside the canonical library.
 #'
@@ -57,6 +61,12 @@ designer_sets <- function() {
 #' @param ref Branch or tag to install.
 #' @param overwrite Replace an existing set of the same id.
 #' @return The install path, invisibly.
+#' @examples
+#' \dontrun{
+#' # Needs git and a network connection, and installs into the user data
+#' # directory, tools::R_user_dir("docdesigner", "data")
+#' designer_install_set("my-set", repo = "owner/my-style-sets")
+#' }
 #' @export
 designer_install_set <- function(set = NULL, repo = "jncohen/docdesigner", ref = "main", overwrite = FALSE) {
   if (!requireNamespace("yaml", quietly = TRUE)) stop("The 'yaml' package is required.", call. = FALSE)
@@ -113,8 +123,17 @@ designer_install_set <- function(set = NULL, repo = "jncohen/docdesigner", ref =
 
 #' Update installed style sets
 #'
+#' Fetches the current version of each installed set from the repository and
+#' branch it was installed from, and replaces the local copy. Built-in sets
+#' are not touched: they change only when the package is updated.
+#'
 #' @param set Optional set id; defaults to all user sets that record a source.
 #' @return Invisibly `NULL`.
+#' @examples
+#' \dontrun{
+#' # Needs git and a network connection
+#' designer_update_sets()
+#' }
 #' @export
 designer_update_sets <- function(set = NULL) {
   sets <- designer_sets()
@@ -127,7 +146,7 @@ designer_update_sets <- function(set = NULL) {
     src <- man$source
     if (is.null(src) || !nzchar(src)) {
       message("No recorded source for '", id, "'; skipping. ",
-              "Sets installed before docdesigner 1.0.2 did not record one; ",
+              "Sets installed by early versions did not record one; ",
               "reinstall it with designer_install_set().")
       next
     }
@@ -142,13 +161,20 @@ designer_update_sets <- function(set = NULL) {
 #' change only what differs.
 #' @param id New style id.
 #' @param from Existing style to copy tokens from.
-#' @param path Destination directory (a style bundle folder is created inside).
+#' @param path Destination directory, for example `"."` for the working
+#'   directory. A folder named for the style is created inside it.
 #' @param complete If `TRUE` (default), scaffold every token in the schema, one
 #'   flat dotted key per line, as an editable reference. If `FALSE`, seed only
 #'   the tokens the source style actually declares.
 #' @return The new style directory, invisibly.
+#' @examples
+#' dir <- tempfile("styles-")
+#' style <- designer_new_style("my-style", from = "modern", path = dir)
+#' list.files(style)
+#' designer_validate_style(style)
+#' unlink(dir, recursive = TRUE)
 #' @export
-designer_new_style <- function(id, from = "minimal", path = ".", complete = TRUE) {
+designer_new_style <- function(id, from = "minimal", path, complete = TRUE) {
   if (!requireNamespace("yaml", quietly = TRUE)) stop("The 'yaml' package is required.", call. = FALSE)
   src_dir <- dd_style_dir(from)
   if (is.null(src_dir)) {
@@ -193,7 +219,7 @@ dd_yaml_line <- function(key, value) {
   } else if (value %in% c("true", "false")) {
     value                      # a schema default that is already a bool literal
   } else if (grepl("^[0-9]|[:#]| $|^ ", value) || grepl("^[0-9A-Fa-f]{6}$", value)) {
-    paste0("\"", value, "\"")  # hex colours and pt sizes must stay strings
+    paste0("\"", value, "\"")  # hex colors and pt sizes must stay strings
   } else {
     value
   }

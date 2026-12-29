@@ -38,7 +38,7 @@ typography.justification: ragged-right # round 2
 typography.microtype: true
 typography.label: Arial                # round 2
 
-# ---- colour (assertive single accent) --------------------------------------
+# ---- color (assertive single accent) --------------------------------------
 color.text: "#1F2421"                  # round 2
 color.accent: "#1E6B3A"                # round 2
 color.muted: "#5C6660"                 # round 2
