@@ -46,6 +46,8 @@ it and writes each page as a PNG, so the assistant (or you) can look at
 the result. Run \verb{Rscript check-style.R path/to/style}.
 }
 
+When it finishes, it prints a prompt to start the session with.
+
 Everything is generated from the installed package, so it describes the
 version you will render with. Regenerate it after updating docdesigner.
 }

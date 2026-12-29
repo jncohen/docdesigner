@@ -29,6 +29,8 @@
 #'   it and writes each page as a PNG, so the assistant (or you) can look at
 #'   the result. Run `Rscript check-style.R path/to/style`.
 #'
+#' When it finishes, it prints a prompt to start the session with.
+#'
 #' Everything is generated from the installed package, so it describes the
 #' version you will render with. Regenerate it after updating docdesigner.
 #'
@@ -76,8 +78,17 @@ designer_ai_context <- function(path, from = "minimal",
   writeLines(dd_ai_instructions(from, ids), file.path(path, "AI-INSTRUCTIONS.md"))
 
   message("Wrote a docdesigner context folder to ", path, ".\n",
-          "Give the assistant AI-INSTRUCTIONS.md first, then the rest of the folder.")
+          "Open it in a coding assistant, or attach its files to a chat. Then send:\n\n",
+          paste0("  ", dd_ai_prompt(), collapse = "\n"))
   invisible(path)
+}
+
+# The prompt that starts a session. The guide (Creating a style) gives the
+# same words; a test keeps the two alike.
+dd_ai_prompt <- function() {
+  c("Read AI-INSTRUCTIONS.md and the files beside it.",
+    "I want a docdesigner style for [kind of document].",
+    "Interview me before you design anything.")
 }
 
 # The shipped styles as a Markdown table, so the assistant can suggest the

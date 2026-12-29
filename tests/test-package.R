@@ -747,6 +747,14 @@ instr <- readLines(file.path(ctx, "AI-INSTRUCTIONS.md"))
 rule_ids <- vapply(docdesigner:::dd_schema()$rules, `[[`, "", "id")
 stopifnot(all(vapply(rule_ids, function(r) any(grepl(paste0("`", r, "`"), instr, fixed = TRUE)), logical(1))))
 stopifnot(grepl("from = \"minimal\"", paste(instr, collapse = "\n"), fixed = TRUE))
+# The closing message gives the starting prompt, in the guide's words.
+said <- capture.output(designer_ai_context(ctx, from = "minimal", examples = "review",
+                                           overwrite = TRUE), type = "message")
+prompt <- docdesigner:::dd_ai_prompt()
+stopifnot(all(paste0("  ", prompt) %in% said))
+guide <- system.file("doc", "creating-styles.Rmd", package = "docdesigner")
+if (!nzchar(guide)) guide <- "vignettes/creating-styles.Rmd"
+if (file.exists(guide)) stopifnot(all(prompt %in% readLines(guide)))
 # The interview comes before the steps for writing, and every shipped style is listed.
 interview <- grep("^## First, interview the person", instr)
 writing <- grep("^## Then write the style", instr)

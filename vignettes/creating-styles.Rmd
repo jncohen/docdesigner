@@ -56,7 +56,8 @@ you, to judge the result; for the assistant, to produce it.
 
 1. **Write a context folder** with `designer_ai_context()`. It gathers the
    files that make an assistant accurate; the next section lists them.
-2. **Give the folder to the assistant**, `AI-INSTRUCTIONS.md` first.
+2. **Give the folder to the assistant and send the starting prompt**, given
+   below.
 3. **Answer its questions.** The assistant interviews you before it designs
    anything; the questions are below. Pictures of pages you admire do more
    than adjectives.
@@ -77,19 +78,31 @@ designer_ai_context("my-context", from = "policy",
                     examples = c("weekly", "minimal"))
 ```
 
-A first message to the assistant can be as short as this:
+## The prompt to start with
 
-> Read `AI-INSTRUCTIONS.md` and the files beside it. I want a style for
-> two-page briefs on housing policy.
+Open the folder in a coding assistant, or attach its files to a chat. Then
+send this, with your own kind of document in place of the brackets:
 
-If you already know more, say it, and the assistant skips those questions:
+```text
+Read AI-INSTRUCTIONS.md and the files beside it.
+I want a docdesigner style for [kind of document].
+Interview me before you design anything.
+```
 
-> The readers are city officials, on paper and on screen. It should feel
-> authoritative but not academic. I've attached three pages from briefs I
-> like. Start from `policy`.
+For example, the second line might be "I want a docdesigner style for
+two-page briefs on housing policy." That is enough to begin: the assistant
+asks for the rest. If you already know more, add it, and the assistant skips
+those questions:
 
-If an assistant starts writing a style without asking anything, tell it to
-follow the interview in `AI-INSTRUCTIONS.md`.
+```text
+The readers are city officials, on paper and on screen.
+It should feel authoritative but not academic.
+I have attached three pages from briefs I like.
+Start from the policy style.
+```
+
+If the assistant starts writing a style without asking anything, tell it to
+stop and follow the interview in `AI-INSTRUCTIONS.md`.
 
 ## What the assistant will ask
 
